@@ -1,0 +1,433 @@
+/*
+ * TrialShift AI Showcase styles (M5d, task 20.2: forest and gold formal design system).
+ * Layer order: Tailwind theme and base first, then the legacy page styles (theme.css, used by
+ * pages not yet moved to the UI kit), then Tailwind utilities, so utilities always win.
+ * Design tokens below are the single source for colour, type, shape and elevation (Req 18.1, 23.10, 25.1).
+ *
+ * Contrast (WCAG AA, computed against the stated background):
+ *   ink-900 #14201b on #ffffff 16.6:1       ink-500 #4a5a52 on #ffffff 7.3:1, on #f4f6f5 6.7:1
+ *   forest-800 #0f3d2e on #ffffff 12.3:1    forest-700 #17543f on #ffffff 8.8:1
+ *   gold-700 #7a5f0e on #ffffff 6.1:1       gold-500 #c9a227 on forest-800 5.0:1, on forest-900 6.4:1
+ *   white on forest-800 12.2:1              #dbe8e1 (on-dark muted) on forest-900 12.2:1
+ * Gold-500 is only ever used for text on forest backgrounds, or as a rule, marker or large figure.
+ */
+@layer theme, base, legacy, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "./theme.css" layer(legacy);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme static {
+  /* Forest (primary) */
+  --color-forest-950: #071d15;
+  --color-forest-deep: #0a2a1f; /* forest-900: footer, hero overlay */
+  --color-forest: #0f3d2e; /* forest-800: header bar, primary buttons, headings */
+  --color-forest-fill: #0f3d2e;
+  --color-forest-700: #17543f;
+  --color-forest-600: #1f6b50;
+  --color-forest-100: #e6efe9; /* subtle bands */
+
+  /* Gold (accent) */
+  --color-gold: #c9a227; /* gold-500: rules, active nav, KPI accents; text only on forest */
+  --color-gold-600: #a8841a; /* focus ring and large accents on light */
+  --color-gold-700: #7a5f0e; /* gold text on light backgrounds */
+  --color-gold-100: #f6efd6;
+
+  /* Neutrals */
+  --color-ink-900: #14201b;
+  --color-ink-700: #33423b;
+  --color-ink-500: #4a5a52;
+  --color-surface: #ffffff;
+  --color-ivory: #f4f6f5; /* surface-alt */
+  --color-ivory-deep: #e9eeeb;
+  --map-nodata-fill: #fbfbf9; /* counties outside the analysis (CIE L* 98.6) */
+  --map-nodata-stroke: #7d7d78; /* their outline, 3.99:1 against the fill */
+  --color-border: #d3dbd7;
+  --color-border-soft: #e2e8e5;
+  --color-charcoal: #14201b;
+  --color-charcoal-muted: #4a5a52;
+  --color-on-dark: #dbe8e1;
+
+  /* Legacy names kept so existing components keep working; values migrated to the forest and gold system. */
+  --color-mint-50: #f4f6f5;
+  --color-mint-100: #e6efe9;
+  --color-teal-50: #eef2f0;
+  --color-teal: #17543f;
+  --color-teal-text: #17543f;
+
+  /* Status: muted earth tones. Colour is never the only signal; the UI always adds text or a pattern cue. */
+  --risk-1: #8a9a5b;
+  --risk-2: #c9b458;
+  --risk-3: #c98b3c;
+  --risk-4: #a85a2a;
+  --risk-5: #7a3b1f;
+  --color-risk-1: var(--risk-1);
+  --color-risk-2: var(--risk-2);
+  --color-risk-3: var(--risk-3);
+  --color-risk-4: var(--risk-4);
+  --color-risk-5: var(--risk-5);
+  --color-status-gap: #9a3b2e;
+  --color-status-warn: #8a6410;
+  --color-status-ok: #17543f;
+
+  /* Type: system stack only, no web-font requests. Scale 12, 14, 16, 18, 24, 32, 44 px. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-5xl: 2.75rem;
+
+  /* Shape: crisp 4 to 12 px radii. The Tailwind radius steps are remapped so older markup becomes crisp too. */
+  --radius: 6px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+  --radius-4xl: 12px;
+
+  /* Elevation: one soft level and one popover level. */
+  --shadow-card: 0 1px 2px rgb(10 42 31 / 0.06), 0 4px 14px -8px rgb(10 42 31 / 0.18);
+  --shadow-pop: 0 4px 12px rgb(10 42 31 / 0.14), 0 18px 36px -16px rgb(10 42 31 / 0.34);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-ivory);
+    color: var(--color-ink-900);
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Motion is decoration only; honour the visitor's setting (Req 23.10). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Visual system. Classes below are opt-in; legacy page styles are untouched.
+ * Motion (entrance reveal) is declared only inside `prefers-reduced-motion: no-preference`.
+ */
+@layer components {
+  /* Layout: the contained inner grid. 90rem maximum, a responsive gutter of 1 to 2.5rem, so at 1440 px the
+     content is about 1280 px wide and side gutters stay at 80 px or less (Req 25.2). */
+  .shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2.5rem);
+  }
+  .band {
+    width: 100%;
+  }
+  .band-surface {
+    background: var(--color-surface);
+  }
+  .band-alt {
+    background: var(--color-ivory);
+  }
+  .band-forest {
+    background: var(--color-forest);
+    color: #ffffff;
+    --tip-fg: #ffffff;
+  }
+  .on-dark :focus-visible,
+  .band-forest :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  /* Display type scale: strong headings, tight tracking. */
+  .display-1 {
+    margin: 0;
+    font-size: clamp(2rem, 1.3rem + 2.6vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    color: var(--color-forest);
+  }
+  .display-2 {
+    margin: 0;
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+    color: var(--color-forest);
+  }
+  .display-3 {
+    margin: 0;
+    font-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+    color: var(--color-forest);
+  }
+  .lede-lg {
+    margin: 0;
+    max-width: 74ch;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-ink-500);
+    text-wrap: pretty;
+  }
+
+  /* Eyebrow label: small caps line above a heading. Forest on light bands, gold on dark bands. */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-forest-700);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    background: var(--color-gold);
+  }
+  .eyebrow-light {
+    color: var(--color-gold);
+  }
+
+  /* Surfaces */
+  .card-rich {
+    position: relative;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  .card-tint {
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-gold);
+    border-radius: 10px;
+    background: var(--color-forest-100);
+  }
+  .glass {
+    border: 1px solid rgb(255 255 255 / 0.28);
+    background: rgb(7 29 21 / 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+  }
+  .surface-pattern {
+    background-image: linear-gradient(rgb(15 61 46 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(15 61 46 / 0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Icon chip: a square line-icon tile, not a rounded blob. */
+  .icon-chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 8px;
+    font-size: 1.35rem;
+    color: var(--color-forest);
+    background: var(--color-forest-100);
+    box-shadow: inset 0 0 0 1px rgb(15 61 46 / 0.12);
+  }
+  .icon-chip-sm {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+  }
+  .icon-chip-dark {
+    color: var(--color-gold);
+    background: var(--color-forest);
+    box-shadow: none;
+  }
+
+  /* Section divider: a plain firm rule. */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0;
+    color: var(--color-gold-600);
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-border);
+  }
+  .section-divider > span {
+    width: 0.4rem;
+    height: 0.4rem;
+    background: currentColor;
+  }
+
+  /* Hero gradient and photo scrims: forest only, keep white text above 4.5:1 on any photo. */
+  .hero-gradient {
+    background: linear-gradient(120deg, var(--color-forest-deep) 0%, var(--color-forest) 55%, var(--color-forest-700) 100%);
+  }
+  .scrim {
+    background:
+      linear-gradient(90deg, rgb(7 29 21 / 0.94) 0%, rgb(10 42 31 / 0.88) 55%, rgb(15 61 46 / 0.78) 100%),
+      linear-gradient(0deg, rgb(7 29 21 / 0.5), rgb(7 29 21 / 0) 55%);
+  }
+  .scrim-bottom {
+    background: linear-gradient(0deg, rgb(7 29 21 / 0.94) 0%, rgb(10 42 31 / 0.75) 55%, rgb(10 42 31 / 0.55) 100%);
+  }
+  @media (max-width: 640px) {
+    .scrim {
+      background: linear-gradient(0deg, rgb(7 29 21 / 0.94), rgb(10 42 31 / 0.86));
+    }
+  }
+
+  /* Timeline */
+  .timeline-rail {
+    background: linear-gradient(180deg, var(--color-forest), var(--color-gold) 70%, var(--color-border));
+  }
+
+  /* Link underline for footer and inline links */
+  .link-quiet {
+    color: inherit;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  }
+  .link-quiet:hover,
+  .link-quiet:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  .not-evaluated-badge {
+    border: 1px dashed var(--color-ink-500);
+    background: var(--color-surface);
+    color: var(--color-ink-500);
+  }
+
+  /* Buttons */
+  .btn-primary,
+  .btn-ghost,
+  .btn-gold {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn-primary {
+    border: 1px solid var(--color-forest);
+    background: var(--color-forest);
+    color: #ffffff;
+  }
+  .btn-primary:hover {
+    background: var(--color-forest-700);
+  }
+  .btn-gold {
+    border: 1px solid var(--color-gold);
+    background: var(--color-gold);
+    color: var(--color-forest-950);
+  }
+  .btn-gold:hover {
+    background: #d8b23a;
+  }
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.5);
+    background: transparent;
+    color: #ffffff;
+  }
+  .btn-ghost:hover {
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link-quiet {
+      transition: background-size 0.25s ease, color 0.2s ease;
+    }
+    .card-lift {
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-lift:hover,
+    .card-lift:focus-within {
+      border-color: rgb(15 61 46 / 0.4);
+      box-shadow: var(--shadow-pop);
+    }
+
+    @keyframes ts-rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes ts-fade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    .reveal {
+      animation: ts-rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+    .reveal-fade {
+      animation: ts-fade 0.6s ease both;
+    }
+    .reveal-d1 {
+      animation-delay: 0.06s;
+    }
+    .reveal-d2 {
+      animation-delay: 0.12s;
+    }
+    .reveal-d3 {
+      animation-delay: 0.18s;
+    }
+  }
+}

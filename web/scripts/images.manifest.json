@@ -1,0 +1,91 @@
+{
+  "_note": "Authored source list for web/public/img. Originals live in web/img-src/ (git-ignored). Licences were read from each file's Wikimedia Commons page on the retrieved date. Run `npm run images` to build web/public/img/credits.json.",
+  "retrieved": "2026-12-09",
+  "images": [
+    {
+      "id": "hero-maize-sunset",
+      "role": "hero",
+      "original": "hero-maize-sunset.jpg",
+      "alt": "Maize field under a glowing orange and blue sunset sky",
+      "author": "Oliversamson1",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sunset_over_Maize_Fields_in_Rural_Uganda.jpg",
+      "note": "Photographed in rural Uganda."
+    },
+    {
+      "id": "field-plots",
+      "original": "field-plots.jpg",
+      "alt": "Two people standing beside a grassed strip in a green Iowa maize field, looking over the crop",
+      "author": "Lynn Betts, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIA99045_-_Iowa_(2795)(NRCS_Photo_Gallery).jpg"
+    },
+    {
+      "id": "corn-ears",
+      "original": "corn-ears.jpg",
+      "alt": "Close-up of golden-orange ears of maize piled together",
+      "author": "Lynn Betts, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIA99104_-_Iowa_(2907)(NRCS_Photo_Gallery).jpg"
+    },
+    {
+      "id": "drought-cracked-field",
+      "original": "drought-cracked-field.jpg",
+      "alt": "A dry field with deeply cracked soil after drought, with a tree line on the horizon",
+      "author": "Tim McCabe, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSAR83002_-_Arkansas_(267)(NRCS_Photo_Gallery).jpg"
+    },
+    {
+      "id": "drought-soil-closeup",
+      "original": "drought-soil-closeup.jpg",
+      "alt": "Close-up of polygonal cracks in drought-dried soil",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Polygonal_cracks_in_drought-dried_soil_near_La_Guardia,_Margarita_Island,_Venezuela.jpg",
+      "note": "Photographed on Margarita Island, Venezuela."
+    },
+    {
+      "id": "storm-farmland",
+      "crop_pct": 4,
+      "original": "storm-farmland.jpg",
+      "alt": "Sun rays breaking through dark storm clouds above flat farmland",
+      "author": "Charles O'Rear (U.S. National Archives, Documerica)",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SUN_RAYS_THROUGH_STORM_CLOUDS_OVER_GRAFTON,_IN_THE_FARMLANDS_WEST_OF_LINCOLN_-_NARA_-_547356.jpg"
+    },
+    {
+      "id": "aerial-contour-farms",
+      "original": "aerial-contour-farms.jpg",
+      "alt": "Aerial view of curving contour-farmed fields and farmsteads in Iowa",
+      "author": "Erwin Cole, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIA99360_-_Iowa_(3413)(NRCS_Photo_Gallery).jpg"
+    },
+    {
+      "id": "aerial-patchwork-fields",
+      "original": "aerial-patchwork-fields.jpg",
+      "alt": "Satellite view of a patchwork of square crop fields around a small town in Minnesota",
+      "author": "Jesse Allen, NASA Earth Observatory",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Precision_Farming_in_Minnesota_-_Natural_Colour.jpg"
+    },
+    {
+      "id": "midwest-waterway",
+      "original": "midwest-waterway.jpg",
+      "alt": "A grassed waterway cutting through rolling Illinois farmland with a white barn in the distance",
+      "author": "Bob Nichols, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIL00018_-_Illinois_(4143)(NRCS_Photo_Gallery).jpg"
+    }
+  ]
+}

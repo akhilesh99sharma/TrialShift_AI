@@ -1,0 +1,129 @@
+/*
+ * Print stylesheet (M5g, task 26.4, Req 28.11). Loaded after index.css and unlayered, so these rules win over the
+ * Tailwind utilities. Hides the header navigation, controls, buttons, tour and map chrome. Keeps headings, values,
+ * evidence labels, provenance text and limitations, in black on white. Cards and tables are not split across pages.
+ * Link addresses are printed for external links only (local anchors would print "#/map" and add nothing).
+ */
+@page {
+  margin: 14mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  /* Interaction chrome that has no meaning on paper. */
+  header.sticky,
+  .skip-link,
+  a[href="#main"],
+  [data-tour-root],
+  .tour-dialog,
+  .tour-spot,
+  .tour-veil,
+  footer nav,
+  footer button,
+  button,
+  input,
+  select,
+  textarea,
+  [role="tablist"],
+  [aria-label="Map controls"],
+  [data-legend-toggle],
+  .maplibregl-ctrl,
+  .maplibregl-ctrl-group,
+  [data-print="hide"] {
+    display: none !important;
+  }
+  /* Black on white everywhere, including the dark bands and the footer. */
+  body,
+  main,
+  footer,
+  div,
+  section,
+  article,
+  aside,
+  p,
+  li,
+  dl,
+  dt,
+  dd,
+  h1,
+  h2,
+  h3,
+  h4,
+  a,
+  td,
+  th,
+  table,
+  code,
+  figure,
+  figcaption {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  span:not([data-legend-swatch]),
+  small,
+  strong,
+  em,
+  label {
+    color: #000 !important;
+  }
+  /* Photographs keep their content but lose the dark overlay text boxes. */
+  .on-dark {
+    background: #fff !important;
+  }
+  [class*="reveal"] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  main {
+    min-height: 0 !important;
+  }
+  /* Do not split a card, a table row, a figure or a note across two pages. Headings stay with their text. */
+  article,
+  figure,
+  table,
+  tr,
+  li,
+  [role="note"],
+  [class*="shadow-card"],
+  [class*="rounded-"][class*="border"],
+  .card-tint {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  /* The FAQ and About answers print even if the visitor left them closed. */
+  details::details-content {
+    content-visibility: visible !important;
+    display: block !important;
+  }
+  .faq-chevron {
+    display: none !important;
+  }
+  /* External links show their address. Local hash links do not. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+  a {
+    text-decoration: underline;
+  }
+  /* The evidence label and the provenance line stay visible and readable. */
+  [data-evidence],
+  .evidence-badge {
+    border: 1px solid #000 !important;
+  }
+}

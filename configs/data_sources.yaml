@@ -1,0 +1,489 @@
+# Data source registry. Task 2.3, verified against primary sources on 2026-11-30.
+# Rules:
+#   - "verified" means existence, access path and the listed facts were read from the primary source on
+#     verification_date. Anything not read is listed under "unverified" with the reason.
+#   - download_size_gb, on_disk_size_gb, cpu_hours and peak_ram_gb are ESTIMATES for the planned SUBSET
+#     (see size_basis). They are not measurements. Sizes quoted in verified_facts are read from the provider.
+#   - The subset of each source was acquired in task 4.4 (2026-12-01 to 2026-12-02); acquired sizes, checksums and
+#     counts are in outputs/data_inventory.json and outputs/ingest/ingestion_report.json. full_archive_override
+#     stays false for every source.
+sources:
+  g2f:
+    name: "G2F 2024 Maize GxE Prediction Competition data (training 2014-2023, test 2024)"
+    role: "trial_network_training_data"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983533/"
+    verification_date: "2026-11-30"
+    release: "CyVerse Data Commons dataset published 2026-04-08 (landing page); data note in BMC Research Notes (2026); files dated 2025-02-21 on the Data Store"
+    version: "not versioned on the landing page (unverified)"
+    doi: "10.25739/78mn-4394"
+    paper_doi: "10.1186/s13104-026-07629-5"
+    access_method: "Anonymous HTTPS (WebDAV listing, no login) at https://data.cyverse.org/dav-anon/iplant/commons/cyverse_curated/GenomesToFields_GenotypeByEnvironment_PredictionCompetition_2025/ (Training_data/ and Testing_data/); landing page https://doi.org/10.25739/78mn-4394 -> https://dc.cyverse.org/dataset/genomes_to_fields_2024_maize_genotype_by_environment_prediction_competition"
+    license: "NOT CONFIRMED for this dataset. The CyVerse landing page lists no license field. The paper states the data are freely and openly accessible. Sister G2F data notes state CC0 for their data; that is not evidence for this DOI."
+    requires_registration: false
+    requires_api_key: false
+    redistribution_restricted: true
+    redistribution_note: "Record-level G2F data must never be published or placed in outputs/showcase (Project_Owner decision, 2026-11-30). Only aggregate, non-record-level results may be exported."
+    download_size_gb: 0.14
+    on_disk_size_gb: 0.3
+    cpu_hours: 0.2
+    peak_ram_gb: 4
+    size_basis: "ESTIMATE. Sum of the provider's rounded file-size listing: Training_data about 141.5 MB (trait 30M, meta 98K, soil 27K, weather full-year 10M, weather seasons-only 5.2M, genotype numerical 39M, genotype VCF 55M, EC 1.9M, key inbreds 225K) plus Testing_data about 2.0 MB. On-disk adds Parquet copies. CPU and RAM are guesses for CSV and genotype handling."
+    objectives: [WHERE, WHAT, WHAT_NEXT]
+    variables:
+      - "yield (grain yield, Mg/ha adjusted to 15.5% moisture, per hybrid per environment)"
+      - "hybrid genotype ids and 2,425 SNP markers (projected hybrid genotype calls)"
+      - "environment metadata (year-location, coordinates; some coordinates approximate)"
+      - "soil (file 3_Training_Soil_Data_2015_2023.csv; column names unverified)"
+      - "weather (NASA POWER-derived, full-year and seasons-only files)"
+      - "environmental covariates (6_Training_EC_Data_2014_2023.csv; column names unverified)"
+    missing:
+      - "column names and per-file schema not read (README docx is binary and was not downloaded)"
+      - "dataset license not confirmed"
+      - "planting and harvest dates per environment: presence unverified"
+    units:
+      yield: "Mg/ha at 15.5% moisture (stated in the data note)"
+    coverage:
+      years: "2014-2023 training, 2024 test"
+      environments: "272 year-location environments in training; 23 test locations in 2024"
+      records: "about 180,000 plots; 5,205 hybrids in training; 1,063 hybrids in test"
+      geography: "U.S. (and one Canadian province in some years); exact location list unverified"
+    hidden_label_files:
+      - "Testing_data/7_Testing_Observed_Values.csv"
+    hidden_label_note: "The 2024 observed yields are published in Testing_data/7_Testing_Observed_Values.csv (post-competition). They are the competition's withheld labels. The default hidden_label_filename_pattern in configs/base.yaml does not match this filename. The ingest guard must exclude it explicitly (see docs/data_catalog.md)."
+    limitations:
+      - "G2F is a public trial network. It does not represent all commercial or public maize trials, so coverage results do not describe industry-wide coverage."
+      - "Data contain missing values from collection limits, measurement errors, environmental disruption and plot losses."
+      - "Hybrid genotypes are projected calls; parental inbred genotypes are absent, which limits parent-focused analyses."
+      - "For some environments GPS coordinates were estimated, which affects fine spatial environmental modeling."
+      - "G2F supplies NASA POWER weather. The project uses Daymet for regional and trial weather so that trials and regions share one source."
+    verified_facts:
+      - fact: "Competition paper exists, BMC Research Notes (2026); trained on G2F 2014-2023 data, predicts 2024 yield; task units Mg/ha at 15.5% moisture"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983533/"
+      - fact: "Data deposited at CyVerse with DOI 10.25739/78mn-4394; file list of 18 files; training 272 environments, 5,205 hybrids, about 180,000 plots; test 23 locations, 1,063 hybrids; 2,425 SNPs"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983533/"
+      - fact: "DOI resolves to the CyVerse Data Commons landing page (Published 2026-04-08, Last Updated 2026-09-10 as displayed); lists Training_data and Testing_data folders; no license field shown"
+        url: "https://dc.cyverse.org/dataset/genomes_to_fields_2024_maize_genotype_by_environment_prediction_competition"
+      - fact: "Anonymous directory listing with file sizes (Training_data and Testing_data); includes 7_Testing_Observed_Values.csv (411K)"
+        url: "https://data.cyverse.org/dav-anon/iplant/commons/cyverse_curated/GenomesToFields_GenotypeByEnvironment_PredictionCompetition_2025/Training_data/"
+      - fact: "G2F Resources page lists the 2024 competition DOI and per-season release DOIs 2014-2023 plus a genotype release 10.25739/ragt-7213"
+        url: "https://www.genomes2fields.org/resources/"
+    unverified:
+      - item: "dataset license"
+        reason: "CyVerse landing page shows none; Springer and DOI landing pages were not readable (cookie redirect); PMC text has no license for the dataset."
+      - item: "file column names, planting dates, row counts, checksums"
+        reason: "No file was downloaded (task rule). README is a .docx."
+      - item: "dataset version identifier"
+        reason: "Landing page shows publication and update dates only."
+    alternatives:
+      - "Per-season G2F releases (DOIs on https://www.genomes2fields.org/resources/) if the competition files lack a needed field. Not verified in this task."
+
+  weather:
+    name: "Daymet Daily Surface Weather Data on a 1-km Grid for North America, Version 4 R1"
+    role: "historical_weather_source"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://www.earthdata.nasa.gov/data/catalog/ornl-cloud-daymet-daily-v4r1-2129-4.1"
+    verification_date: "2026-11-30"
+    release: "Version 4 R1 (4.1), DOI 10.3334/ORNLDAAC/2129; published 2022-11-01, catalog record updated 2026-05-22; continental coverage through 2025-12-31"
+    version: "4.1 (V4 R1)"
+    doi: "10.3334/ORNLDAAC/2129"
+    access_method: "Daymet Single Pixel Extraction REST API: https://daymet.ornl.gov/single-pixel/api/data?lat=..&lon=..&vars=tmax,tmin,prcp,vp,srad&start=YYYY-MM-DD&end=YYYY-MM-DD (CSV). An unauthenticated one-day, one-variable request returned HTTP 200 on 2026-11-30. Gridded alternative: THREDDS NCSS at https://thredds.daac.ornl.gov/thredds/ncss/ (login requirement unverified)."
+    license: "No restriction: the Earthdata catalog states the dataset is openly shared without restriction under the EOSDIS Data Use and Citation Guidance. Citation required: Thornton, M.M., Shrestha, R., Wei, Y., Thornton, P.E., Kao, S.-C. (2022). Daymet: Daily Surface Weather Data on a 1-km Grid for North America, Version 4 R1. ORNL DAAC. https://doi.org/10.3334/ORNLDAAC/2129 . Single-pixel tool: Thornton, M.M. and Devarakonda, R. (2011), https://doi.org/10.3334/ORNLDAAC/2361."
+    requires_registration: false
+    requires_api_key: false
+    registration_note: "The Single Pixel tool guide says an Earthdata Login is required for downloads. The REST API accepted an unauthenticated request. Treat the guide and the observed behavior as conflicting; re-check before the bulk pull and fall back to Earthdata Login (free) if the API starts refusing."
+    download_size_gb: 1.4
+    on_disk_size_gb: 0.4
+    cpu_hours: 3
+    peak_ram_gb: 2
+    size_basis: "ESTIMATE, not measured. Assumes about 3,000 points (G2F locations plus a county-centroid subset; count is a planning assumption, not verified), 29 years (1995-2023), 7 variables, about 16 KB of CSV per point-year. On-disk assumes Parquet compression. CPU hours are dominated by sequential API calls; no rate limit was verified."
+    objectives: [WHERE, WHAT]
+    variables: [tmax, tmin, prcp, vp, srad, dayl, swe]
+    missing:
+      - "No wind or reference ET; VPD must be derived from tmax, tmin and vp"
+      - "Requests must fall on the Daymet land mask (lat 14.5-52.0 N, lon -131 to -53 W per the web-services page)"
+    units:
+      tmax: "degrees C, daily maximum 2 m air temperature"
+      tmin: "degrees C, daily minimum 2 m air temperature"
+      prcp: "mm/day, daily total precipitation (water equivalent)"
+      srad: "W/m^2, incident shortwave radiation averaged over the daylight period"
+      vp: "Pa, daily average water vapor partial pressure"
+      dayl: "seconds/day"
+      swe: "kg/m^2"
+    coverage:
+      spatial_resolution: "1 km x 1 km, Lambert Conformal Conic (WGS84, standard parallels 25N and 60N, central meridian -100)"
+      temporal_resolution: "daily; every year has 365 days (Dec 31 dropped in leap years)"
+      years: "1980 to 2025 (continental North America; most recent full calendar year)"
+    limitations:
+      - "Interpolated from station data; skill depends on station density."
+      - "Daymet calendar drops Dec 31 in leap years; season-window code must use yday, not date arithmetic, near year end."
+      - "Daymet is not the training data of LOCA2 (LOCA2 is trained on a Livneh-based product). Historical Daymet and projected LOCA2 differ in climatology, so a delta or bias treatment is required (see docs/data_catalog.md)."
+      - "The Daymet web-services page still says 'version 3' in its text. The API response header reports Daymet Software Version 4.0 and cites V4 R1."
+    verified_facts:
+      - fact: "V4 R1 description, variables, 1 km daily, 1980 to most recent full year, DOI, citation, 'openly shared, without restriction' statement, temporal extent to 2025-12-31"
+        url: "https://www.earthdata.nasa.gov/data/catalog/ornl-cloud-daymet-daily-v4r1-2129-4.1"
+      - fact: "Single Pixel tool: variables and units, 365-day calendar, projection, guide says Earthdata Login required"
+        url: "https://daymet.ornl.gov/single-pixel-tool-guide"
+      - fact: "REST API URL form, variable abbreviations, lat 14.5-52.0 and lon -131 to -53 limits, THREDDS NCSS description"
+        url: "https://daymet.ornl.gov/web_services"
+      - fact: "Probe: GET single-pixel API for one day and one variable at 42.44,-76.5 returned HTTP 200 with header 'Daymet Software Version 4.0' and V4 R1 citation (2026-11-30; response discarded)"
+        url: "https://daymet.ornl.gov/single-pixel/api/data"
+    unverified:
+      - item: "API rate limits and per-request size limits"
+        reason: "Not stated in the pages read; not tested to avoid load."
+      - item: "THREDDS/OPeNDAP login requirement"
+        reason: "Not tested."
+    alternatives:
+      - name: "PRISM (Oregon State)"
+        status: "partially verified, not selected"
+        url: "https://prism.oregonstate.edu/downloads/"
+        notes: "Free, no username or password on the FTP server and open web services; 4 km and 800 m (800 m free since March 2025 per the PRISM FAQ search result); daily from 1981. Not selected because Daymet provides vapor pressure and solar radiation in the same product and has an unauthenticated point API. PRISM variable list and license terms were not read in full (unverified)."
+      - name: "NASA POWER"
+        status: "not verified in this task"
+        notes: "G2F's own weather files are POWER-derived. Not evaluated as the project source."
+
+  climate_projection:
+    name: "LOCA2 statistically downscaled CMIP6 (North America), Pierce et al."
+    role: "projection_source"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/"
+    verification_date: "2026-11-30"
+    release: "Directory-level versions read: tasmax and tasmin v20220413; pr v20240915 (precipitation re-released September 2024, per the release-notes title and file names); historical 1950-2014; future in chunks 2015-2044, 2045-2074, 2075-2100"
+    version: "mixed by variable: tasmax/tasmin LOCA_16thdeg_v20220413, pr LOCA_16thdeg_v20240915 (read for GFDL-ESM4 only)"
+    doi: "unverified (no dataset DOI found; method paper 10.1175/JHM-D-22-0194.1)"
+    access_method: "Anonymous HTTPS directory at https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/{GCM}/0p0625deg/{run}/{historical|ssp245|ssp370|ssp585}/{var}/ . Files per variable: daily .nc (3.6 to 21 GB each), monthly .nc (615 MB or 1.3 GB full domain), and for tasmax monthly *.US_county_avg.nc (4.1 to 9.7 MB). Globus access is mentioned by a USGS issue (unverified)."
+    license: "NOT CONFIRMED. loca.ucsd.edu failed TLS verification from this environment, so the data-use statement could not be read. Cite Pierce, D.W., Cayan, D.R., Feldman, D.R., Risser, M.D. (2023) J. Hydrometeorol. 24, 951-975, doi:10.1175/JHM-D-22-0194.1 as the method reference."
+    requires_registration: false
+    requires_api_key: false
+    gate_approval: "data_readiness_download APPROVED by the Project_Owner on 2026-11-30 for about 7.6 GB: monthly files, models GFDL-ESM4 and ACCESS-CM2 (r1i1p1f1), ssp245 and ssp585, 2041-2060, historical baseline 1995-2014. Download itself is task 4.4."
+    download_size_gb: 7.6
+    on_disk_size_gb: 7.8
+    cpu_hours: 2
+    peak_ram_gb: 6
+    size_basis: "MEASURED 2026-12-01 by HTTP HEAD for the planned files: per model pr full-grid monthly 1.396 GB (historical 1950-2014) + 4 x 0.64 GB (2015-2044 and 2045-2074 for ssp245 and ssp585) = 3.96 GB; tasmax and tasmin county-average files 4.9 MB (future) and 10.2 MB (historical) each, 0.06 GB per model. Total about 8.0 GB for two models, 5% above the 7.6 GB estimate the owner approved (historical pr file is 1.4 GB, not 1.3 GB; 30-year chunks are 0.64 GB, not 0.615 GB). Full-grid tasmax and tasmin monthly files (0.64 to 1.4 GB each) are NOT used; including them would be 23.8 GB. ORIGINAL ESTIMATE: for 2 models (config climate_models), ssp245 and ssp585, 2015-2044 and 2045-2074 chunks (cover 2041-2060) plus historical 1950-2014. Per model: pr monthly full-domain 1.3 GB (historical) + 4 x 0.615 GB = 3.76 GB; tasmax and tasmin county-average files about 28 MB each (tasmin assumed equal to tasmax, not read). Total about 3.8 GB per model, 7.6 GB for two. This exceeds the 5 GB storage_threshold_gb, so the pull is held at a Decision_Gate. One model is about 3.8 GB. Daily gridded files are not planned: one variable-scenario chunk is 3.6 to 21 GB, so one model's three variables would exceed 100 GB (estimate)."
+    objectives: [WHERE, WHAT_NEXT]
+    variables: [tasmax, tasmin, pr, DTR]
+    missing:
+      - "No near-surface humidity or vapor pressure variable found in the GFDL-ESM4 directory (only DTR, pr, tasmax, tasmin). Other models not checked."
+      - "No shortwave radiation variable found in the GFDL-ESM4 directory."
+      - "County-average files exist for tasmax; none were found in the pr directories read. County precipitation must be aggregated from monthly gridded files or taken from the USGS county summaries (v20220519, older precipitation version)."
+    units:
+      tasmax_tasmin: "VERIFIED 2026-12-02 from the county-average files: the units attribute is '1' (no unit); the variable history records processing as tmax@degK and values in the selected counties are 260 to 316, plausible only as Kelvin. Converted to degC only when that marker and a plausible Kelvin range are both present; otherwise the adapter raises."
+      pr: "VERIFIED 2026-12-02 from the first downloaded full-grid file (GFDL-ESM4 historical): variable pr_tavg, units 'kg m-2 s-1', monthly mean of the daily flux, 365-day calendar, grid 474 x 944 (lat 23.9 to 53.5, lon 234.5 to 293.5 in 0-360). Converted to mm per month with 86400 x days in a 365-day month."
+    coverage:
+      spatial_resolution: "1/16 degree (about 6 km), file path 0p0625deg"
+      temporal_resolution: "daily and monthly files"
+      scenarios: "historical, ssp245, ssp370, ssp585 (directory listing, GFDL-ESM4)"
+      historical_period: "1950-2014"
+      future_periods: "2015-2044, 2045-2074, 2075-2100 (so 2041-2060 needs two chunks)"
+      models: "27 CMIP6 GCMs at the top-level listing; ACCESS-CM2 has runs r1i1p1f1, r2i1p1f1, r3i1p1f1"
+      domain: "North America (file domain not read); US county-average files exist for the contiguous U.S."
+    covariate_compatibility:
+      tmax_mean: "compatible (tasmax). Growing-season mean from monthly means is possible; the monthly mean of daily maxima equals the daily-based mean."
+      tmin_mean: "compatible (tasmin)"
+      precip_total: "compatible (pr). Seasonal totals from monthly files are possible."
+      gdd: "unverified from monthly files. GDD needs daily tmax and tmin (daily files exceed the storage threshold) or an explicit monthly approximation that must be recorded as a method choice."
+      extreme_heat_days: "incompatible with monthly files. Requires daily tasmax."
+      dry_spell: "incompatible with monthly files. Requires daily pr."
+      solar_radiation_mean: "incompatible: no radiation variable found for LOCA2. Daymet srad has no projected counterpart."
+      vpd: "incompatible: no humidity or vapor pressure variable found (GFDL-ESM4). Treat as unverified for other models. Per the spec, VPD is then omitted for all groups."
+    limitations:
+      - "Projections are scenarios, not forecasts."
+      - "LOCA2 is trained on an 'unsplit Livneh' observation product (USGS description), not on Daymet. Historical and projected climatologies differ in bias."
+      - "tasmax/tasmin and pr come from different release versions in the directories read."
+      - "Only GFDL-ESM4 directories were read in detail."
+    verified_facts:
+      - fact: "27 model directories under NAmer/; model folders contain 0p0625deg run folders"
+        url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/"
+      - fact: "GFDL-ESM4 r1i1p1f1 has historical, ssp245, ssp370, ssp585; ssp245 variables are DTR, pr, tasmax, tasmin"
+        url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/GFDL-ESM4/0p0625deg/r1i1p1f1/ssp245/"
+      - fact: "tasmax ssp245: chunks 2015-2044, 2045-2074, 2075-2100; daily 9.8 GB or 8.5 GB, monthly 615 MB or 533 MB, county-average monthly 4.7 MB or 4.1 MB"
+        url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/GFDL-ESM4/0p0625deg/r1i1p1f1/ssp245/tasmax/"
+      - fact: "tasmax ssp585 listing with the same structure and sizes"
+        url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/GFDL-ESM4/0p0625deg/r1i1p1f1/ssp585/tasmax/"
+      - fact: "tasmax historical 1950-2014: daily 21 GB, monthly 1.3 GB, county-average 9.7 MB"
+        url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/GFDL-ESM4/0p0625deg/r1i1p1f1/historical/tasmax/"
+      - fact: "pr v20240915 ssp585 and ssp245: daily 3.6 GB (3.1 GB for 2075-2100), monthly 615 MB; historical daily 7.9 GB, monthly 1.3 GB; no county-average file listed"
+        url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/GFDL-ESM4/0p0625deg/r1i1p1f1/ssp585/pr/"
+      - fact: "USGS data description: LOCA2 v20240915 provides temperature and precipitation for 27 models under ssp245, ssp370 and ssp585; training data is unsplit Livneh"
+        url: "https://www.usgs.gov/data/cmip6-loca2-temperature-and-precipitation-variables-resilient-roadway-design-1950-2100"
+      - fact: "USGS county summaries of LOCA2 (v20220519) on TIGER 2023 counties, 1950-2100"
+        url: "https://www.usgs.gov/data/cmip6-loca2-spatial-summaries-counties-tiger-2023-1950-2100-contiguous-united-states"
+      - fact: "Method paper: Pierce et al. 2023, J. Hydrometeorology 24(5), 951-975, JHM-D-22-0194.1"
+        url: "https://journals.ametsoc.org/view/journals/hydr/24/5/JHM-D-22-0194.1.xml"
+    unverified:
+      - item: "license and data-use terms"
+        reason: "loca.ucsd.edu returned a TLS certificate error from this environment."
+      - item: "which of the 27 models carry hurs or other variables beyond GFDL-ESM4"
+        reason: "Only GFDL-ESM4 was listed in detail."
+      - item: "variable units and attributes in the files"
+        reason: "No file was downloaded."
+      - item: "which 2 models to use"
+        reason: "RESOLVED 2026-11-30: Project_Owner approved GFDL-ESM4 and ACCESS-CM2 (r1i1p1f1). ACCESS-CM2 directories have not been read in detail; its variables, sizes and units remain unverified until task 4.4."
+    alternatives:
+      - name: "LOCA (CMIP5)"
+        status: "not verified, not selected"
+        notes: "The spec lists LOCA as the alternative. LOCA2 is the CMIP6 successor; SSP scenarios are CMIP6, so LOCA (RCP) does not fit the ssp245/ssp585 config."
+      - name: "USGS CMIP6-LOCA2 county summaries (ScienceBase)"
+        status: "existence verified, files not read"
+        url: "https://www.usgs.gov/data/cmip6-loca2-spatial-summaries-counties-tiger-2023-1950-2100-contiguous-united-states"
+        notes: "County-level, registration-free route that would shrink the pr pull. Uses LOCA v20220519, which predates the 2024 precipitation update. Size unverified."
+
+  nass:
+    name: "USDA NASS Quick Stats, corn for grain, county level (bulk files)"
+    role: "production_weights_source"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://www.nass.usda.gov/datasets"
+    verification_date: "2026-11-30"
+    release: "live database; 57.9 million records at the time of the search snippets (not a pinned release)"
+    version: "not versioned; record the query date and record count in the run record"
+    access_method: "Quick Stats REST API https://quickstats.nass.usda.gov/api/api_GET/?key=KEY&... (max 50,000 records per call; GET /api/get_counts reports the count first). Bulk files: https://ftp.nass.usda.gov/quickstats/ (reported by a search result; a fetch of the FTP index timed out, unverified)."
+    license: "Governed by the NASS Terms of Service accepted at API-key registration (text not read). Official federal statistics; redistribution terms unverified."
+    requires_registration: false
+    requires_api_key: false
+    bulk_access: "Registration-free bulk files verified reachable 2026-11-30 at https://www.nass.usda.gov/datasets (listing page). The legacy host ftp.nass.usda.gov does not resolve from this machine (DNS failure). Crops file: https://www.nass.usda.gov/sites/default/files/datasets/qs.crops_20261128.txt.gz, HTTP 200, Content-Length 1,136,896,092 bytes (1.06 GiB), last-modified 2026-11-28. Not downloaded."
+    api_key_gate: "Not needed. Pending API-key gate is raised only if the bulk files fail at task 4.4."
+    download_size_gb: 1.06
+    on_disk_size_gb: 0.1
+    cpu_hours: 0.3
+    peak_ram_gb: 2
+    size_basis: "Download is the full qs.crops gzip (1.06 GiB, measured by HTTP HEAD, not an estimate). On-disk keeps only the filtered subset (corn for grain, county level, harvested area and production), streamed in chunks; that subset size is an ESTIMATE. The raw gzip is not kept unless disk allows."
+    objectives: [WHERE, WHAT_NEXT]
+    variables:
+      - "CORN, GRAIN - ACRES HARVESTED"
+      - "CORN, GRAIN - PRODUCTION, MEASURED IN BU"
+    acquired:
+      date: "2026-12-01"
+      file: "qs.crops_20261201.txt.gz (the listing page rotated the name from 20261128), 1,136,955,577 bytes"
+      records_read: 23959553
+      short_desc_confirmed: ["CORN, GRAIN - ACRES HARVESTED", "CORN, GRAIN - PRODUCTION, MEASURED IN BU"]
+      years: [1995, 2025]
+      county_year_rows: 52665
+      counties: 2361
+      note: "Suppressed values: 0 rows needed dropping. 7,282 rows of the filtered set were county code 998 (other, combined counties) and were dropped (not a county)."
+    missing:
+      - "counties not published in a year are absent, not zero"
+    units:
+      harvested_area: "acres (county estimate tables show Harvested for Grain in acres)"
+      production: "bushels (county estimate tables show Production in bushels)"
+      conversion_to_metric: "1 bu of shelled corn = 56 lb = 25.40 kg; 1 acre = 0.4047 ha"
+    coverage:
+      geography: "County level in the NASS row-crops county-estimates program: corn for grain in 31 states (June 2026 methodology note, as quoted in a search result)"
+      years: "unverified"
+      suppression: "County estimates are not published when estimated harvested acres are below 100, reports are insufficient, or confidentiality cannot be guaranteed (state county-estimates pages)"
+    limitations:
+      - "Counties without a published estimate are missing, not zero. Production weights must renormalize over included counties."
+      - "County estimates cover 31 states only; production in other states is absent."
+      - "NASS also reports Census of Agriculture county data every five years; this is a separate series."
+    verified_facts:
+      - fact: "API requires agreeing to the Terms of Service and an API key (emailed on registration); 50,000-record cap per request; get_counts function"
+        url: "https://quickstats.nass.usda.gov/api"
+      - fact: "Unauthenticated and invalid-key requests to api_GET return HTTP 401 (observed 2026-11-30)"
+        url: "https://quickstats.nass.usda.gov/api/api_GET/"
+      - fact: "Row-crops county estimates program: corn for grain in 31 states (06/2026 methodology note, from a search result; the PDF itself returned 404 on fetch)"
+        url: "https://www.nass.usda.gov/Publications/Methodology_and_Data_Quality/County_Estimates_Row_Crops/06_2026/rcceqm26.pdf"
+      - fact: "County estimates table columns: planted, harvested for grain (acres), yield, production (bushels), 2024 and 2025 (North Carolina example)"
+        url: "https://www.nass.usda.gov/Statistics_by_State/North_Carolina/Publications/County_Estimates/Corn.pdf"
+    unverified:
+      - item: "the number of states in the county series"
+        reason: "Not tabulated; counties and rows are counted in the ingestion report."
+      - item: "redistribution terms"
+        reason: "Terms of Service text not read."
+      - item: "legacy ftp.nass.usda.gov host"
+        reason: "Does not resolve from this machine (2026-11-30); the https bulk path replaces it."
+    alternatives:
+      - name: "Quick Stats bulk files (FTP) and the Quick Stats web UI export"
+        status: "unverified"
+        notes: "A registration-free path may exist through the bulk files at ftp.nass.usda.gov/quickstats and the interactive Quick Stats export. Not confirmed; check in task 2.4 before asking for a key."
+
+  soil:
+    name: "Soil data: G2F-provided soil files first, SSURGO/gSSURGO as fallback"
+    role: "soil_covariates"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://data.cyverse.org/dav-anon/iplant/commons/cyverse_curated/GenomesToFields_GenotypeByEnvironment_PredictionCompetition_2025/Training_data/"
+    verification_date: "2026-11-30"
+    release: "same CyVerse release as g2f (files dated 2025-02-21)"
+    version: "see g2f"
+    doi: "10.25739/78mn-4394"
+    access_method: "Included in the g2f anonymous download: Training_data/3_Training_Soil_Data_2015_2023.csv (27 KB) and Testing_data/3_Testing_Soil_Data_2024.csv (3.6 KB)."
+    license: "same as g2f (NOT CONFIRMED)"
+    requires_registration: false
+    requires_api_key: false
+    download_size_gb: 0.0001
+    on_disk_size_gb: 0.001
+    cpu_hours: 0.01
+    peak_ram_gb: 0.5
+    size_basis: "Provider-listed file sizes (27K and 3.6K). Already counted inside the g2f estimate; shown separately for the readiness gate."
+    objectives: [WHAT]
+    variables:
+      - "G2F soil sample results by environment (column names not read)"
+    missing:
+      - "soil column names and units not verified (README not read, no file downloaded)"
+      - "soil years begin 2015 per file name; 2014 environments have no soil file"
+      - "G2F soil is per field sample, not a map; not usable for regions without trials (WHERE)"
+    units:
+      soil: "unverified"
+    coverage:
+      years: "2015-2023 training, 2024 test (from file names)"
+    limitations:
+      - "G2F soil exists only for trial sites, so it cannot describe untested regions."
+      - "Precipitation is not soil water status; soil texture is not a substitute for a water balance."
+    verified_facts:
+      - fact: "Soil files and their sizes in the anonymous listing"
+        url: "https://data.cyverse.org/dav-anon/iplant/commons/cyverse_curated/GenomesToFields_GenotypeByEnvironment_PredictionCompetition_2025/Training_data/"
+      - fact: "Data note lists soil data among the dataset components"
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12983533/"
+    unverified:
+      - item: "soil variable names, units, lab methods"
+        reason: "Not read."
+    alternatives:
+      - name: "gSSURGO / SSURGO (USDA NRCS)"
+        status: "unverified, not selected (fallback only)"
+        url: "https://www.nrcs.usda.gov/resources/data-and-reports/gridded-soil-survey-geographic-gssurgo-database"
+        notes: "A search result from the NRCS page says the gSSURGO CONUS database is too large for one zip and is split into several files. Size, license and release were not read (the NRCS page timed out). The SSURGO Portal and Web Soil Survey are alternative routes. Do not pull without a Decision_Gate."
+
+  census_gazetteer:
+    name: "U.S. Census Bureau 2021 Gazetteer counties file (county internal points and land area)"
+    role: "county_centroids"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2021_Gazetteer/2021_Gaz_counties_national.zip"
+    verification_date: "2026-12-01"
+    release: "Census Bureau Gazetteer files, 2021 vintage (county boundaries as of 2021)"
+    version: "2021_Gaz_counties_national.zip"
+    doi: "none"
+    access_method: "Anonymous HTTPS download from www2.census.gov (HTTP 200, 141,614 bytes, application/zip on 2026-12-01)."
+    license: "U.S. Census Bureau data are a federal government work, public domain in the United States (17 U.S.C. 105). The Gazetteer page's own terms text was not read; the file carries no license field."
+    requires_registration: false
+    requires_api_key: false
+    download_size_gb: 0.00014
+    on_disk_size_gb: 0.0005
+    cpu_hours: 0.001
+    peak_ram_gb: 0.1
+    size_basis: "MEASURED: Content-Length 141,614 bytes; 3,221 county and county-equivalent rows."
+    objectives: [WHERE, WHAT_NEXT]
+    variables:
+      - "GEOID (5-digit county FIPS), USPS (state), NAME, ALAND_SQMI, INTPTLAT, INTPTLONG (internal point, decimal degrees)"
+    missing:
+      - "The internal point is the Census-defined interior point of the county polygon, not a population or cropland centroid. Corn is grown unevenly inside a county, so the point need not sit on cropland."
+    units:
+      coordinates: "decimal degrees (datum not stated in the file; treated as WGS84, the difference is far below the 1 km Daymet pixel and the 1/16 degree LOCA2 grid)"
+      land_area: "square miles"
+    coverage:
+      geography: "United States counties and county equivalents, 2021 vintage"
+    limitations:
+      - "Counties with a 2021 FIPS code that NASS reports under an older code would not join; 0 of the 2,335 counties with a published production lacked a centroid."
+    verified_facts:
+      - fact: "File reachable, 141,614 bytes, 3,221 rows; columns read from the file header"
+        url: "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2021_Gazetteer/2021_Gaz_counties_national.zip"
+    unverified:
+      - item: "Terms text on the Census Gazetteer web page"
+        reason: "Not read. Public-domain status rests on the federal-government-work rule."
+# ---------------------------------------------------------------------------
+# Ingest subset settings (task 4.3). Read by trialshift.ingest.* adapters. Values are the planned
+# regional and temporal SUBSET; file names and column names marked "unverified" must be confirmed
+# against real files in task 4.4. Nothing here triggers a download by itself.
+# ---------------------------------------------------------------------------
+ingest:
+  processed_dir: "data/processed"
+  request_timeout_s: 60
+  request_delay_s: 0.3           # pause between sequential API calls (Daymet), seconds
+  g2f:
+    base_url: "https://data.cyverse.org/dav-anon/iplant/commons/cyverse_curated/GenomesToFields_GenotypeByEnvironment_PredictionCompetition_2025/"
+    subdirs: ["Training_data", "Testing_data"]
+    # Regexes on the file name. The soil files belong to the soil adapter. The VCF (55 MB) is not needed.
+    include_patterns: ["\\.csv$", "(?i)Genotype_Data.*Hybrids_numerical\\.txt$", "(?i)^key_inbreds.*\\.txt$"]
+    exclude_patterns: ["(?i)soil", "(?i)\\.vcf"]
+    # Logical role per file (regex on the file name, case-insensitive), first match wins.
+    # Verified at 4.4 against the real files (2026-11-30).
+    file_roles:
+      weather_full: "(?i)weather.*full_year"
+      weather_seasons: "(?i)weather.*seasons_only"
+      trait: "(?i)trait"
+      meta: "(?i)meta"
+      genotype: "(?i)genotype_data"
+      key_inbreds: "(?i)^key_inbreds"
+      ec: "(?i)_ec_"
+      submission_template: "(?i)submission_template"
+    # Verified column names (see docs/data_catalog.md). Coordinates come from the weather station;
+    # the mean of the four field corners is the fallback; planting/harvest dates come from the
+    # plot-level Date_Planted / Date_Harvested of the trait file (m/d/yy).
+    env_columns:
+      station_lat: "Weather_Station_Latitude (in decimal numbers NOT DMS)"
+      station_lon: "Weather_Station_Longitude (in decimal numbers NOT DMS)"
+      corner_lat_prefix: "Latitude_of_Field_Corner_"
+      corner_lon_prefix: "Longitude_of_Field_Corner_"
+      meta_planting_date: "Date_Planted"
+    year_column: "Year"
+    year_min: 2014
+    year_max: 2023
+  soil:
+    base_url_from: "g2f"
+    files:
+      - "Training_data/3_Training_Soil_Data_2015_2023.csv"
+      - "Testing_data/3_Testing_Soil_Data_2024.csv"
+  weather:
+    api_url: "https://daymet.ornl.gov/single-pixel/api/data"
+    variables: ["tmax", "tmin", "prcp"]    # vp, srad are not needed for the four approved covariates
+    start_year: 1995
+    end_year: 2023
+    lat_range: [14.5, 52.0]
+    lon_range: [-131.0, -53.0]
+    max_points: 3000
+    # Points come from, in order: inline list, a CSV with point_id,lat,lon, and (optional) the G2F
+    # meta table when the listed column names exist in it (UNVERIFIED names).
+    retries: 5                   # retries per request on connection errors, timeouts, 408/429/5xx
+    backoff_s: 5.0               # first wait; doubles each retry
+    # Point file written by the regions stage: trial locations (rounded coordinates) plus the
+    # selected county centroids (point_id,lat,lon,kind). Relative paths are resolved from the project root.
+    points: []
+    points_file: "data/processed/points_weather.csv"
+    g2f_meta_columns: null
+    alternates:                  # same interface; PRISM / NASA POWER are not implemented
+      - "prism"
+      - "nasa_power"
+  projection:
+    base_url: "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/"
+    resolution_dir: "0p0625deg"
+    variables: ["tasmax", "tasmin", "pr"]
+    scenarios_historical: "historical"
+    historical_years: [1995, 2014]
+    # Years taken from climate_gap.scenarios (period_start_year, period_end_year).
+    # Monthly files only; county-average files are excluded.
+    # Temperature comes from the small county-average files, precipitation from the full-grid files
+    # (decision D-008). Verified 2026-12-01: tasmax and tasmin have *.monthly.US_county_avg.nc, pr has none.
+    county_variables: ["tasmax", "tasmin"]
+    county_regex: "\\.monthly\\.US_county_avg\\.nc$"
+    retries: 5
+    backoff_s: 10.0
+    file_regex: "\\.monthly\\.nc$"
+    exclude_regex: "county_avg"
+    points: []
+    points_file: "data/processed/points_projection.csv"
+  nass:
+    # The listing page rotates the file name; 20261128 was replaced by 20261201 on the listing page
+    # (verified 2026-12-01, HTTP 200, Content-Length 1,136,955,577 bytes). Same dataset, same page.
+    bulk_url: "https://www.nass.usda.gov/sites/default/files/datasets/qs.crops_20261201.txt.gz"
+    listing_url: "https://www.nass.usda.gov/datasets"
+    year_min: 1995
+    year_max: 2025
+    commodity: "CORN"
+    util_practice: "GRAIN"
+    agg_level: "COUNTY"
+    source_desc: ["SURVEY"]
+    short_desc:
+      harvested_acres: "CORN, GRAIN - ACRES HARVESTED"
+      production_bu: "CORN, GRAIN - PRODUCTION, MEASURED IN BU"
+    chunksize: 500000
+    acre_to_ha: 0.40468564224
+    bu_to_mg: 0.025401172   # 56 lb/bu = 25.4012 kg
+  regions:
+    # U.S. Census Bureau Gazetteer counties file (federal statistical product, public domain).
+    gazetteer_url: "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2021_Gazetteer/2021_Gaz_counties_national.zip"
+    max_counties: 1500           # above this many published counties, keep the top counties by production
+    coverage_target: 0.95        # share of summed mean production the kept counties must cover

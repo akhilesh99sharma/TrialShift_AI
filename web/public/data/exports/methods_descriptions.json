@@ -1,0 +1,452 @@
+{
+  "description": "Methods description assembled from the existing run outputs listed under 'sources'. No value here is recomputed.",
+  "sources": [
+    "outputs/prediction/model_descriptions.json",
+    "outputs/prediction/split_metadata.json",
+    "outputs/climate_gap/methodology_metadata.json",
+    "outputs/allocation/assumptions.json"
+  ],
+  "objective_1_climate_gap": {
+    "config": {
+      "season_window": {
+        "method": "planting_date",
+        "fallback_start_mmdd": "05-01",
+        "fallback_end_mmdd": "09-30",
+        "shift_days": 14
+      },
+      "covariates": [
+        "tmax_mean",
+        "tmin_mean",
+        "precip_total",
+        "gdd_monthly_approx"
+      ],
+      "covariate_notes": {
+        "gdd_monthly_approx": {
+          "method": "Monthly-approximation growing degree days: for each growing-season month, GDD_m = days_in_month * max(0, min(Tmean_m, 30) - 10) with Tmean_m = (tmax_mean_m + tmin_mean_m) / 2 in degC and the standard maize 10/30 degC thresholds; summed over the season. Applied identically to historical (Daymet) and projected (LOCA2) groups, with Daymet aggregated to monthly means first. Underestimates GDD relative to the daily method (Jensen's inequality, no daily clipping); the bias is shared by all groups but not removed. Method to be documented in docs/methodology.md at task 6.1.",
+          "base_temp_c": 10,
+          "cap_temp_c": 30
+        }
+      },
+      "dropped_covariates": [
+        {
+          "name": "solar_radiation_mean",
+          "reason": "No LOCA2 counterpart; omitted for all groups."
+        },
+        {
+          "name": "vpd",
+          "reason": "No LOCA2 humidity or vapor-pressure variable; omitted for all groups."
+        }
+      ],
+      "out_of_scope_covariates": [
+        {
+          "name": "extreme_heat_days",
+          "reason": "Needs daily tasmax; LOCA2 daily files exceed 100 GB."
+        },
+        {
+          "name": "dry_spell",
+          "reason": "Needs daily pr; LOCA2 daily files exceed 100 GB."
+        }
+      ],
+      "scenarios": {
+        "pathways": [
+          "ssp245",
+          "ssp585"
+        ],
+        "period_start_year": 2041,
+        "period_end_year": 2060,
+        "climate_models": [
+          "GFDL-ESM4",
+          "ACCESS-CM2"
+        ],
+        "model_runs": {
+          "GFDL-ESM4": "r1i1p1f1",
+          "ACCESS-CM2": "r1i1p1f1"
+        },
+        "temporal_resolution": "monthly"
+      },
+      "baseline": {
+        "method": "baseline_period_overlap",
+        "period_start_year": 1995,
+        "period_end_year": 2014,
+        "min_years": 20,
+        "justification": "Approved 2026-11-30: 20-year historical overlap of Daymet (1980 onward) and LOCA2 historical (to 2014)."
+      },
+      "distance_metric": "euclidean",
+      "threshold_rule": {
+        "type": "percentile",
+        "percentile": 95
+      },
+      "sensitivity": {
+        "threshold_percentiles": [
+          90,
+          99
+        ],
+        "covariate_subsets": {
+          "temperature_only": [
+            "tmax_mean",
+            "tmin_mean",
+            "gdd_monthly_approx"
+          ],
+          "no_gdd": [
+            "tmax_mean",
+            "tmin_mean",
+            "precip_total"
+          ]
+        },
+        "weighting": [
+          "weighted",
+          "unweighted"
+        ],
+        "climate_model_subsets": {
+          "GFDL-ESM4": [
+            "GFDL-ESM4"
+          ],
+          "ACCESS-CM2": [
+            "ACCESS-CM2"
+          ]
+        },
+        "scenario_subsets": {
+          "ssp245": [
+            "ssp245"
+          ],
+          "ssp585": [
+            "ssp585"
+          ]
+        },
+        "window_shift_days": [
+          -14,
+          14
+        ]
+      },
+      "projection_treatment": {
+        "method": "delta",
+        "temperature": "additive",
+        "precipitation": "ratio",
+        "precip_ratio_min_reference_mm": 1.0
+      }
+    },
+    "baseline": {
+      "method": "baseline_period_overlap",
+      "years": [
+        1995,
+        2014
+      ],
+      "justification": "Approved 2026-11-30: 20-year historical overlap of Daymet (1980 onward) and LOCA2 historical (to 2014)."
+    },
+    "projection_treatment": {
+      "method": "delta",
+      "temperature": "additive",
+      "precipitation": "ratio",
+      "precip_ratio_min_reference_mm": 1.0
+    },
+    "gap_score_definition": "w_r * max(0, d_r - T) / T, w_r normalized production weight over included regions (1/n unweighted); national Gap_Score is the sum over regions",
+    "coverage_distance": "nearest-neighbour Euclidean distance to a trial location-year, covariates standardized with trial mean and std",
+    "decisions": [
+      "D-009",
+      "D-010",
+      "D-011",
+      "D-012",
+      "D-013",
+      "D-016"
+    ],
+    "window_method_counts": {
+      "planting_date": 279,
+      "regional_calendar": 0
+    },
+    "data_version": "Daymet V4 R1 monthly (1995-2023, single pixel); LOCA2 monthly, GFDL-ESM4 and ACCESS-CM2 r1i1p1f1, historical 1995-2014 and ssp245/ssp585 2041-2060; USDA NASS Quick Stats qs.crops_20261201 (corn for grain, county); G2F 2024 competition environments (DOI 10.25739/78mn-4394), aggregated to location level",
+    "sources": {
+      "nass_file": "E:\\TrialShift_AI\\data\\processed\\nass_county_corn.parquet",
+      "projection_file": "E:\\TrialShift_AI\\data\\processed\\projection_monthly.parquet",
+      "weather_file": "E:\\TrialShift_AI\\data\\processed\\weather_monthly.parquet",
+      "environments_file": "E:\\TrialShift_AI\\data\\processed\\g2f_environments.parquet",
+      "point_map_file": "E:\\TrialShift_AI\\data\\processed\\g2f_env_point_map.parquet",
+      "counties_file": "E:\\TrialShift_AI\\data\\processed\\study_counties.parquet"
+    },
+    "limitations": [
+      "Projections are scenarios, not forecasts or observations.",
+      "Trial-location coverage does not verify operational feasibility. Candidate regions and climate analogues are climate suitability only; their operational status is not assessed.",
+      "Seasonal precipitation is not soil water status: it ignores soil storage, runoff, irrigation and evapotranspiration.",
+      "gdd_monthly_approx uses monthly mean temperatures without daily clipping at the 10/30 degC thresholds; it underestimates daily-method GDD. The bias is shared by all groups but not removed.",
+      "Projected covariates are the Daymet 1995-2014 baseline plus a per-county, per-month LOCA2 change (additive for temperature, ratio for precipitation). LOCA2 temperature is a county average and LOCA2 precipitation is the 1/16-degree cell nearest the county centroid, so the delta carries that spatial mismatch. Change in variability is not represented.",
+      "Targets are counties represented by the Census internal point, not by cropland. Counties use the fixed 1 May to 30 September window; trial environments use their planting date.",
+      "Two climate models (one run each) and two pathways for one 20-year period: the range across them understates structural uncertainty and is not a probability interval.",
+      "Coverage_Threshold is a calibrated percentile of historical distances. By construction about 5 percent of historical counties lie above it, so the observed share is not an independent finding.",
+      "Solar radiation and VPD are omitted for all groups; extreme heat days and dry spells are out of scope (daily LOCA2 data are not used). Heat-extreme and drought-spell exposure is not assessed.",
+      "G2F is a public trial network and does not represent all commercial or public maize trials.",
+      "Production weights are the mean 1995-2014 NASS corn-for-grain production of the counties in the study set (997 counties, 95 percent of published production); future cropping patterns are not modeled.",
+      "Trial environments without coordinates, outside the Daymet extent or without weather for the full season window (including the 2024 test-year environments) are excluded and listed in coverage_exclusions.csv.",
+      "PCA is an explanatory visualization only; every reported coverage metric is computed from Coverage_Distance in the full standardized covariate space.",
+      "County polygons are not available; maps show county centroids as points."
+    ],
+    "precipitation_additive_fallback_region_months": {
+      "ssp245/GFDL-ESM4": 80,
+      "ssp585/GFDL-ESM4": 80,
+      "ssp245/ACCESS-CM2": 180,
+      "ssp585/ACCESS-CM2": 180
+    }
+  },
+  "objective_2_prediction": {
+    "models": [
+      {
+        "name": "ridge",
+        "kind": "ridge",
+        "role": "baseline",
+        "ablation_of": null,
+        "feature_groups": [
+          "env"
+        ],
+        "feature_information_label": "uses Retrospective_Features",
+        "params": {
+          "alpha": 10.0
+        },
+        "genotype_reduction": null
+      },
+      {
+        "name": "genomic_ridge",
+        "kind": "ridge",
+        "role": "ml",
+        "ablation_of": null,
+        "feature_groups": [
+          "env",
+          "genotype"
+        ],
+        "feature_information_label": "uses Retrospective_Features",
+        "params": {
+          "alpha": 100.0
+        },
+        "genotype_reduction": {
+          "method": "truncated_svd",
+          "n_components": 50
+        }
+      },
+      {
+        "name": "genomic_ridge_env_only",
+        "kind": "ridge",
+        "role": "ablation",
+        "ablation_of": "genomic_ridge",
+        "feature_groups": [
+          "env"
+        ],
+        "feature_information_label": "uses Retrospective_Features",
+        "params": {
+          "alpha": 100.0
+        },
+        "genotype_reduction": null
+      },
+      {
+        "name": "genomic_ridge_genotype_only",
+        "kind": "ridge",
+        "role": "ablation",
+        "ablation_of": "genomic_ridge",
+        "feature_groups": [
+          "genotype"
+        ],
+        "feature_information_label": "uses only information available before planting",
+        "params": {
+          "alpha": 100.0
+        },
+        "genotype_reduction": {
+          "method": "truncated_svd",
+          "n_components": 50
+        }
+      },
+      {
+        "name": "hgb",
+        "kind": "hgb",
+        "role": "ml",
+        "ablation_of": null,
+        "feature_groups": [
+          "env",
+          "genotype"
+        ],
+        "feature_information_label": "uses Retrospective_Features",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.1,
+          "max_depth": null,
+          "early_stopping": false
+        },
+        "genotype_reduction": {
+          "method": "truncated_svd",
+          "n_components": 50
+        }
+      },
+      {
+        "name": "hgb_env_only",
+        "kind": "hgb",
+        "role": "ablation",
+        "ablation_of": "hgb",
+        "feature_groups": [
+          "env"
+        ],
+        "feature_information_label": "uses Retrospective_Features",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.1,
+          "max_depth": null,
+          "early_stopping": false
+        },
+        "genotype_reduction": null
+      },
+      {
+        "name": "hgb_genotype_only",
+        "kind": "hgb",
+        "role": "ablation",
+        "ablation_of": "hgb",
+        "feature_groups": [
+          "genotype"
+        ],
+        "feature_information_label": "uses only information available before planting",
+        "params": {
+          "max_iter": 200,
+          "learning_rate": 0.1,
+          "max_depth": null,
+          "early_stopping": false
+        },
+        "genotype_reduction": {
+          "method": "truncated_svd",
+          "n_components": 50
+        }
+      }
+    ],
+    "split": {
+      "split_id": "split-20261205T155001.8849-s101",
+      "group_key": "location_year",
+      "seed": 101,
+      "fractions": {
+        "train": 0.6,
+        "tune": 0.2,
+        "test": 0.2
+      },
+      "partitions": {
+        "primary": {
+          "holdout_years": [],
+          "n_groups": {
+            "train": 164,
+            "tune": 54,
+            "test": 54
+          },
+          "n_records": {
+            "train": 95275,
+            "tune": 33810,
+            "test": 35836
+          }
+        },
+        "future_like": {
+          "holdout_years": [
+            2023
+          ],
+          "n_groups": {
+            "train": 184,
+            "tune": 61,
+            "test": 27
+          },
+          "n_records": {
+            "train": 109103,
+            "tune": 37544,
+            "test": 18274
+          }
+        }
+      }
+    },
+    "skipped_tasks": [
+      {
+        "partition": "primary",
+        "reason": "hybrid-disjoint test set has 19 hybrids / 28 records, below configured minimum 20 hybrids / 200 records",
+        "status": "not evaluated",
+        "task": "new_hybrid"
+      },
+      {
+        "partition": "future_like",
+        "reason": "hybrid-disjoint test set has 7 hybrids / 110 records, below configured minimum 20 hybrids / 200 records",
+        "status": "not evaluated",
+        "task": "new_hybrid"
+      }
+    ]
+  },
+  "objective_3_allocation": {
+    "decision_unit": "site_year",
+    "feasibility_rule": "county_has_complete_projected_covariates",
+    "candidate_pool": {
+      "ssp245": {
+        "decision_unit": "site_year",
+        "feasibility_rule": "county_has_complete_projected_covariates",
+        "n_candidates": 997,
+        "n_excluded": 0
+      },
+      "ssp585": {
+        "decision_unit": "site_year",
+        "feasibility_rule": "county_has_complete_projected_covariates",
+        "n_candidates": 997,
+        "n_excluded": 0
+      }
+    },
+    "cost_assumptions": {
+      "low": {
+        "value": 1.0,
+        "label": "hypothetical"
+      },
+      "medium": {
+        "value": 2.0,
+        "label": "hypothetical"
+      },
+      "high": {
+        "value": 4.0,
+        "label": "hypothetical"
+      }
+    },
+    "cost_structure": {
+      "type": "state_stratum",
+      "new_state_multiplier": 1.5,
+      "applied": "hypothetical: per-site-year cost = cost assumption x multiplier; counties in a state with no existing G2F trial location x 1.5",
+      "label": "hypothetical"
+    },
+    "budget_levels": [
+      5.0,
+      10.0,
+      20.0,
+      40.0
+    ],
+    "random_baseline_seeds": 100,
+    "objective": "weighted Coverage_Distance reduction",
+    "baselines": [
+      "stratified (by state)",
+      "random (mean, 5th/95th percentile)",
+      "coverage_only (unweighted targets)"
+    ],
+    "trial_locations": 199,
+    "trial_states_with_g2f_location": [
+      "AR",
+      "CO",
+      "DE",
+      "GA",
+      "IA",
+      "IL",
+      "IN",
+      "KS",
+      "MI",
+      "MN",
+      "MO",
+      "NC",
+      "NE",
+      "NY",
+      "OH",
+      "SC",
+      "SD",
+      "TX",
+      "WI"
+    ],
+    "genotype_aware_extension": "not implemented (optional)",
+    "retrospective_config": {
+      "selection_years": [
+        2014,
+        2021
+      ],
+      "evaluation_years": [
+        2023
+      ],
+      "unit_cost": 1.0,
+      "model": "genomic_ridge"
+    }
+  }
+}

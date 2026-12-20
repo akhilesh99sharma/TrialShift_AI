@@ -1,0 +1,15 @@
+partition,model,role,conformal_target_coverage,interval_empirical_coverage,interval_calibrated,mean_interval_width
+primary,ridge,baseline,0.8,0.783986818588025,True,7.283604385492186
+primary,genomic_ridge,ml,0.8,0.7351709115281502,False,6.686150782719725
+primary,genomic_ridge_env_only,ablation,0.8,0.783958891867739,True,7.286113825727538
+primary,genomic_ridge_genotype_only,ablation,0.8,0.7671470062555853,True,7.69825117630371
+primary,hgb,ml,0.8,0.7419291778373548,False,6.881515796591062
+primary,hgb_env_only,ablation,0.8,0.7645777479892761,True,7.355660986131955
+primary,hgb_genotype_only,ablation,0.8,0.7726764968722073,True,7.551170765143004
+future_like,ridge,baseline,0.8,0.8077515965646334,True,7.9845370559179685
+future_like,genomic_ridge,ml,0.8,0.7857850693679806,True,7.219922984680174
+future_like,genomic_ridge_env_only,ablation,0.8,0.8073662188945167,True,7.993674327392579
+future_like,genomic_ridge_genotype_only,ablation,0.8,0.7455956837700947,False,7.885532166567383
+future_like,hgb,ml,0.8,0.8427108566395067,True,7.787587912498033
+future_like,hgb_env_only,ablation,0.8,0.8203038978198635,True,8.577736386930578
+future_like,hgb_genotype_only,ablation,0.8,0.741026205681568,False,7.65596286812972

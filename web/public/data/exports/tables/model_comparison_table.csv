@@ -1,0 +1,15 @@
+partition,model,role,ablation_of,feature_information_label,n_test,n_test_envs,mae,rmse,r2
+primary,ridge,baseline,nan,uses Retrospective_Features,35808,54,2.391982023481887,3.013461051961915,0.10516853059015185
+primary,genomic_ridge,ml,nan,uses Retrospective_Features,35808,54,2.3995137768826567,3.0061700696343605,0.10949333038654219
+primary,genomic_ridge_env_only,ablation,genomic_ridge,uses Retrospective_Features,35808,54,2.386193075971152,3.00874445918039,0.10796747348224256
+primary,genomic_ridge_genotype_only,ablation,genomic_ridge,uses only information available before planting,35808,54,2.567700273921173,3.20038227331329,-0.009284946856187304
+primary,hgb,ml,nan,uses Retrospective_Features,35808,54,2.4437473429988876,3.1029077565277055,0.051258684353469364
+primary,hgb_env_only,ablation,hgb,uses Retrospective_Features,35808,54,2.488683560744734,3.1604824528340525,0.015724102572267085
+primary,hgb_genotype_only,ablation,hgb,uses only information available before planting,35808,54,2.4939054494795694,3.1367943752698686,0.030423268259377023
+future_like,ridge,baseline,nan,uses Retrospective_Features,18164,27,2.4508344545785836,3.032012994543336,0.18990368495800636
+future_like,genomic_ridge,ml,nan,uses Retrospective_Features,18164,27,2.3104325174852165,2.8638568712562114,0.27726820911060446
+future_like,genomic_ridge_env_only,ablation,genomic_ridge,uses Retrospective_Features,18164,27,2.453558797155061,3.0355872934099573,0.18799258955935405
+future_like,genomic_ridge_genotype_only,ablation,genomic_ridge,uses only information available before planting,18164,27,2.6883867985304897,3.306943828985708,0.0363303610919693
+future_like,hgb,ml,nan,uses Retrospective_Features,18164,27,2.159923291405628,2.728299645565918,0.34406821955346123
+future_like,hgb_env_only,ablation,hgb,uses Retrospective_Features,18164,27,2.499183812744909,3.131553789919161,0.13583973743773392
+future_like,hgb_genotype_only,ablation,hgb,uses only information available before planting,18164,27,2.6269178091284555,3.227893831643608,0.0818512991500524

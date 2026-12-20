@@ -1,0 +1,624 @@
+{
+  "entries": [
+    {
+      "path": "outputs/allocation/assumptions.json",
+      "files": [
+        "allocation/assumptions.json"
+      ],
+      "manifest": "allocation/assumptions.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:44Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/candidate_scores.csv",
+      "files": [
+        "allocation/candidate_scores.csv"
+      ],
+      "manifest": "allocation/candidate_scores.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:44Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/county_selection_ssp245.geojson",
+      "files": [
+        "allocation/county_selection_ssp245.geojson"
+      ],
+      "manifest": "allocation/county_selection_ssp245.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "89639e73-c265-4ea8-9012-45777d4bf629",
+      "generated_at": "2026-12-08T22:03:05Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/county_selection_ssp585.geojson",
+      "files": [
+        "allocation/county_selection_ssp585.geojson"
+      ],
+      "manifest": "allocation/county_selection_ssp585.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "89639e73-c265-4ea8-9012-45777d4bf629",
+      "generated_at": "2026-12-08T22:03:05Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/figures/coverage_vs_budget.png",
+      "files": [
+        "allocation/figures/coverage_vs_budget.png",
+        "allocation/figures/coverage_vs_budget.svg"
+      ],
+      "manifest": "allocation/figures/coverage_vs_budget.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:45Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/figures/retrospective_mae_spearman.png",
+      "files": [
+        "allocation/figures/retrospective_mae_spearman.png",
+        "allocation/figures/retrospective_mae_spearman.svg"
+      ],
+      "manifest": "allocation/figures/retrospective_mae_spearman.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:46Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/figures/selected_counties_map.png",
+      "files": [
+        "allocation/figures/selected_counties_map.png",
+        "allocation/figures/selected_counties_map.svg"
+      ],
+      "manifest": "allocation/figures/selected_counties_map.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:46Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/matched_budget_comparison.csv",
+      "files": [
+        "allocation/matched_budget_comparison.csv"
+      ],
+      "manifest": "allocation/matched_budget_comparison.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:44Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/retrospective_metrics.json",
+      "files": [
+        "allocation/retrospective_metrics.json"
+      ],
+      "manifest": "allocation/retrospective_metrics.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:45Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/selected_counties.csv",
+      "files": [
+        "allocation/selected_counties.csv"
+      ],
+      "manifest": "allocation/selected_counties.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:44Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/selected_counties_map.geojson",
+      "files": [
+        "allocation/selected_counties_map.geojson"
+      ],
+      "manifest": "allocation/selected_counties_map.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:44Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/allocation/sensitivity_grid.json",
+      "files": [
+        "allocation/sensitivity_grid.json"
+      ],
+      "manifest": "allocation/sensitivity_grid.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "e82d1048-5f46-45f4-af74-01448247075b",
+      "generated_at": "2026-12-06T06:58:44Z",
+      "objective": "objective_3_allocation"
+    },
+    {
+      "path": "outputs/climate_gap/candidate_regions.csv",
+      "files": [
+        "climate_gap/candidate_regions.csv"
+      ],
+      "manifest": "climate_gap/candidate_regions.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:38Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/climate_space_comparison.csv",
+      "files": [
+        "climate_gap/climate_space_comparison.csv"
+      ],
+      "manifest": "climate_gap/climate_space_comparison.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:38Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/climate_space_explanatory.csv",
+      "files": [
+        "climate_gap/climate_space_explanatory.csv"
+      ],
+      "manifest": "climate_gap/climate_space_explanatory.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:38Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/county_climate_profile.csv",
+      "files": [
+        "climate_gap/county_climate_profile.csv"
+      ],
+      "manifest": "climate_gap/county_climate_profile.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "1b89a3c1-dd93-4cc5-a547-6a004cf7e3b8",
+      "generated_at": "2026-12-18T19:41:23Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/county_gap_observed.geojson",
+      "files": [
+        "climate_gap/county_gap_observed.geojson"
+      ],
+      "manifest": "climate_gap/county_gap_observed.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "89639e73-c265-4ea8-9012-45777d4bf629",
+      "generated_at": "2026-12-08T22:03:05Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/county_gap_ssp245.geojson",
+      "files": [
+        "climate_gap/county_gap_ssp245.geojson"
+      ],
+      "manifest": "climate_gap/county_gap_ssp245.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "89639e73-c265-4ea8-9012-45777d4bf629",
+      "generated_at": "2026-12-08T22:03:05Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/county_gap_ssp585.geojson",
+      "files": [
+        "climate_gap/county_gap_ssp585.geojson"
+      ],
+      "manifest": "climate_gap/county_gap_ssp585.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "89639e73-c265-4ea8-9012-45777d4bf629",
+      "generated_at": "2026-12-08T22:03:05Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/county_production.csv",
+      "files": [
+        "climate_gap/county_production.csv"
+      ],
+      "manifest": "climate_gap/county_production.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "1b89a3c1-dd93-4cc5-a547-6a004cf7e3b8",
+      "generated_at": "2026-12-18T19:41:23Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/coverage_observed.csv",
+      "files": [
+        "climate_gap/coverage_observed.csv"
+      ],
+      "manifest": "climate_gap/coverage_observed.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:37Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/coverage_projected.csv",
+      "files": [
+        "climate_gap/coverage_projected.csv"
+      ],
+      "manifest": "climate_gap/coverage_projected.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:37Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/figures/climate_space_explanatory.png",
+      "files": [
+        "climate_gap/figures/climate_space_explanatory.png",
+        "climate_gap/figures/climate_space_explanatory.svg"
+      ],
+      "manifest": "climate_gap/figures/climate_space_explanatory.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:40Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/figures/gap_map_observed.png",
+      "files": [
+        "climate_gap/figures/gap_map_observed.png",
+        "climate_gap/figures/gap_map_observed.svg"
+      ],
+      "manifest": "climate_gap/figures/gap_map_observed.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:39Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/figures/gap_map_ssp245.png",
+      "files": [
+        "climate_gap/figures/gap_map_ssp245.png",
+        "climate_gap/figures/gap_map_ssp245.svg"
+      ],
+      "manifest": "climate_gap/figures/gap_map_ssp245.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:39Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/figures/gap_map_ssp585.png",
+      "files": [
+        "climate_gap/figures/gap_map_ssp585.png",
+        "climate_gap/figures/gap_map_ssp585.svg"
+      ],
+      "manifest": "climate_gap/figures/gap_map_ssp585.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:40Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/figures/trial_map.png",
+      "files": [
+        "climate_gap/figures/trial_map.png",
+        "climate_gap/figures/trial_map.svg"
+      ],
+      "manifest": "climate_gap/figures/trial_map.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:39Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/gap_map_observed.geojson",
+      "files": [
+        "climate_gap/gap_map_observed.geojson"
+      ],
+      "manifest": "climate_gap/gap_map_observed.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:37Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/gap_map_ssp245.geojson",
+      "files": [
+        "climate_gap/gap_map_ssp245.geojson"
+      ],
+      "manifest": "climate_gap/gap_map_ssp245.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:37Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/gap_map_ssp585.geojson",
+      "files": [
+        "climate_gap/gap_map_ssp585.geojson"
+      ],
+      "manifest": "climate_gap/gap_map_ssp585.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:38Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/methodology_metadata.json",
+      "files": [
+        "climate_gap/methodology_metadata.json"
+      ],
+      "manifest": "climate_gap/methodology_metadata.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:39Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/sensitivity.json",
+      "files": [
+        "climate_gap/sensitivity.json"
+      ],
+      "manifest": "climate_gap/sensitivity.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:39Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/summary_metrics.json",
+      "files": [
+        "climate_gap/summary_metrics.json"
+      ],
+      "manifest": "climate_gap/summary_metrics.manifest.json",
+      "evidence_type": "PROJECTED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:39Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/climate_gap/trial_map.geojson",
+      "files": [
+        "climate_gap/trial_map.geojson"
+      ],
+      "manifest": "climate_gap/trial_map.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "e0b397f5-4348-4690-a75d-febd0a0047f4",
+      "generated_at": "2026-12-05T15:50:37Z",
+      "objective": "objective_1_climate_gap"
+    },
+    {
+      "path": "outputs/exports/methods_descriptions.json",
+      "files": [
+        "exports/methods_descriptions.json"
+      ],
+      "manifest": "exports/methods_descriptions.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "6ac30f75-1ff6-4869-82b5-3296ab2b3f28",
+      "generated_at": "2026-12-06T07:04:24Z",
+      "objective": "integrated"
+    },
+    {
+      "path": "outputs/exports/tables/calibration_table.csv",
+      "files": [
+        "exports/tables/calibration_table.csv"
+      ],
+      "manifest": "exports/tables/calibration_table.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "6ac30f75-1ff6-4869-82b5-3296ab2b3f28",
+      "generated_at": "2026-12-06T07:04:24Z",
+      "objective": "integrated"
+    },
+    {
+      "path": "outputs/exports/tables/coverage_vs_budget_table.csv",
+      "files": [
+        "exports/tables/coverage_vs_budget_table.csv"
+      ],
+      "manifest": "exports/tables/coverage_vs_budget_table.manifest.json",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "6ac30f75-1ff6-4869-82b5-3296ab2b3f28",
+      "generated_at": "2026-12-06T07:04:24Z",
+      "objective": "integrated"
+    },
+    {
+      "path": "outputs/exports/tables/model_comparison_table.csv",
+      "files": [
+        "exports/tables/model_comparison_table.csv"
+      ],
+      "manifest": "exports/tables/model_comparison_table.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "6ac30f75-1ff6-4869-82b5-3296ab2b3f28",
+      "generated_at": "2026-12-06T07:04:24Z",
+      "objective": "integrated"
+    },
+    {
+      "path": "outputs/exports/us_counties.json",
+      "files": [
+        "exports/us_counties.json"
+      ],
+      "manifest": "exports/us_counties.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "2521dad7-86e0-47e5-bd3b-edec48539dd8",
+      "generated_at": "2026-12-15T18:27:26Z",
+      "objective": "integrated",
+      "outline": {
+        "boundary_source": "cb_2021_us_county_20m",
+        "boundary_licence": "U.S. Census Bureau cartographic boundary files are free to use with acknowledgement of the U.S. Census Bureau as the source",
+        "files": {
+          "outputs/exports/us_counties.json": {
+            "sha256": "eca62595884e863735303bb472748beee42f0b13eade554d8ae03d14a6bba3bd",
+            "bytes": 1391445,
+            "feature_count": 3221,
+            "in_analysis_count": 997
+          }
+        }
+      }
+    },
+    {
+      "path": "outputs/exports/us_states.json",
+      "files": [
+        "exports/us_states.json"
+      ],
+      "manifest": "exports/us_states.manifest.json",
+      "evidence_type": "OBSERVED",
+      "status": "computed",
+      "run_id": "2521dad7-86e0-47e5-bd3b-edec48539dd8",
+      "generated_at": "2026-12-15T18:27:27Z",
+      "objective": "integrated",
+      "outline": {
+        "boundary_source": "cb_2021_us_county_20m",
+        "boundary_licence": "U.S. Census Bureau cartographic boundary files are free to use with acknowledgement of the U.S. Census Bureau as the source",
+        "files": {
+          "outputs/exports/us_states.json": {
+            "sha256": "dc2b9b03863c1f1b4b44ca55ab6b5c8d3492c049e208ea4ddea1a87c405ce350",
+            "bytes": 135683,
+            "feature_count": 52
+          }
+        }
+      }
+    },
+    {
+      "path": "outputs/prediction/comparisons.json",
+      "files": [
+        "prediction/comparisons.json"
+      ],
+      "manifest": "prediction/comparisons.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "c571455a-f914-417c-9e20-2c5f2f140df3",
+      "generated_at": "2026-12-05T15:53:35Z",
+      "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/prediction/figures/calibration.png",
+      "files": [
+        "prediction/figures/calibration.png",
+        "prediction/figures/calibration.svg"
+      ],
+      "manifest": "prediction/figures/calibration.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "6ac30f75-1ff6-4869-82b5-3296ab2b3f28",
+      "generated_at": "2026-12-06T07:04:24Z",
+      "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/prediction/figures/model_comparison.png",
+      "files": [
+        "prediction/figures/model_comparison.png",
+        "prediction/figures/model_comparison.svg"
+      ],
+      "manifest": "prediction/figures/model_comparison.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "6ac30f75-1ff6-4869-82b5-3296ab2b3f28",
+      "generated_at": "2026-12-06T07:04:23Z",
+      "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/prediction/leakage_checks.json",
+      "files": [
+        "prediction/leakage_checks.json"
+      ],
+      "manifest": "prediction/leakage_checks.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "c571455a-f914-417c-9e20-2c5f2f140df3",
+      "generated_at": "2026-12-05T15:53:35Z",
+      "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/prediction/limitations.json",
+      "files": [
+        "prediction/limitations.json"
+      ],
+      "manifest": "prediction/limitations.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "c571455a-f914-417c-9e20-2c5f2f140df3",
+      "generated_at": "2026-12-05T15:53:35Z",
+      "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/prediction/metrics.csv",
+      "files": [
+        "prediction/metrics.csv",
+        "prediction/metrics.json"
+      ],
+      "manifest": "prediction/metrics.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "c571455a-f914-417c-9e20-2c5f2f140df3",
+      "generated_at": "2026-12-05T15:53:35Z",
+      "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/prediction/model_descriptions.json",
+      "files": [
+        "prediction/model_descriptions.json"
+      ],
+      "manifest": "prediction/model_descriptions.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "c571455a-f914-417c-9e20-2c5f2f140df3",
+      "generated_at": "2026-12-05T15:53:35Z",
+      "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/prediction/split_metadata.json",
+      "files": [
+        "prediction/split_metadata.json"
+      ],
+      "manifest": "prediction/split_metadata.manifest.json",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "c571455a-f914-417c-9e20-2c5f2f140df3",
+      "generated_at": "2026-12-05T15:53:35Z",
+      "objective": "objective_2_prediction"
+    }
+  ],
+  "excluded": [
+    {
+      "path": "outputs/prediction/env_level_failure_cases.csv",
+      "reason": "location-year rows of a redistribution-restricted source (Requirement 15.9); not cleared"
+    },
+    {
+      "path": "outputs/prediction/env_level_predictions.csv",
+      "reason": "location-year rows of a redistribution-restricted source (Requirement 15.9); not cleared"
+    }
+  ]
+}

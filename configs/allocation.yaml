@@ -1,0 +1,28 @@
+# PLACEHOLDER values: hypothetical costs, pending Project_Owner review (see docs/decision_log_pending_config.md).
+decision_unit: site_year
+seeds:
+  allocation: 303
+random_baseline_seeds: 100
+cost_assumptions:
+  low: 1.0
+  medium: 2.0
+  high: 4.0
+budget_levels: [5, 10, 20, 40]
+# HYPOTHETICAL cost structure (no industry cost data). Per-site-year cost = cost assumption x multiplier.
+# A candidate county in a state with no existing G2F trial location pays the new-state multiplier.
+cost_structure:
+  type: state_stratum
+  new_state_multiplier: 1.5
+# Forward (SIMULATED) allocation study: figure settings.
+forward:
+  map_budget: 20
+  map_cost_assumption: medium
+  curve_cost_assumption: medium
+# Retrospective experiment on G2F (OBSERVED outcomes, SIMULATED selection).
+# Panels are whole years, so they share no (genotype, site, year) observation. Years in neither list
+# (2022) are not used. Smoke run overrides the years from the DEMO fixture (last year = evaluation).
+retrospective:
+  selection_years: [2014, 2021]
+  evaluation_years: [2023]
+  unit_cost: 1.0
+  model: genomic_ridge

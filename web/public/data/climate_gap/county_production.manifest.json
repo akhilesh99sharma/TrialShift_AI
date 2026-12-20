@@ -1,0 +1,15 @@
+{
+  "assumptions": "production_bu_mean_annual is the mean of the USDA NASS Quick Stats corn-for-grain county production (bushels, table data/processed/nass_county_corn.parquet) over the baseline years 1995-2014 with a published value; n_years_published counts those years. production_weight_normalized is copied unchanged from outputs/climate_gap/coverage_observed.csv (run e0b397f5-4348-4690-a75d-febd0a0047f4), the Production_Weight the climate-gap run used (mean 1995-2014 production normalized to sum to 1 over the counties in the study set). A county without a published value keeps a null (never zero). Mean production rounded to 2 decimals. No monetary value is computed or exported.",
+  "data_version": "Daymet V4 R1 monthly (1995-2023, single pixel); LOCA2 monthly, GFDL-ESM4 and ACCESS-CM2 r1i1p1f1, historical 1995-2014 and ssp245/ssp585 2041-2060; USDA NASS Quick Stats qs.crops_20261201 (corn for grain, county); G2F 2024 competition environments (DOI 10.25739/78mn-4394), aggregated to location level",
+  "evidence_type": "OBSERVED",
+  "generated_at": "2026-12-18T19:41:23Z",
+  "limitations": "Counties below the NASS publication threshold have no value, and missing is not zero. Production is the NASS county estimate of corn for grain only; it is not suitability, and future cropping patterns are not modeled.",
+  "period": "1995-2014",
+  "run_id": "1b89a3c1-dd93-4cc5-a547-6a004cf7e3b8",
+  "sample_size": 997,
+  "scenario": "baseline",
+  "source": "TrialShift AI county maize production (USDA NASS Quick Stats corn for grain, county; Production_Weight from the climate-gap run)",
+  "split": null,
+  "status": "computed",
+  "units": "production_bu_mean_annual in bushels per year (USDA NASS corn for grain, mean over the baseline years with a published value); n_years_published in years; production_weight_normalized dimensionless (weights sum to 1 over the counties with a published value)"
+}

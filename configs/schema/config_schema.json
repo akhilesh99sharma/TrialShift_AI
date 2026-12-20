@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TrialShift AI config schema (one definition per configs/<name>.yaml)",
+  "definitions": {
+    "seed": {"type": "integer", "minimum": 0},
+    "positive_number": {"type": "number", "exclusiveMinimum": 0},
+    "covariate_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "reason"],
+        "properties": {"name": {"type": "string", "minLength": 1}, "reason": {"type": "string", "minLength": 1}}
+      }
+    },
+    "base": {
+      "type": "object",
+      "required": ["seeds", "storage_threshold_gb", "hidden_label_filename_pattern", "yield_unit", "crs"],
+      "additionalProperties": true,
+      "properties": {
+        "seeds": {
+          "type": "object",
+          "required": ["global"],
+          "additionalProperties": {"$ref": "#/definitions/seed"}
+        },
+        "storage_threshold_gb": {"$ref": "#/definitions/positive_number"},
+        "hidden_label_filename_pattern": {"type": "string", "minLength": 1},
+        "hidden_label_files": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "yield_unit": {"type": "string", "minLength": 1},
+        "yield_unit_conversions": {
+          "type": "object",
+          "additionalProperties": {"$ref": "#/definitions/positive_number"}
+        },
+        "crs": {"type": "string", "minLength": 1}
+      }
+    },
+    "data_sources": {
+      "type": "object",
+      "required": ["sources"],
+      "additionalProperties": true,
+      "properties": {
+        "sources": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status", "full_archive_override"],
+            "properties": {
+              "status": {"enum": ["unverified", "verified"]},
+              "full_archive_override": {"type": "boolean"},
+              "verification_url": {"type": ["string", "null"]},
+              "verification_date": {"type": ["string", "null"]},
+              "requires_registration": {"type": "boolean"},
+              "requires_api_key": {"type": "boolean"},
+              "redistribution_restricted": {"type": "boolean"},
+              "download_size_gb": {"type": ["number", "null"], "minimum": 0},
+              "on_disk_size_gb": {"type": ["number", "null"], "minimum": 0},
+              "cpu_hours": {"type": ["number", "null"], "minimum": 0},
+              "peak_ram_gb": {"type": ["number", "null"], "minimum": 0},
+              "objectives": {"type": "array", "items": {"enum": ["WHERE", "WHAT", "WHAT_NEXT"]}},
+              "variables": {"type": "array", "items": {"type": "string"}},
+              "missing": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    },
+    "climate_gap": {
+      "type": "object",
+      "required": ["season_window", "covariates", "scenarios", "baseline", "distance_metric", "threshold_rule"],
+      "additionalProperties": true,
+      "properties": {
+        "season_window": {
+          "type": "object",
+          "required": ["method", "fallback_start_mmdd", "fallback_end_mmdd"],
+          "properties": {
+            "method": {"enum": ["planting_date", "regional_calendar"]},
+            "fallback_start_mmdd": {"type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"},
+            "fallback_end_mmdd": {"type": "string", "pattern": "^(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"}
+          }
+        },
+        "covariates": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "scenarios": {
+          "type": "object",
+          "required": ["pathways", "period_start_year", "period_end_year", "climate_models"],
+          "properties": {
+            "pathways": {"type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+            "period_start_year": {"type": "integer"},
+            "period_end_year": {"type": "integer"},
+            "climate_models": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+            "model_runs": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}},
+            "temporal_resolution": {"enum": ["daily", "monthly"]}
+          }
+        },
+        "covariate_notes": {"type": "object"},
+        "dropped_covariates": {"$ref": "#/definitions/covariate_log"},
+        "out_of_scope_covariates": {"$ref": "#/definitions/covariate_log"},
+        "baseline": {
+          "type": "object",
+          "required": ["method", "justification"],
+          "properties": {
+            "method": {"enum": ["baseline_period_overlap", "delta_correction", "bias_correction"]},
+            "period_start_year": {"type": "integer"},
+            "period_end_year": {"type": "integer"},
+            "justification": {"type": "string", "minLength": 1}
+          }
+        },
+        "distance_metric": {"enum": ["euclidean", "mahalanobis"]},
+        "threshold_rule": {
+          "type": "object",
+          "required": ["type", "percentile"],
+          "properties": {
+            "type": {"enum": ["percentile"]},
+            "percentile": {"type": "number", "exclusiveMinimum": 0, "maximum": 100}
+          }
+        },
+        "sensitivity": {"type": "object"}
+      }
+    },
+    "prediction": {
+      "type": "object",
+      "required": ["seeds", "split", "baseline_model"],
+      "additionalProperties": true,
+      "properties": {
+        "seeds": {
+          "type": "object",
+          "required": ["split", "model"],
+          "additionalProperties": {"$ref": "#/definitions/seed"}
+        },
+        "split": {
+          "type": "object",
+          "required": ["group_key", "train_fraction", "tune_fraction", "test_fraction"],
+          "properties": {
+            "group_key": {"enum": ["location_year", "year"]},
+            "train_fraction": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+            "tune_fraction": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+            "test_fraction": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+          }
+        },
+        "baseline_model": {"enum": ["training_mean", "ridge", "mixed_model"]},
+        "new_hybrid_task": {
+          "type": "object",
+          "properties": {
+            "min_hybrids": {"type": "integer", "minimum": 1},
+            "min_records": {"type": "integer", "minimum": 1}
+          }
+        }
+      }
+    },
+    "county_boundaries": {
+      "type": "object",
+      "required": ["boundary", "simplification"],
+      "additionalProperties": true,
+      "properties": {
+        "boundary": {
+          "type": "object",
+          "required": ["url", "file_name", "raw_subdir", "dataset", "geoid_field"],
+          "properties": {
+            "url": {"type": "string", "pattern": "^https://www2\\.census\\.gov/"},
+            "file_name": {"type": "string", "minLength": 1},
+            "raw_subdir": {"type": "string", "minLength": 1},
+            "dataset": {"type": "string", "minLength": 1},
+            "geoid_field": {"type": "string", "minLength": 1}
+          }
+        },
+        "simplification": {
+          "type": "object",
+          "required": ["tolerance_degrees", "coordinate_decimals"],
+          "properties": {
+            "tolerance_degrees": {"$ref": "#/definitions/positive_number"},
+            "coordinate_decimals": {"type": "integer", "minimum": 1, "maximum": 6}
+          }
+        }
+      }
+    },
+    "allocation": {
+      "type": "object",
+      "required": ["decision_unit", "seeds", "random_baseline_seeds", "cost_assumptions", "budget_levels"],
+      "additionalProperties": true,
+      "properties": {
+        "decision_unit": {"enum": ["site", "site_year", "variety_by_site_test"]},
+        "seeds": {
+          "type": "object",
+          "required": ["allocation"],
+          "additionalProperties": {"$ref": "#/definitions/seed"}
+        },
+        "random_baseline_seeds": {"type": "integer", "minimum": 100},
+        "cost_assumptions": {
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 5,
+          "additionalProperties": {"$ref": "#/definitions/positive_number"}
+        },
+        "budget_levels": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": {"$ref": "#/definitions/positive_number"}
+        }
+      }
+    }
+  }
+}

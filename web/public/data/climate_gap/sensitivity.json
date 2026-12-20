@@ -1,0 +1,228 @@
+{
+  "primary": {
+    "threshold": 0.659224,
+    "mean_distance": 0.451226,
+    "share_underrepresented": 0.075636,
+    "per_scenario_share": {
+      "ssp245/GFDL-ESM4": 0.053017,
+      "ssp585/GFDL-ESM4": 0.06076,
+      "ssp245/ACCESS-CM2": 0.087278,
+      "ssp585/ACCESS-CM2": 0.10149
+    }
+  },
+  "deltas": [
+    {
+      "factor": "threshold_percentile",
+      "alternative": "90",
+      "outcome": {
+        "threshold": 0.513163,
+        "mean_distance": 0.451226,
+        "share_underrepresented": 0.253537,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.104462,
+          "ssp585/GFDL-ESM4": 0.163576,
+          "ssp245/ACCESS-CM2": 0.343765,
+          "ssp585/ACCESS-CM2": 0.402346
+        }
+      },
+      "delta_mean_distance": 0.0,
+      "delta_share_underrepresented": 0.177901
+    },
+    {
+      "factor": "threshold_percentile",
+      "alternative": "99",
+      "outcome": {
+        "threshold": 1.038649,
+        "mean_distance": 0.451226,
+        "share_underrepresented": 0.022664,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.003794,
+          "ssp585/GFDL-ESM4": 0.018322,
+          "ssp245/ACCESS-CM2": 0.030223,
+          "ssp585/ACCESS-CM2": 0.038317
+        }
+      },
+      "delta_mean_distance": 0.0,
+      "delta_share_underrepresented": -0.052973
+    },
+    {
+      "factor": "covariate_subset",
+      "alternative": "temperature_only",
+      "outcome": {
+        "threshold": 0.475435,
+        "mean_distance": 0.267871,
+        "share_underrepresented": 0.080931,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.045053,
+          "ssp585/GFDL-ESM4": 0.064497,
+          "ssp245/ACCESS-CM2": 0.115448,
+          "ssp585/ACCESS-CM2": 0.098725
+        }
+      },
+      "delta_mean_distance": -0.183356,
+      "delta_share_underrepresented": 0.005294
+    },
+    {
+      "factor": "covariate_subset",
+      "alternative": "no_gdd",
+      "outcome": {
+        "threshold": 0.525068,
+        "mean_distance": 0.356666,
+        "share_underrepresented": 0.089978,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.051813,
+          "ssp585/GFDL-ESM4": 0.079086,
+          "ssp245/ACCESS-CM2": 0.128399,
+          "ssp585/ACCESS-CM2": 0.100613
+        }
+      },
+      "delta_mean_distance": -0.09456,
+      "delta_share_underrepresented": 0.014341
+    },
+    {
+      "factor": "weighting",
+      "alternative": "unweighted",
+      "outcome": {
+        "threshold": 0.659224,
+        "mean_distance": 0.482866,
+        "share_underrepresented": 0.138164,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.100301,
+          "ssp585/GFDL-ESM4": 0.112337,
+          "ssp245/ACCESS-CM2": 0.150451,
+          "ssp585/ACCESS-CM2": 0.189569
+        }
+      },
+      "delta_mean_distance": 0.031639,
+      "delta_share_underrepresented": 0.062528
+    },
+    {
+      "factor": "climate_model_subset",
+      "alternative": "GFDL-ESM4",
+      "outcome": {
+        "threshold": 0.659224,
+        "mean_distance": 0.398763,
+        "share_underrepresented": 0.056889,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.053017,
+          "ssp585/GFDL-ESM4": 0.06076
+        }
+      },
+      "delta_mean_distance": -0.052464,
+      "delta_share_underrepresented": -0.018748
+    },
+    {
+      "factor": "climate_model_subset",
+      "alternative": "ACCESS-CM2",
+      "outcome": {
+        "threshold": 0.659224,
+        "mean_distance": 0.50369,
+        "share_underrepresented": 0.094384,
+        "per_scenario_share": {
+          "ssp245/ACCESS-CM2": 0.087278,
+          "ssp585/ACCESS-CM2": 0.10149
+        }
+      },
+      "delta_mean_distance": 0.052464,
+      "delta_share_underrepresented": 0.018748
+    },
+    {
+      "factor": "scenario_subset",
+      "alternative": "ssp245",
+      "outcome": {
+        "threshold": 0.659224,
+        "mean_distance": 0.436954,
+        "share_underrepresented": 0.070148,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.053017,
+          "ssp245/ACCESS-CM2": 0.087278
+        }
+      },
+      "delta_mean_distance": -0.014272,
+      "delta_share_underrepresented": -0.005489
+    },
+    {
+      "factor": "scenario_subset",
+      "alternative": "ssp585",
+      "outcome": {
+        "threshold": 0.659224,
+        "mean_distance": 0.465498,
+        "share_underrepresented": 0.081125,
+        "per_scenario_share": {
+          "ssp585/GFDL-ESM4": 0.06076,
+          "ssp585/ACCESS-CM2": 0.10149
+        }
+      },
+      "delta_mean_distance": 0.014272,
+      "delta_share_underrepresented": 0.005489
+    }
+  ],
+  "window_shift_deltas": [
+    {
+      "factor": "season_window_shift",
+      "alternative": "-14d",
+      "outcome": {
+        "threshold": 0.717409,
+        "mean_distance": 0.436549,
+        "share_underrepresented": 0.056685,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.029149,
+          "ssp585/GFDL-ESM4": 0.053663,
+          "ssp245/ACCESS-CM2": 0.063986,
+          "ssp585/ACCESS-CM2": 0.079941
+        }
+      },
+      "delta_mean_distance": -0.014677,
+      "delta_share_underrepresented": -0.018952
+    },
+    {
+      "factor": "season_window_shift",
+      "alternative": "+14d",
+      "outcome": {
+        "threshold": 0.57935,
+        "mean_distance": 0.426815,
+        "share_underrepresented": 0.127417,
+        "per_scenario_share": {
+          "ssp245/GFDL-ESM4": 0.081643,
+          "ssp585/GFDL-ESM4": 0.091041,
+          "ssp245/ACCESS-CM2": 0.161614,
+          "ssp585/ACCESS-CM2": 0.175368
+        }
+      },
+      "delta_mean_distance": -0.024412,
+      "delta_share_underrepresented": 0.05178
+    }
+  ],
+  "season_window_method_delta": {
+    "alternative": "all_trial_windows_fixed_calendar",
+    "n_trial_rows": 252,
+    "outcome": {
+      "threshold": 0.510236,
+      "mean_distance": 0.330717,
+      "share_underrepresented": 0.094148,
+      "per_scenario_share": {
+        "ssp245/GFDL-ESM4": 0.048473,
+        "ssp585/GFDL-ESM4": 0.067623,
+        "ssp245/ACCESS-CM2": 0.127291,
+        "ssp585/ACCESS-CM2": 0.133207
+      }
+    },
+    "delta_mean_distance": -0.120509,
+    "delta_share_underrepresented": 0.018512
+  },
+  "uncertainty_range_share": [
+    0.053017,
+    0.10149
+  ],
+  "primary_metric": "mean over scenario x model of the production-weighted share of counties above threshold",
+  "shifted_tables": {
+    "-14d": {
+      "trial_rows": 252,
+      "regions": 997
+    },
+    "+14d": {
+      "trial_rows": 252,
+      "regions": 997
+    }
+  }
+}

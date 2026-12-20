@@ -1,0 +1,534 @@
+{
+  "primary:ridge": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 6,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "primary:genomic_ridge": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 8,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "primary:genomic_ridge_env_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 6,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "primary:genomic_ridge_genotype_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 5,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "primary:hgb": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 6,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "primary:hgb_env_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 4,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "primary:hgb_genotype_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 3,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "future_like:ridge": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 6,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "future_like:genomic_ridge": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 8,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "future_like:genomic_ridge_env_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 6,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "future_like:genomic_ridge_genotype_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 5,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "future_like:hgb": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 6,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "future_like:hgb_env_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 4,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  },
+  "future_like:hgb_genotype_only": {
+    "passed": true,
+    "failed": [],
+    "results": [
+      {
+        "name": "zero_shared_groups",
+        "passed": true,
+        "detail": "no group shared between partitions",
+        "counts": {}
+      },
+      {
+        "name": "no_test_derived_in_train",
+        "passed": true,
+        "detail": "training matrix holds no test-derived values",
+        "counts": {
+          "shared_ids": 0,
+          "shared_feature_rows": 0
+        }
+      },
+      {
+        "name": "fitted_parameter_invariance",
+        "passed": true,
+        "detail": "fitted parameters invariant to test records",
+        "counts": {
+          "n_params_compared": 3,
+          "n_changed": 0
+        }
+      },
+      {
+        "name": "duplicate_aggregate_rule",
+        "passed": true,
+        "detail": "0 duplicate/aggregate link(s) cross partitions",
+        "counts": {
+          "violations": 0
+        }
+      }
+    ]
+  }
+}

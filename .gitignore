@@ -1,0 +1,40 @@
+# Data: never published (only .gitkeep placeholders)
+data/*
+!data/raw/
+data/raw/*
+!data/raw/.gitkeep
+!data/processed/
+data/processed/*
+!data/processed/.gitkeep
+outputs/logs/
+.hypothesis/
+node_modules/
+web/dist/
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+# OS/editor
+.DS_Store
+Thumbs.db
+# Record-level G2F rows (redistribution-restricted); never published
+outputs/prediction/restricted/
+outputs/smoke/prediction/restricted/
+
+# Static Showcase fallback output (task 14.5; rebuilt by scripts/build_static_fallback.py)
+outputs/static_fallback/
+# Public release exclusions (owner choice: code and website only)
+outputs/
+docs/source/
+web/img-src/
+**/test-results/
+**/playwright-report/
+logs/
+*.log

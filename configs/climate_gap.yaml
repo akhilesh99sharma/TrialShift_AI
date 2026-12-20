@@ -1,0 +1,66 @@
+# Scenario, model, covariate and baseline settings approved by the Project_Owner on 2026-11-30.
+# Remaining values (season window, distance metric, threshold rule) are PLACEHOLDERS pending review.
+season_window:
+  method: planting_date
+  fallback_start_mmdd: "05-01"
+  fallback_end_mmdd: "09-30"
+  shift_days: 14
+covariates:
+  - tmax_mean
+  - tmin_mean
+  - precip_total
+  - gdd_monthly_approx
+# Covariate decisions (approved 2026-11-30).
+covariate_notes:
+  gdd_monthly_approx:
+    method: "Monthly-approximation growing degree days: for each growing-season month, GDD_m = days_in_month * max(0, min(Tmean_m, 30) - 10) with Tmean_m = (tmax_mean_m + tmin_mean_m) / 2 in degC and the standard maize 10/30 degC thresholds; summed over the season. Applied identically to historical (Daymet) and projected (LOCA2) groups, with Daymet aggregated to monthly means first. Underestimates GDD relative to the daily method (Jensen's inequality, no daily clipping); the bias is shared by all groups but not removed. Method to be documented in docs/methodology.md at task 6.1."
+    base_temp_c: 10
+    cap_temp_c: 30
+dropped_covariates:
+  - name: solar_radiation_mean
+    reason: "No LOCA2 counterpart; omitted for all groups."
+  - name: vpd
+    reason: "No LOCA2 humidity or vapor-pressure variable; omitted for all groups."
+out_of_scope_covariates:
+  - name: extreme_heat_days
+    reason: "Needs daily tasmax; LOCA2 daily files exceed 100 GB."
+  - name: dry_spell
+    reason: "Needs daily pr; LOCA2 daily files exceed 100 GB."
+scenarios:
+  pathways: ["ssp245", "ssp585"]
+  period_start_year: 2041
+  period_end_year: 2060
+  climate_models: ["GFDL-ESM4", "ACCESS-CM2"]
+  model_runs:
+    GFDL-ESM4: "r1i1p1f1"
+    ACCESS-CM2: "r1i1p1f1"
+  temporal_resolution: monthly
+baseline:
+  method: baseline_period_overlap
+  period_start_year: 1995
+  period_end_year: 2014
+  min_years: 20
+  justification: "Approved 2026-11-30: 20-year historical overlap of Daymet (1980 onward) and LOCA2 historical (to 2014)."
+distance_metric: euclidean
+threshold_rule:
+  type: percentile
+  percentile: 95
+sensitivity:
+  threshold_percentiles: [90, 99]
+  covariate_subsets:
+    temperature_only: [tmax_mean, tmin_mean, gdd_monthly_approx]
+    no_gdd: [tmax_mean, tmin_mean, precip_total]
+  weighting: [weighted, unweighted]
+  climate_model_subsets:
+    GFDL-ESM4: [GFDL-ESM4]
+    ACCESS-CM2: [ACCESS-CM2]
+  scenario_subsets:
+    ssp245: [ssp245]
+    ssp585: [ssp585]
+  window_shift_days: [-14, 14]
+# Projection treatment (task 6.4, D-016): delta on the Daymet baseline, per county and calendar month.
+projection_treatment:
+  method: delta
+  temperature: additive
+  precipitation: ratio
+  precip_ratio_min_reference_mm: 1.0   # below this LOCA2 historical monthly mean, add the mm change instead

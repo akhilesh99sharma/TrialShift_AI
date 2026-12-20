@@ -1,0 +1,94 @@
+{
+  "split_id": "split-20261205T155001.8849-s101",
+  "group_key": "location_year",
+  "seed": 101,
+  "created_at": "2026-12-05T15:50:01.884967+00:00",
+  "fractions": {
+    "train": 0.6,
+    "tune": 0.2,
+    "test": 0.2
+  },
+  "future_like_skipped_reason": null,
+  "partitions": {
+    "primary": {
+      "n_groups": {
+        "train": 164,
+        "tune": 54,
+        "test": 54
+      },
+      "n_records": {
+        "train": 95275,
+        "tune": 33810,
+        "test": 35836
+      },
+      "holdout_years": [],
+      "test_years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "n_test_hybrids": 4615,
+      "n_test_hybrids_not_in_train": 19
+    },
+    "future_like": {
+      "n_groups": {
+        "train": 184,
+        "tune": 61,
+        "test": 27
+      },
+      "n_records": {
+        "train": 109103,
+        "tune": 37544,
+        "test": 18274
+      },
+      "holdout_years": [
+        2023
+      ],
+      "test_years": [
+        2023
+      ],
+      "n_test_hybrids": 556,
+      "n_test_hybrids_not_in_train": 7
+    }
+  },
+  "tasks": [
+    {
+      "name": "observed_hybrid",
+      "partition": "primary",
+      "n_train": 95275,
+      "n_tune": 33810,
+      "n_test": 35808,
+      "n_test_hybrids": 4596
+    },
+    {
+      "name": "observed_hybrid",
+      "partition": "future_like",
+      "n_train": 109103,
+      "n_tune": 37544,
+      "n_test": 18164,
+      "n_test_hybrids": 549
+    }
+  ],
+  "skipped_tasks": [
+    {
+      "task": "new_hybrid",
+      "partition": "primary",
+      "reason": "hybrid-disjoint test set has 19 hybrids / 28 records, below configured minimum 20 hybrids / 200 records",
+      "status": "not evaluated"
+    },
+    {
+      "task": "new_hybrid",
+      "partition": "future_like",
+      "reason": "hybrid-disjoint test set has 7 hybrids / 110 records, below configured minimum 20 hybrids / 200 records",
+      "status": "not evaluated"
+    }
+  ],
+  "excluded": "2024 test labels (never read)"
+}

@@ -1,0 +1,216 @@
+{
+  "status": "computed",
+  "evidence": {
+    "baseline": "OBSERVED",
+    "projected": "PROJECTED"
+  },
+  "covariates": [
+    "tmax_mean",
+    "tmin_mean",
+    "precip_total",
+    "gdd_monthly_approx"
+  ],
+  "threshold": 0.659224,
+  "threshold_rule": {
+    "type": "percentile",
+    "percentile": 95
+  },
+  "threshold_data": "997 historical county-climatology distances to the nearest trial location-year",
+  "weighting": "computed",
+  "trial": {
+    "environments_in_g2f_table": 295,
+    "usable_location_years": 252,
+    "usable_locations": 199,
+    "excluded_environments": 43,
+    "excluded_by_reason": {
+      "missing month": 27,
+      "no coordinates, so no weather point": 16
+    }
+  },
+  "window_method_counts": {
+    "planting_date": 279,
+    "regional_calendar": 0
+  },
+  "regions": {
+    "baseline_regions_scored": 997,
+    "without_production_weight": []
+  },
+  "observed_baseline": {
+    "n_regions": 997,
+    "n_scored": 997,
+    "n_without_weight": 0,
+    "share_above_unweighted": 0.05015,
+    "mean_distance_unweighted": 0.336159,
+    "gap_score_unweighted": 0.019136,
+    "share_above_weighted": 0.027747,
+    "mean_distance_weighted": 0.298379,
+    "gap_score_weighted": 0.007444
+  },
+  "scenario_models": {
+    "ssp245/ACCESS-CM2": {
+      "n_regions": 997,
+      "n_scored": 997,
+      "n_without_weight": 0,
+      "share_above_unweighted": 0.150451,
+      "mean_distance_unweighted": 0.518532,
+      "gap_score_unweighted": 0.081755,
+      "share_above_weighted": 0.087278,
+      "mean_distance_weighted": 0.489746,
+      "gap_score_weighted": 0.041347
+    },
+    "ssp245/GFDL-ESM4": {
+      "n_regions": 997,
+      "n_scored": 997,
+      "n_without_weight": 0,
+      "share_above_unweighted": 0.100301,
+      "mean_distance_unweighted": 0.41509,
+      "gap_score_unweighted": 0.037612,
+      "share_above_weighted": 0.053017,
+      "mean_distance_weighted": 0.384163,
+      "gap_score_weighted": 0.017238
+    },
+    "ssp585/ACCESS-CM2": {
+      "n_regions": 997,
+      "n_scored": 997,
+      "n_without_weight": 0,
+      "share_above_unweighted": 0.189569,
+      "mean_distance_unweighted": 0.555786,
+      "gap_score_unweighted": 0.107306,
+      "share_above_weighted": 0.10149,
+      "mean_distance_weighted": 0.517635,
+      "gap_score_weighted": 0.051568
+    },
+    "ssp585/GFDL-ESM4": {
+      "n_regions": 997,
+      "n_scored": 997,
+      "n_without_weight": 0,
+      "share_above_unweighted": 0.112337,
+      "mean_distance_unweighted": 0.442056,
+      "gap_score_unweighted": 0.052363,
+      "share_above_weighted": 0.06076,
+      "mean_distance_weighted": 0.413362,
+      "gap_score_weighted": 0.027448
+    }
+  },
+  "scenario_ensembles": {
+    "ssp245": {
+      "n_models": 2,
+      "share_above_unweighted": 0.125376,
+      "mean_distance_unweighted": 0.466811,
+      "gap_score_unweighted": 0.059684,
+      "share_above_weighted": 0.070148,
+      "mean_distance_weighted": 0.436954,
+      "gap_score_weighted": 0.029293,
+      "n_regions": 997,
+      "n_scored": 997
+    },
+    "ssp585": {
+      "n_models": 2,
+      "share_above_unweighted": 0.150953,
+      "mean_distance_unweighted": 0.498921,
+      "gap_score_unweighted": 0.079834,
+      "share_above_weighted": 0.081125,
+      "mean_distance_weighted": 0.465498,
+      "gap_score_weighted": 0.039508,
+      "n_regions": 997,
+      "n_scored": 997
+    }
+  },
+  "uncertainty_range": {
+    "share_above_weighted": {
+      "across_scenario_model": [
+        0.053017,
+        0.10149
+      ],
+      "across_pathway_ensemble": [
+        0.070148,
+        0.081125
+      ]
+    },
+    "share_above_unweighted": {
+      "across_scenario_model": [
+        0.100301,
+        0.189569
+      ],
+      "across_pathway_ensemble": [
+        0.125376,
+        0.150953
+      ]
+    },
+    "gap_score_weighted": {
+      "across_scenario_model": [
+        0.017238,
+        0.051568
+      ],
+      "across_pathway_ensemble": [
+        0.029293,
+        0.039508
+      ]
+    },
+    "gap_score_unweighted": {
+      "across_scenario_model": [
+        0.037612,
+        0.107306
+      ],
+      "across_pathway_ensemble": [
+        0.059684,
+        0.079834
+      ]
+    }
+  },
+  "projection_treatment": {
+    "method": "delta",
+    "projection_precip_additive_fallback_region_months": {
+      "ssp245/GFDL-ESM4": 80,
+      "ssp585/GFDL-ESM4": 80,
+      "ssp245/ACCESS-CM2": 180,
+      "ssp585/ACCESS-CM2": 180
+    }
+  },
+  "checks": [
+    {
+      "check": "threshold calibrated on historical distances only",
+      "result": "pass",
+      "detail": "rule {'type': 'percentile', 'percentile': 95}; threshold 0.659224; built from 997 baseline-county distances; unweighted observed share above = 0.0502 (expected about 0.05 by construction)"
+    },
+    {
+      "check": "KD-tree distance equals nearest_neighbour",
+      "result": "pass",
+      "detail": "max abs diff 4.441e-16 over 997 regions"
+    },
+    {
+      "check": "sensitivity primary equals analysis primary",
+      "result": "pass",
+      "detail": "sensitivity 0.075636388 vs analysis 0.075636388"
+    },
+    {
+      "check": "projected tables share the baseline region set or exclude with a reason",
+      "result": "pass",
+      "detail": {
+        "ssp245/GFDL-ESM4": 997,
+        "ssp585/GFDL-ESM4": 997,
+        "ssp245/ACCESS-CM2": 997,
+        "ssp585/ACCESS-CM2": 997
+      }
+    },
+    {
+      "check": "projected season tmax exceeds baseline in every pathway",
+      "result": "pass",
+      "detail": {
+        "baseline_mean_tmax_c": 27.142008,
+        "ssp245_mean_tmax_c": 29.451273,
+        "ssp585_mean_tmax_c": 29.890228
+      }
+    },
+    {
+      "check": "production weights normalized to 1 over included regions",
+      "result": "pass",
+      "detail": "sum 1.000000000000"
+    },
+    {
+      "check": "no G2F record-level fields in data exports",
+      "result": "pass",
+      "detail": "scanned 18 files; trial map has location_id, lat, lon, n_years only"
+    }
+  ]
+}

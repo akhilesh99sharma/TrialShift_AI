@@ -1,0 +1,173 @@
+/*
+ * Product features (M5g, task 26.4): loading skeletons and the guided tour.
+ * Unlayered on purpose, loaded after index.css. Colours come from the tokens in index.css; motion only when allowed.
+ */
+
+/* ---------- Skeleton ---------- */
+.skeleton {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 10px;
+  background: var(--color-ivory);
+  padding: 1rem;
+}
+.skeleton-body {
+  display: grid;
+  gap: 0.75rem;
+}
+.skeleton-bar {
+  display: block;
+  height: 0.9rem;
+  border-radius: 6px;
+  background: var(--color-ivory-deep);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-bar {
+    background-image: linear-gradient(90deg, var(--color-ivory-deep) 0%, #f7f9f8 50%, var(--color-ivory-deep) 100%);
+    background-size: 200% 100%;
+    animation: ts-skeleton 1.4s ease-in-out infinite;
+  }
+  @keyframes ts-skeleton {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+}
+
+/* ---------- Guided tour ---------- */
+.tour-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgb(7 29 21 / 0.55);
+}
+/* The ring and the dimmed page are one element: a huge outer shadow darkens everything except the target. */
+.tour-spot {
+  position: fixed;
+  z-index: 90;
+  box-sizing: border-box;
+  border: 3px solid var(--color-gold);
+  border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgb(7 29 21 / 0.55);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tour-spot {
+    transition:
+      top 0.25s ease,
+      left 0.25s ease,
+      width 0.25s ease,
+      height 0.25s ease;
+  }
+}
+.tour-dialog {
+  position: fixed;
+  z-index: 100;
+  right: 1rem;
+  bottom: 1rem;
+  box-sizing: border-box;
+  width: min(24rem, calc(100vw - 2rem));
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-gold);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-ink-900);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-pop);
+}
+@media (max-width: 639px) {
+  .tour-dialog {
+    right: 0.75rem;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    width: auto;
+  }
+}
+.tour-count {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-500);
+}
+.tour-title {
+  margin: 0.25rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-forest);
+}
+.tour-text {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-ink-700);
+}
+.tour-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+.tour-spacer {
+  flex: 1;
+}
+.tour-btn {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-forest);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-forest);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tour-btn:hover {
+  background: var(--color-forest-100);
+}
+.tour-btn-primary {
+  background: var(--color-forest);
+  color: #fff;
+}
+.tour-btn-primary:hover {
+  background: var(--color-forest-700);
+}
+.tour-btn-quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-ink-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tour-btn:focus-visible {
+  outline: 3px solid var(--color-gold-600);
+  outline-offset: 2px;
+}
+
+/* ---------- FAQ and About ---------- */
+.faq-details > summary {
+  list-style: none;
+}
+.faq-details > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-details > summary:focus-visible {
+  outline: 3px solid var(--color-gold-600);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-chevron {
+    transition: transform 0.15s ease;
+  }
+}

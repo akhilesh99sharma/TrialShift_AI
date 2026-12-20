@@ -1,0 +1,443 @@
+{
+  "benefit": "identifiable",
+  "model": "genomic_ridge",
+  "model_feature_information_label": "uses Retrospective_Features",
+  "panels": {
+    "split_by": "year",
+    "benefit": "identifiable",
+    "reason": null,
+    "selection_years": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021
+    ],
+    "evaluation_years": [
+      2023
+    ],
+    "unused_years": [
+      2022
+    ],
+    "n_selection_records": 119115,
+    "n_evaluation_records": 18274,
+    "n_selection_site_years": 196,
+    "n_evaluation_site_years": 27,
+    "records_dropped_missing_yield_or_covariates": 8964,
+    "disjoint_on": [
+      "genotype",
+      "site",
+      "year"
+    ],
+    "evaluation_site_years": [
+      "COH1|2023",
+      "DEH1|2023",
+      "GAH1|2023",
+      "GAH2|2023",
+      "IAH1|2023",
+      "IAH2|2023",
+      "IAH3|2023",
+      "IAH4|2023",
+      "ILH1|2023",
+      "INH1|2023",
+      "MIH1|2023",
+      "MNH1|2023",
+      "MOH1|2023",
+      "MOH2|2023",
+      "NCH1|2023",
+      "NEH1|2023",
+      "NEH3|2023",
+      "NYH2|2023",
+      "NYH3|2023",
+      "OHH1|2023",
+      "SCH1|2023",
+      "TXH1|2023",
+      "TXH2|2023",
+      "TXH3|2023",
+      "WIH1|2023",
+      "WIH2|2023",
+      "WIH3|2023"
+    ]
+  },
+  "per_budget": [
+    {
+      "budget": 5.0,
+      "unit_cost": 1.0,
+      "cost_label": "hypothetical",
+      "n_rejected_overspend": 0,
+      "n_random_draws": 100,
+      "greedy_coverage": {
+        "n_site_years": 5,
+        "cost": 5.0,
+        "coverage": 6.980635,
+        "mae": 2.653388,
+        "rmse": 3.274412,
+        "spearman_within_env": 0.120638,
+        "n_envs_spearman": 27,
+        "n_train_records": 4840,
+        "selected_site_years": [
+          "DEH1|2021",
+          "GAH2|2020",
+          "IAH3|2021",
+          "NYH3|2019",
+          "TXH1-Late|2018"
+        ]
+      },
+      "stratified_by_year": {
+        "n_site_years": 5,
+        "cost": 5.0,
+        "coverage": 6.226568,
+        "mae": 4.285385,
+        "rmse": 5.17491,
+        "spearman_within_env": 0.10754,
+        "n_envs_spearman": 27,
+        "n_train_records": 2358,
+        "selected_site_years": [
+          "ARH1|2016",
+          "ARH1|2017",
+          "ARH1|2018",
+          "DEH1|2014",
+          "DEH1|2015"
+        ]
+      },
+      "random": {
+        "coverage": {
+          "mean": 6.347591,
+          "p5": 5.871441,
+          "p95": 6.671937
+        },
+        "mae": {
+          "mean": 4.827192,
+          "p5": 2.737325,
+          "p95": 10.13713
+        },
+        "rmse": {
+          "mean": 6.128444,
+          "p5": 3.389094,
+          "p95": 12.934783
+        },
+        "spearman_within_env": {
+          "mean": 0.155654,
+          "p5": 0.036709,
+          "p95": 0.261676
+        }
+      },
+      "greedy_mae_lower_than_share_of_random_draws": 0.99,
+      "spearman_coverage_vs_mae_across_random_draws": -0.166433
+    },
+    {
+      "budget": 10.0,
+      "unit_cost": 1.0,
+      "cost_label": "hypothetical",
+      "n_rejected_overspend": 0,
+      "n_random_draws": 100,
+      "greedy_coverage": {
+        "n_site_years": 10,
+        "cost": 10.0,
+        "coverage": 7.176356,
+        "mae": 5.667604,
+        "rmse": 7.282889,
+        "spearman_within_env": 0.059382,
+        "n_envs_spearman": 27,
+        "n_train_records": 7173,
+        "selected_site_years": [
+          "DEH1|2021",
+          "GAH1|2014",
+          "GAH2|2017",
+          "GAH2|2020",
+          "IAH3|2017",
+          "IAH3|2021",
+          "NEH1|2021",
+          "NEH3|2014",
+          "NYH3|2019",
+          "TXH1-Late|2018"
+        ]
+      },
+      "stratified_by_year": {
+        "n_site_years": 10,
+        "cost": 10.0,
+        "coverage": 6.342042,
+        "mae": 8.875248,
+        "rmse": 12.779565,
+        "spearman_within_env": 0.034056,
+        "n_envs_spearman": 27,
+        "n_train_records": 5877,
+        "selected_site_years": [
+          "ARH1|2016",
+          "ARH1|2017",
+          "ARH1|2018",
+          "COH1|2021",
+          "DEH1|2014",
+          "DEH1|2015",
+          "DEH1|2019",
+          "DEH1|2020",
+          "GAH1|2014",
+          "GAH1|2015"
+        ]
+      },
+      "random": {
+        "coverage": {
+          "mean": 6.686359,
+          "p5": 6.468737,
+          "p95": 6.903952
+        },
+        "mae": {
+          "mean": 4.416796,
+          "p5": 2.665346,
+          "p95": 7.524177
+        },
+        "rmse": {
+          "mean": 5.734817,
+          "p5": 3.410597,
+          "p95": 10.691873
+        },
+        "spearman_within_env": {
+          "mean": 0.177762,
+          "p5": 0.077474,
+          "p95": 0.262678
+        }
+      },
+      "greedy_mae_lower_than_share_of_random_draws": 0.17,
+      "spearman_coverage_vs_mae_across_random_draws": -0.125965
+    },
+    {
+      "budget": 20.0,
+      "unit_cost": 1.0,
+      "cost_label": "hypothetical",
+      "n_rejected_overspend": 0,
+      "n_random_draws": 100,
+      "greedy_coverage": {
+        "n_site_years": 20,
+        "cost": 20.0,
+        "coverage": 7.302019,
+        "mae": 2.629996,
+        "rmse": 3.264672,
+        "spearman_within_env": 0.185988,
+        "n_envs_spearman": 27,
+        "n_train_records": 13838,
+        "selected_site_years": [
+          "DEH1|2017",
+          "DEH1|2021",
+          "GAH1|2014",
+          "GAH2|2017",
+          "GAH2|2020",
+          "IAH3|2017",
+          "IAH3|2021",
+          "IAH4|2021",
+          "MIH1|2018",
+          "MIH1|2019",
+          "MOH1|2018",
+          "NEH1|2021",
+          "NEH2|2021",
+          "NEH3|2014",
+          "NYH1|2017",
+          "NYH3|2019",
+          "OHH1|2020",
+          "ONH1|2016",
+          "SCH1|2021",
+          "TXH1-Late|2018"
+        ]
+      },
+      "stratified_by_year": {
+        "n_site_years": 20,
+        "cost": 20.0,
+        "coverage": 6.511119,
+        "mae": 3.240708,
+        "rmse": 3.947022,
+        "spearman_within_env": 0.112449,
+        "n_envs_spearman": 27,
+        "n_train_records": 12629,
+        "selected_site_years": [
+          "ARH1|2016",
+          "ARH1|2017",
+          "ARH1|2018",
+          "ARH2|2016",
+          "ARH2|2017",
+          "ARH2|2018",
+          "COH1|2017",
+          "COH1|2021",
+          "DEH1|2014",
+          "DEH1|2015",
+          "DEH1|2016",
+          "DEH1|2019",
+          "DEH1|2020",
+          "DEH1|2021",
+          "GAH1|2014",
+          "GAH1|2015",
+          "GAH1|2019",
+          "GAH1|2020",
+          "IAH1a|2014",
+          "IAH1|2015"
+        ]
+      },
+      "random": {
+        "coverage": {
+          "mean": 6.920165,
+          "p5": 6.771388,
+          "p95": 7.051797
+        },
+        "mae": {
+          "mean": 3.468398,
+          "p5": 2.549333,
+          "p95": 5.326847
+        },
+        "rmse": {
+          "mean": 4.406467,
+          "p5": 3.204195,
+          "p95": 7.029688
+        },
+        "spearman_within_env": {
+          "mean": 0.157217,
+          "p5": 0.060473,
+          "p95": 0.24841
+        }
+      },
+      "greedy_mae_lower_than_share_of_random_draws": 0.89,
+      "spearman_coverage_vs_mae_across_random_draws": -0.163324
+    },
+    {
+      "budget": 40.0,
+      "unit_cost": 1.0,
+      "cost_label": "hypothetical",
+      "n_rejected_overspend": 0,
+      "n_random_draws": 100,
+      "greedy_coverage": {
+        "n_site_years": 28,
+        "cost": 28.0,
+        "coverage": 7.32538,
+        "mae": 2.5558,
+        "rmse": 3.17919,
+        "spearman_within_env": 0.177765,
+        "n_envs_spearman": 27,
+        "n_train_records": 18472,
+        "selected_site_years": [
+          "DEH1|2017",
+          "DEH1|2019",
+          "DEH1|2021",
+          "GAH1|2014",
+          "GAH1|2015",
+          "GAH2|2017",
+          "GAH2|2020",
+          "IAH3|2017",
+          "IAH3|2021",
+          "IAH4|2021",
+          "MIH1|2018",
+          "MIH1|2019",
+          "MNH1|2021",
+          "MOH1|2018",
+          "MOH1|2019",
+          "NEH1|2020",
+          "NEH1|2021",
+          "NEH2|2021",
+          "NEH3|2014",
+          "NYH1|2017",
+          "NYH1|2019",
+          "NYH2|2016",
+          "NYH3|2019",
+          "OHH1|2020",
+          "ONH1|2016",
+          "SCH1|2021",
+          "TXH1-Late|2018",
+          "WIH1|2021"
+        ]
+      },
+      "stratified_by_year": {
+        "n_site_years": 40,
+        "cost": 40.0,
+        "coverage": 6.886947,
+        "mae": 2.913157,
+        "rmse": 3.582633,
+        "spearman_within_env": 0.16113,
+        "n_envs_spearman": 27,
+        "n_train_records": 23581,
+        "selected_site_years": [
+          "ARH1|2016",
+          "ARH1|2017",
+          "ARH1|2018",
+          "ARH2|2016",
+          "ARH2|2017",
+          "ARH2|2018",
+          "COH1|2017",
+          "COH1|2021",
+          "DEH1|2014",
+          "DEH1|2015",
+          "DEH1|2016",
+          "DEH1|2017",
+          "DEH1|2018",
+          "DEH1|2019",
+          "DEH1|2020",
+          "DEH1|2021",
+          "GAH1|2014",
+          "GAH1|2015",
+          "GAH1|2016",
+          "GAH1|2017",
+          "GAH1|2018",
+          "GAH1|2019",
+          "GAH1|2020",
+          "GAH1|2021",
+          "GAH2|2016",
+          "GAH2|2018",
+          "GAH2|2019",
+          "GAH2|2020",
+          "GAH2|2021",
+          "IAH1a|2014",
+          "IAH1b|2014",
+          "IAH1c|2014",
+          "IAH1|2015",
+          "IAH1|2019",
+          "IAH1|2020",
+          "IAH1|2021",
+          "IAH2|2019",
+          "IAH3|2015",
+          "IAH4|2015",
+          "INH1|2020"
+        ]
+      },
+      "random": {
+        "coverage": {
+          "mean": 7.076434,
+          "p5": 7.001968,
+          "p95": 7.151551
+        },
+        "mae": {
+          "mean": 2.765749,
+          "p5": 2.388864,
+          "p95": 3.333221
+        },
+        "rmse": {
+          "mean": 3.438594,
+          "p5": 2.985468,
+          "p95": 4.16353
+        },
+        "spearman_within_env": {
+          "mean": 0.165912,
+          "p5": 0.08088,
+          "p95": 0.244073
+        }
+      },
+      "greedy_mae_lower_than_share_of_random_draws": 0.72,
+      "spearman_coverage_vs_mae_across_random_draws": -0.174869
+    }
+  ],
+  "reference_all_selection_panel": {
+    "mae": 2.438849,
+    "rmse": 3.007142,
+    "spearman_within_env": 0.178859,
+    "n_envs_spearman": 27,
+    "n_train_records": 119115,
+    "evaluation_sample_size": 18274
+  },
+  "n_random_seeds": 100,
+  "value_statements": [
+    "At budget 5 site-years (hypothetical unit cost), on the 2023 Evaluation_Panel, greedy coverage selection had MAE 2.653, versus 4.827 for the random mean (5th to 95th percentile 2.737 to 10.14) and 4.285 for stratified selection. Within-environment Spearman was 0.1206, versus 0.1557 and 0.1075. Evaluation_Panel climate coverage was 6.981, versus 6.348 and 6.227. Greedy MAE was lower than 99% of the random draws.",
+    "At budget 10 site-years (hypothetical unit cost), on the 2023 Evaluation_Panel, greedy coverage selection had MAE 5.668, versus 4.417 for the random mean (5th to 95th percentile 2.665 to 7.524) and 8.875 for stratified selection. Within-environment Spearman was 0.05938, versus 0.1778 and 0.03406. Evaluation_Panel climate coverage was 7.176, versus 6.686 and 6.342. Greedy MAE was lower than 17% of the random draws.",
+    "At budget 20 site-years (hypothetical unit cost), on the 2023 Evaluation_Panel, greedy coverage selection had MAE 2.63, versus 3.468 for the random mean (5th to 95th percentile 2.549 to 5.327) and 3.241 for stratified selection. Within-environment Spearman was 0.186, versus 0.1572 and 0.1124. Evaluation_Panel climate coverage was 7.302, versus 6.92 and 6.511. Greedy MAE was lower than 89% of the random draws.",
+    "At budget 40 site-years (hypothetical unit cost), on the 2023 Evaluation_Panel, greedy coverage selection had MAE 2.556, versus 2.766 for the random mean (5th to 95th percentile 2.389 to 3.333) and 2.913 for stratified selection. Within-environment Spearman was 0.1778, versus 0.1659 and 0.1611. Evaluation_Panel climate coverage was 7.325, versus 7.076 and 6.887. Greedy MAE was lower than 72% of the random draws."
+  ],
+  "cost_label": "hypothetical",
+  "evidence_combination": "OBSERVED outcomes + PREDICTED by a fitted model + SIMULATED selection = SIMULATED",
+  "note": "within-env Spearman uses environments with >= 10 records"
+}

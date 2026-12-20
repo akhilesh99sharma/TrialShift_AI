@@ -1,0 +1,2791 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4291,
+          30.538
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5380_-96.4291",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4268,
+          30.5386
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5386_-96.4268",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4285,
+          30.5389
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5389_-96.4285",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4319,
+          30.5453
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5453_-96.4319",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4326,
+          30.5454
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5453_-96.4326",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.433,
+          30.5463
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5463_-96.4330",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4339,
+          30.5468
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5468_-96.4339",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4344,
+          30.5469
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5469_-96.4344",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.431,
+          30.5496
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5496_-96.4310",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4301,
+          30.5507
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5507_-96.4301",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4308,
+          30.5513
+        ]
+      },
+      "properties": {
+        "location_id": "T_30.5513_-96.4308",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.5552,
+          31.5052
+        ]
+      },
+      "properties": {
+        "location_id": "T_31.5052_-83.5552",
+        "n_years": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.5573,
+          31.5063
+        ]
+      },
+      "properties": {
+        "location_id": "T_31.5063_-83.5573",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.555,
+          31.5065
+        ]
+      },
+      "properties": {
+        "location_id": "T_31.5065_-83.5550",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.5583,
+          31.5073
+        ]
+      },
+      "properties": {
+        "location_id": "T_31.5073_-83.5583",
+        "n_years": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.5587,
+          31.5074
+        ]
+      },
+      "properties": {
+        "location_id": "T_31.5074_-83.5587",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.3089,
+          33.7148
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7148_-83.3089",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.3113,
+          33.7172
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7172_-83.3113",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.3084,
+          33.7196
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7196_-83.3084",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.3077,
+          33.7206
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7206_-83.3077",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.3035,
+          33.7237
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7237_-83.3035",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.3041,
+          33.7245
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7245_-83.3041",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.3049,
+          33.726
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7260_-83.3049",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.2991,
+          33.7269
+        ]
+      },
+      "properties": {
+        "location_id": "T_33.7269_-83.2991",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.9494,
+          34.1847
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.1847_-101.9494",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.7365,
+          34.6217
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.6217_-82.7365",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.7368,
+          34.6225
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.6225_-82.7368",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.7378,
+          34.6225
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.6225_-82.7378",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.738,
+          34.6226
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.6226_-82.7380",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.7366,
+          34.6229
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.6229_-82.7366",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.7371,
+          34.623
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.6230_-82.7371",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.7597,
+          34.7283
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.7283_-90.7597",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.7603,
+          34.7283
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.7283_-90.7603",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.7598,
+          34.7284
+        ]
+      },
+      "properties": {
+        "location_id": "T_34.7284_-90.7598",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.5671,
+          35.296
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.2960_-77.5671",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.5673,
+          35.2961
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.2961_-77.5673",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.5704,
+          35.2992
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.2992_-77.5704",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.5716,
+          35.2992
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.2992_-77.5716",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.5696,
+          35.2995
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.2995_-77.5696",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4922,
+          35.6665
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.6665_-78.4922",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.4915,
+          35.6671
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.6671_-78.4915",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.5113,
+          35.6688
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.6688_-78.5113",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.0766,
+          35.6749
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.6749_-90.0766",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.6649,
+          35.8389
+        ]
+      },
+      "properties": {
+        "location_id": "T_35.8389_-90.6649",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.1778,
+          36.1266
+        ]
+      },
+      "properties": {
+        "location_id": "T_36.1266_-77.1778",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -77.1799,
+          36.1315
+        ]
+      },
+      "properties": {
+        "location_id": "T_36.1315_-77.1799",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.7703,
+          37.8098
+        ]
+      },
+      "properties": {
+        "location_id": "T_37.8098_-100.7703",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.4657,
+          38.6293
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6293_-75.4657",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.466,
+          38.63
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6300_-75.4660",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.4661,
+          38.6301
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6301_-75.4661",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.455,
+          38.635
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6350_-75.4550",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.458,
+          38.637
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6370_-75.4580",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.204,
+          38.6374
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6374_-75.2040",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.4516,
+          38.6485
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6485_-75.4516",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.4502,
+          38.6492
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6492_-75.4502",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -75.4331,
+          38.6712
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.6712_-75.4331",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2066,
+          38.8924
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8924_-92.2066",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2088,
+          38.8949
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8949_-92.2088",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2074,
+          38.8959
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8959_-92.2074",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2082,
+          38.8962
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8962_-92.2082",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2107,
+          38.8965
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8965_-92.2107",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2074,
+          38.8972
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8972_-92.2074",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2094,
+          38.8972
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8972_-92.2094",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.21,
+          38.8987
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.8987_-92.2100",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.3538,
+          38.9282
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.9282_-92.3538",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.3522,
+          38.9287
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.9287_-92.3522",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.3548,
+          38.9291
+        ]
+      },
+      "properties": {
+        "location_id": "T_38.9291_-92.3548",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.6295,
+          39.1443
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.1443_-96.6295",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.6057,
+          39.217
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.2170_-96.6057",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.6654,
+          39.8554
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.8554_-83.6654",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.6726,
+          39.8559
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.8559_-83.6726",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.6703,
+          39.8565
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.8565_-83.6703",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.6703,
+          39.8566
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.8566_-83.6703",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.674,
+          39.8568
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.8568_-83.6740",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -83.6751,
+          39.8605
+        ]
+      },
+      "properties": {
+        "location_id": "T_39.8605_-83.6751",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2297,
+          40.0583
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.0583_-88.2297",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2341,
+          40.0593
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.0593_-88.2341",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2332,
+          40.0611
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.0611_-88.2332",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.234,
+          40.0612
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.0612_-88.2340",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.23,
+          40.0634
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.0634_-88.2300",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2321,
+          40.0825
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.0825_-88.2321",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.2262,
+          40.0888
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.0888_-88.2262",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.9972,
+          40.4766
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4766_-86.9972",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.9988,
+          40.4767
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4767_-86.9988",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.0004,
+          40.4767
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4767_-87.0004",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.9998,
+          40.4775
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4775_-86.9998",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.989,
+          40.4793
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4793_-86.9890",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.9901,
+          40.4793
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4793_-86.9901",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.002,
+          40.4821
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4821_-87.0020",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.006,
+          40.488
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.4880_-87.0060",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.9999,
+          40.6491
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.6491_-104.9999",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.9955,
+          40.6498
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.6498_-104.9955",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.9928,
+          40.6533
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.6533_-104.9928",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -104.995,
+          40.6533
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.6533_-104.9950",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.6567,
+          40.8344
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.8344_-96.6567",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.6167,
+          40.8519
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.8519_-96.6167",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.5982,
+          40.86
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.8600_-96.5982",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.6159,
+          40.8604
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.8604_-96.6159",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.5962,
+          40.8606
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.8606_-96.5962",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.5968,
+          40.8613
+        ]
+      },
+      "properties": {
+        "location_id": "T_40.8613_-96.5968",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.7531,
+          41.0505
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.0505_-100.7531",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.7463,
+          41.0514
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.0514_-100.7463",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.7495,
+          41.053
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.0530_-100.7495",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.75,
+          41.0538
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.0538_-100.7500",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.7744,
+          41.0868
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.0868_-100.7744",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.78,
+          41.0899
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.0899_-100.7800",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.9883,
+          41.1584
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1584_-101.9883",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.4146,
+          41.1594
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1594_-96.4146",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.409,
+          41.162
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1620_-96.4090",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.996,
+          41.1635
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1635_-101.9960",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.4869,
+          41.1986
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1986_-91.4869",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.4862,
+          41.1987
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1987_-91.4862",
+        "n_years": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.4952,
+          41.199
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1990_-91.4952",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.4921,
+          41.1994
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.1994_-91.4921",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.4953,
+          41.2008
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.2008_-91.4953",
+        "n_years": 3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.5599,
+          41.3804
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.3804_-96.5599",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.241,
+          41.9757
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9757_-92.2410",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.241,
+          41.9758
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9758_-92.2410",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.241,
+          41.9759
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9759_-92.2410",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2598,
+          41.9871
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9871_-92.2598",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2602,
+          41.9874
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9874_-92.2602",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.2601,
+          41.9874
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9875_-92.2601",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.6884,
+          41.994
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9940_-93.6884",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.6962,
+          41.9965
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9965_-93.6962",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.6962,
+          41.9975
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9975_-93.6962",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.6999,
+          41.9975
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9975_-93.6999",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.6962,
+          41.9976
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9976_-93.6962",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.6962,
+          41.9977
+        ]
+      },
+      "properties": {
+        "location_id": "T_41.9977_-93.6962",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.7954,
+          42.0346
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.0346_-93.7954",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.7211,
+          42.0643
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.0643_-94.7211",
+        "n_years": 4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.7274,
+          42.0659
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.0659_-94.7274",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.7276,
+          42.066
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.0660_-94.7276",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.7276,
+          42.0662
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.0662_-94.7276",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.8826,
+          42.4521
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.4521_-81.8826",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.8835,
+          42.4528
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.4528_-81.8835",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.8821,
+          42.4535
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.4535_-81.8821",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -81.8831,
+          42.4542
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.4542_-81.8831",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4943,
+          42.6819
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.6819_-84.4943",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4973,
+          42.6885
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.6885_-84.4973",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4979,
+          42.6899
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.6899_-84.4979",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4697,
+          42.7074
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7074_-84.4697",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4698,
+          42.7075
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7075_-84.4698",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4698,
+          42.7076
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7076_-84.4698",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4696,
+          42.7082
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7082_-84.4695",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.4696,
+          42.7082
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7082_-84.4696",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6564,
+          42.7235
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7235_-76.6564",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6551,
+          42.7253
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7253_-76.6551",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6551,
+          42.7254
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7254_-76.6551",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6564,
+          42.7254
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7254_-76.6564",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6516,
+          42.7286
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7286_-76.6516",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.652,
+          42.7286
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7286_-76.6520",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6517,
+          42.7288
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7288_-76.6517",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6514,
+          42.7291
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7291_-76.6514",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.65,
+          42.73
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7300_-76.6500",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6521,
+          42.7315
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7315_-76.6521",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6517,
+          42.7326
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7326_-76.6517",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6541,
+          42.7328
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7328_-76.6541",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6497,
+          42.7329
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7329_-76.6497",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.652,
+          42.7329
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7329_-76.6520",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.652,
+          42.733
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7330_-76.6520",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6565,
+          42.7337
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7337_-76.6565",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6544,
+          42.7338
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7338_-76.6544",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6565,
+          42.734
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7340_-76.6565",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -76.6566,
+          42.734
+        ]
+      },
+      "properties": {
+        "location_id": "T_42.7340_-76.6566",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5313,
+          43.0543
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0543_-89.5313",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5314,
+          43.0558
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0558_-89.5314",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5317,
+          43.0558
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0558_-89.5317",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3326,
+          43.0562
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0562_-89.3326",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5309,
+          43.057
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0570_-89.5309",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.531,
+          43.0571
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0571_-89.5310",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5294,
+          43.0572
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0572_-89.5294",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5311,
+          43.0572
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0572_-89.5311",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5312,
+          43.0584
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0584_-89.5312",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3844,
+          43.0747
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.0747_-89.3844",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3842,
+          43.2943
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.2943_-89.3842",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3867,
+          43.2964
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.2964_-89.3867",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3852,
+          43.3039
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.3039_-89.3852",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3853,
+          43.304
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.3040_-89.3853",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3885,
+          43.3189
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.3189_-89.3885",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3328,
+          43.3197
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.3197_-89.3328",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3356,
+          43.3242
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.3242_-89.3356",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3401,
+          43.326
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.3260_-89.3401",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.3326,
+          43.3266
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.3266_-89.3326",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.427,
+          43.497
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.4970_-80.4270",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4276,
+          43.4972
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.4972_-80.4276",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4515,
+          43.4978
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.4978_-80.4515",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -80.4489,
+          43.4984
+        ]
+      },
+      "properties": {
+        "location_id": "T_43.4984_-80.4489",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5239,
+          44.0668
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0668_-93.5239",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5331,
+          44.0668
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0668_-93.5331",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5331,
+          44.0691
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0691_-93.5331",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5292,
+          44.0696
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0696_-93.5292",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5341,
+          44.0697
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0697_-93.5341",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5265,
+          44.0706
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0706_-93.5265",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5355,
+          44.0708
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0708_-93.5355",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -93.5084,
+          44.077
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.0770_-93.5084",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5481,
+          44.1155
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.1155_-89.5481",
+        "n_years": 2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5478,
+          44.1156
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.1156_-89.5478",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.5479,
+          44.1156
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.1156_-89.5479",
+        "n_years": 1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.9298,
+          44.2089
+        ]
+      },
+      "properties": {
+        "location_id": "T_44.2089_-102.9298",
+        "n_years": 1
+      }
+    }
+  ]
+}

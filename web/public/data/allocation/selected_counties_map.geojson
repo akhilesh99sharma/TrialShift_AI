@@ -1,0 +1,385 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.893554,
+          40.389133
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "18157",
+        "region_name": "Tippecanoe County",
+        "state": "IN",
+        "step": 1,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.678279,
+          42.734033
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "19151",
+        "region_name": "Pocahontas County",
+        "state": "IA",
+        "step": 2,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -90.205005,
+          39.717668
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "17137",
+        "region_name": "Morgan County",
+        "state": "IL",
+        "step": 3,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.317268,
+          37.2017
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "20189",
+        "region_name": "Stevens County",
+        "state": "KS",
+        "step": 4,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.402172,
+          40.962399
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "18111",
+        "region_name": "Newton County",
+        "state": "IN",
+        "step": 5,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -98.070476,
+          41.703934
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "31011",
+        "region_name": "Boone County",
+        "state": "NE",
+        "step": 6,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -92.233454,
+          44.289634
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "27157",
+        "region_name": "Wabasha County",
+        "state": "MN",
+        "step": 7,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -101.694192,
+          40.53039
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "31029",
+        "region_name": "Chase County",
+        "state": "NE",
+        "step": 8,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -91.297158,
+          33.267139
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "05017",
+        "region_name": "Chicot County",
+        "state": "AR",
+        "step": 9,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -84.565734,
+          39.439747
+        ]
+      },
+      "properties": {
+        "pathway": "ssp245",
+        "region_id": "39017",
+        "region_name": "Butler County",
+        "state": "OH",
+        "step": 10,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.355168,
+          40.753799
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "18017",
+        "region_name": "Cass County",
+        "state": "IN",
+        "step": 1,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -89.365309,
+          40.129277
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "17107",
+        "region_name": "Logan County",
+        "state": "IL",
+        "step": 2,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.669055,
+          43.075337
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "19147",
+        "region_name": "Palo Alto County",
+        "state": "IA",
+        "step": 3,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -100.879952,
+          37.554979
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "20081",
+        "region_name": "Haskell County",
+        "state": "KS",
+        "step": 4,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -96.533943,
+          42.154061
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "31173",
+        "region_name": "Thurston County",
+        "state": "NE",
+        "step": 5,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.697108,
+          40.737949
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "19173",
+        "region_name": "Taylor County",
+        "state": "IA",
+        "step": 6,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -102.421649,
+          40.00077
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "08125",
+        "region_name": "Yuma County",
+        "state": "CO",
+        "step": 7,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -94.955617,
+          44.723697
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "27129",
+        "region_name": "Renville County",
+        "state": "MN",
+        "step": 8,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -82.422393,
+          40.40362
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "39083",
+        "region_name": "Knox County",
+        "state": "OH",
+        "step": 9,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -88.482325,
+          38.746819
+        ]
+      },
+      "properties": {
+        "pathway": "ssp585",
+        "region_id": "17025",
+        "region_name": "Clay County",
+        "state": "IL",
+        "step": 10,
+        "label": "climate_suitability",
+        "operational_status": "not assessed"
+      }
+    }
+  ]
+}

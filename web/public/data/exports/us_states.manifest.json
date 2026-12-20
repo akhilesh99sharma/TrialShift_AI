@@ -1,0 +1,15 @@
+{
+  "assumptions": "State border and outline lines derived from the same county rings (edges between counties of different states, and edges at the coast, lake shore or national border), chained, simplified once and written for each state they belong to, so they match the county layer. A line shared by two states appears in both features. Boundaries: U.S. Census Bureau cartographic boundary file cb_2021_us_county_20m (county, 1:20,000,000, 2021), https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_20m.zip (file sha256 b91964d40b7332e410eb22bde239d6f2495271175c17338d5f0c30c4bb3bc16d), read from the file already stored under data/raw with no new download. Simplified for display: Douglas-Peucker tolerance 0.01 degrees (planar, configs/county_boundaries.yaml), coordinates rounded to 3 decimals. Census NAD83 coordinates are used as WGS84. Licence: U.S. Census Bureau cartographic boundary files are free to use with acknowledgement of the U.S. Census Bureau as the source; for visual display at small scales only (not above 1:20,000,000) and not for geographic analysis of area or perimeter.",
+  "data_version": "Census cb_2021_us_county_20m (2021 vintage)",
+  "evidence_type": "OBSERVED",
+  "generated_at": "2026-12-15T18:27:27Z",
+  "limitations": "Outlines are a 1:20,000,000 cartographic boundary file simplified for display; they are not survey-grade, are not for measuring area or perimeter, and say nothing about cropland inside a county. A county outside the analysis carries no data and no value is implied for it.",
+  "period": null,
+  "run_id": "2521dad7-86e0-47e5-bd3b-edec48539dd8",
+  "sample_size": 52,
+  "scenario": null,
+  "source": "U.S. Census Bureau cartographic boundary file cb_2021_us_county_20m (county, 1:20,000,000, 2021) (cb_2021_us_county_20m), U.S. Census Bureau",
+  "split": null,
+  "status": "computed",
+  "units": "state border lines in degrees (longitude, latitude)"
+}

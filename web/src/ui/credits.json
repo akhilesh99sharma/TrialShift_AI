@@ -1,0 +1,313 @@
+{
+  "retrieved": "2026-12-09",
+  "images": [
+    {
+      "id": "hero-maize-sunset",
+      "src": "/img/hero-maize-sunset-1600.webp",
+      "files": [
+        {
+          "file": "hero-maize-sunset-640.webp",
+          "width": 640,
+          "height": 288,
+          "bytes": 9600
+        },
+        {
+          "file": "hero-maize-sunset-1024.webp",
+          "width": 1024,
+          "height": 461,
+          "bytes": 20332
+        },
+        {
+          "file": "hero-maize-sunset-1280.webp",
+          "width": 1280,
+          "height": 576,
+          "bytes": 28334
+        },
+        {
+          "file": "hero-maize-sunset-1600.webp",
+          "width": 1600,
+          "height": 720,
+          "bytes": 40078
+        }
+      ],
+      "alt": "Maize field under a glowing orange and blue sunset sky",
+      "author": "Oliversamson1",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sunset_over_Maize_Fields_in_Rural_Uganda.jpg",
+      "note": "Photographed in rural Uganda.",
+      "retrieved": "2026-12-09",
+      "width": 1600,
+      "height": 720
+    },
+    {
+      "id": "field-plots",
+      "src": "/img/field-plots-1024.webp",
+      "files": [
+        {
+          "file": "field-plots-640.webp",
+          "width": 640,
+          "height": 457,
+          "bytes": 79670
+        },
+        {
+          "file": "field-plots-1024.webp",
+          "width": 1024,
+          "height": 731,
+          "bytes": 131472
+        }
+      ],
+      "alt": "Two people standing beside a grassed strip in a green Iowa maize field, looking over the crop",
+      "author": "Lynn Betts, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIA99045_-_Iowa_(2795)(NRCS_Photo_Gallery).jpg",
+      "retrieved": "2026-12-09",
+      "width": 1024,
+      "height": 731
+    },
+    {
+      "id": "corn-ears",
+      "src": "/img/corn-ears-1600.webp",
+      "files": [
+        {
+          "file": "corn-ears-640.webp",
+          "width": 640,
+          "height": 457,
+          "bytes": 76062
+        },
+        {
+          "file": "corn-ears-1024.webp",
+          "width": 1024,
+          "height": 731,
+          "bytes": 131262
+        },
+        {
+          "file": "corn-ears-1280.webp",
+          "width": 1280,
+          "height": 914,
+          "bytes": 146668
+        },
+        {
+          "file": "corn-ears-1600.webp",
+          "width": 1600,
+          "height": 1143,
+          "bytes": 150894
+        }
+      ],
+      "alt": "Close-up of golden-orange ears of maize piled together",
+      "author": "Lynn Betts, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIA99104_-_Iowa_(2907)(NRCS_Photo_Gallery).jpg",
+      "retrieved": "2026-12-09",
+      "width": 1600,
+      "height": 1143
+    },
+    {
+      "id": "drought-cracked-field",
+      "src": "/img/drought-cracked-field-1280.webp",
+      "files": [
+        {
+          "file": "drought-cracked-field-640.webp",
+          "width": 640,
+          "height": 457,
+          "bytes": 75586
+        },
+        {
+          "file": "drought-cracked-field-1024.webp",
+          "width": 1024,
+          "height": 731,
+          "bytes": 131994
+        },
+        {
+          "file": "drought-cracked-field-1280.webp",
+          "width": 1280,
+          "height": 914,
+          "bytes": 152418
+        }
+      ],
+      "alt": "A dry field with deeply cracked soil after drought, with a tree line on the horizon",
+      "author": "Tim McCabe, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSAR83002_-_Arkansas_(267)(NRCS_Photo_Gallery).jpg",
+      "retrieved": "2026-12-09",
+      "width": 1280,
+      "height": 914
+    },
+    {
+      "id": "drought-soil-closeup",
+      "src": "/img/drought-soil-closeup-1280.webp",
+      "files": [
+        {
+          "file": "drought-soil-closeup-640.webp",
+          "width": 640,
+          "height": 425,
+          "bytes": 71234
+        },
+        {
+          "file": "drought-soil-closeup-1024.webp",
+          "width": 1024,
+          "height": 680,
+          "bytes": 129532
+        },
+        {
+          "file": "drought-soil-closeup-1280.webp",
+          "width": 1280,
+          "height": 850,
+          "bytes": 147204
+        }
+      ],
+      "alt": "Close-up of polygonal cracks in drought-dried soil",
+      "author": "Wilfredo Rodríguez (Wilfredor)",
+      "licence": "CC0 1.0 Universal (public domain dedication)",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Polygonal_cracks_in_drought-dried_soil_near_La_Guardia,_Margarita_Island,_Venezuela.jpg",
+      "note": "Photographed on Margarita Island, Venezuela.",
+      "retrieved": "2026-12-09",
+      "width": 1280,
+      "height": 850
+    },
+    {
+      "id": "storm-farmland",
+      "src": "/img/storm-farmland-1600.webp",
+      "files": [
+        {
+          "file": "storm-farmland-640.webp",
+          "width": 640,
+          "height": 434,
+          "bytes": 6634
+        },
+        {
+          "file": "storm-farmland-1024.webp",
+          "width": 1024,
+          "height": 695,
+          "bytes": 12058
+        },
+        {
+          "file": "storm-farmland-1280.webp",
+          "width": 1280,
+          "height": 869,
+          "bytes": 16382
+        },
+        {
+          "file": "storm-farmland-1600.webp",
+          "width": 1600,
+          "height": 1086,
+          "bytes": 22962
+        }
+      ],
+      "alt": "Sun rays breaking through dark storm clouds above flat farmland",
+      "author": "Charles O'Rear (U.S. National Archives, Documerica)",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:SUN_RAYS_THROUGH_STORM_CLOUDS_OVER_GRAFTON,_IN_THE_FARMLANDS_WEST_OF_LINCOLN_-_NARA_-_547356.jpg",
+      "retrieved": "2026-12-09",
+      "width": 1600,
+      "height": 1086
+    },
+    {
+      "id": "aerial-contour-farms",
+      "src": "/img/aerial-contour-farms-1600.webp",
+      "files": [
+        {
+          "file": "aerial-contour-farms-640.webp",
+          "width": 640,
+          "height": 457,
+          "bytes": 36914
+        },
+        {
+          "file": "aerial-contour-farms-1024.webp",
+          "width": 1024,
+          "height": 731,
+          "bytes": 91668
+        },
+        {
+          "file": "aerial-contour-farms-1280.webp",
+          "width": 1280,
+          "height": 914,
+          "bytes": 136962
+        },
+        {
+          "file": "aerial-contour-farms-1600.webp",
+          "width": 1600,
+          "height": 1143,
+          "bytes": 140414
+        }
+      ],
+      "alt": "Aerial view of curving contour-farmed fields and farmsteads in Iowa",
+      "author": "Erwin Cole, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIA99360_-_Iowa_(3413)(NRCS_Photo_Gallery).jpg",
+      "retrieved": "2026-12-09",
+      "width": 1600,
+      "height": 1143
+    },
+    {
+      "id": "aerial-patchwork-fields",
+      "src": "/img/aerial-patchwork-fields-1024.webp",
+      "files": [
+        {
+          "file": "aerial-patchwork-fields-640.webp",
+          "width": 640,
+          "height": 640,
+          "bytes": 81544
+        },
+        {
+          "file": "aerial-patchwork-fields-1024.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 130618
+        }
+      ],
+      "alt": "Satellite view of a patchwork of square crop fields around a small town in Minnesota",
+      "author": "Jesse Allen, NASA Earth Observatory",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Precision_Farming_in_Minnesota_-_Natural_Colour.jpg",
+      "retrieved": "2026-12-09",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "id": "midwest-waterway",
+      "src": "/img/midwest-waterway-1600.webp",
+      "files": [
+        {
+          "file": "midwest-waterway-640.webp",
+          "width": 640,
+          "height": 457,
+          "bytes": 30614
+        },
+        {
+          "file": "midwest-waterway-1024.webp",
+          "width": 1024,
+          "height": 731,
+          "bytes": 74278
+        },
+        {
+          "file": "midwest-waterway-1280.webp",
+          "width": 1280,
+          "height": 914,
+          "bytes": 108508
+        },
+        {
+          "file": "midwest-waterway-1600.webp",
+          "width": 1600,
+          "height": 1143,
+          "bytes": 125650
+        }
+      ],
+      "alt": "A grassed waterway cutting through rolling Illinois farmland with a white barn in the distance",
+      "author": "Bob Nichols, USDA Natural Resources Conservation Service",
+      "licence": "Public domain (work of the U.S. federal government)",
+      "licence_url": "https://www.usa.gov/government-works",
+      "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIL00018_-_Illinois_(4143)(NRCS_Photo_Gallery).jpg",
+      "retrieved": "2026-12-09",
+      "width": 1600,
+      "height": 1143
+    }
+  ]
+}

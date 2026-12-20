@@ -1,0 +1,948 @@
+{
+  "cost_label": "hypothetical",
+  "grids": {
+    "ssp245": {
+      "cost_assumptions": {
+        "low": {
+          "value": 1.0,
+          "label": "hypothetical"
+        },
+        "medium": {
+          "value": 2.0,
+          "label": "hypothetical"
+        },
+        "high": {
+          "value": 4.0,
+          "label": "hypothetical"
+        }
+      },
+      "budget_levels": [
+        5.0,
+        10.0,
+        20.0,
+        40.0
+      ],
+      "primary_strategy": "greedy",
+      "metric": "weighted Coverage_Distance reduction",
+      "split": "full candidate pool vs projected ensemble targets",
+      "matched_baselines": [
+        "stratified",
+        "random",
+        "coverage_only"
+      ],
+      "n_combinations": 12,
+      "expected_combinations": 12,
+      "completeness": 1.0,
+      "cells": [
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 5.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 5,
+              "coverage": 0.126716,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 4,
+              "coverage": 0.01714,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.050315,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 5,
+              "coverage": 0.112831,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1096 (0.1267 vs 0.01714).",
+            "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0764 (0.1267 vs 0.05032).",
+            "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01389 (0.1267 vs 0.1128)."
+          ]
+        },
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 10.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 10,
+              "coverage": 0.173345,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 8,
+              "coverage": 0.057789,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.08431,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 10,
+              "coverage": 0.163339,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1156 (0.1733 vs 0.05779).",
+            "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08904 (0.1733 vs 0.08431).",
+            "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01001 (0.1733 vs 0.1633)."
+          ]
+        },
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 20.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 20,
+              "coverage": 0.221782,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 16,
+              "coverage": 0.100215,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.133693,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 19,
+              "coverage": 0.198342,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1216 (0.2218 vs 0.1002).",
+            "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08809 (0.2218 vs 0.1337).",
+            "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.02344 (0.2218 vs 0.1983)."
+          ]
+        },
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 40.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 39,
+              "coverage": 0.265881,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 32,
+              "coverage": 0.151382,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.190398,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 39,
+              "coverage": 0.252241,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1145 (0.2659 vs 0.1514).",
+            "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07548 (0.2659 vs 0.1904).",
+            "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01364 (0.2659 vs 0.2522)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 5.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 2,
+              "coverage": 0.073496,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 2,
+              "coverage": 0.006698,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.024821,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 2,
+              "coverage": 0.060407,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.0668 (0.0735 vs 0.006698).",
+            "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.04868 (0.0735 vs 0.02482).",
+            "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01309 (0.0735 vs 0.06041)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 10.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 5,
+              "coverage": 0.126716,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 4,
+              "coverage": 0.01714,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.050315,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 5,
+              "coverage": 0.112831,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1096 (0.1267 vs 0.01714).",
+            "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0764 (0.1267 vs 0.05032).",
+            "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01389 (0.1267 vs 0.1128)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 20.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 10,
+              "coverage": 0.173345,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 8,
+              "coverage": 0.057789,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.08431,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 10,
+              "coverage": 0.163339,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1156 (0.1733 vs 0.05779).",
+            "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08904 (0.1733 vs 0.08431).",
+            "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01001 (0.1733 vs 0.1633)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 40.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 20,
+              "coverage": 0.221782,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 16,
+              "coverage": 0.100215,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.133693,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 19,
+              "coverage": 0.198342,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1216 (0.2218 vs 0.1002).",
+            "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08809 (0.2218 vs 0.1337).",
+            "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.02344 (0.2218 vs 0.1983)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 5.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 1,
+              "coverage": 0.043102,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 1,
+              "coverage": 0.004825,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.014018,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 1,
+              "coverage": 0.042293,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.03828 (0.0431 vs 0.004825).",
+            "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.02908 (0.0431 vs 0.01402).",
+            "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.0008094 (0.0431 vs 0.04229)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 10.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 2,
+              "coverage": 0.073496,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 2,
+              "coverage": 0.006698,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.024821,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 2,
+              "coverage": 0.060407,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.0668 (0.0735 vs 0.006698).",
+            "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.04868 (0.0735 vs 0.02482).",
+            "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01309 (0.0735 vs 0.06041)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 20.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 5,
+              "coverage": 0.126716,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 4,
+              "coverage": 0.01714,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.050315,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 5,
+              "coverage": 0.112831,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1096 (0.1267 vs 0.01714).",
+            "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0764 (0.1267 vs 0.05032).",
+            "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01389 (0.1267 vs 0.1128)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 40.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 10,
+              "coverage": 0.173345,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 8,
+              "coverage": 0.057789,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.08431,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 10,
+              "coverage": 0.163339,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1156 (0.1733 vs 0.05779).",
+            "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08904 (0.1733 vs 0.08431).",
+            "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01001 (0.1733 vs 0.1633)."
+          ]
+        }
+      ],
+      "value_statements": [
+        "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1096 (0.1267 vs 0.01714).",
+        "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0764 (0.1267 vs 0.05032).",
+        "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01389 (0.1267 vs 0.1128).",
+        "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1156 (0.1733 vs 0.05779).",
+        "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08904 (0.1733 vs 0.08431).",
+        "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01001 (0.1733 vs 0.1633).",
+        "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1216 (0.2218 vs 0.1002).",
+        "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08809 (0.2218 vs 0.1337).",
+        "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.02344 (0.2218 vs 0.1983).",
+        "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1145 (0.2659 vs 0.1514).",
+        "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07548 (0.2659 vs 0.1904).",
+        "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01364 (0.2659 vs 0.2522).",
+        "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.0668 (0.0735 vs 0.006698).",
+        "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.04868 (0.0735 vs 0.02482).",
+        "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01309 (0.0735 vs 0.06041).",
+        "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1096 (0.1267 vs 0.01714).",
+        "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0764 (0.1267 vs 0.05032).",
+        "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01389 (0.1267 vs 0.1128).",
+        "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1156 (0.1733 vs 0.05779).",
+        "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08904 (0.1733 vs 0.08431).",
+        "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01001 (0.1733 vs 0.1633).",
+        "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1216 (0.2218 vs 0.1002).",
+        "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08809 (0.2218 vs 0.1337).",
+        "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.02344 (0.2218 vs 0.1983).",
+        "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.03828 (0.0431 vs 0.004825).",
+        "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.02908 (0.0431 vs 0.01402).",
+        "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.0008094 (0.0431 vs 0.04229).",
+        "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.0668 (0.0735 vs 0.006698).",
+        "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.04868 (0.0735 vs 0.02482).",
+        "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01309 (0.0735 vs 0.06041).",
+        "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1096 (0.1267 vs 0.01714).",
+        "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0764 (0.1267 vs 0.05032).",
+        "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01389 (0.1267 vs 0.1128).",
+        "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1156 (0.1733 vs 0.05779).",
+        "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08904 (0.1733 vs 0.08431).",
+        "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01001 (0.1733 vs 0.1633)."
+      ],
+      "evidence_label": "SIMULATED",
+      "cost_note": "All costs are hypothetical relative units; no industry cost data is used."
+    },
+    "ssp585": {
+      "cost_assumptions": {
+        "low": {
+          "value": 1.0,
+          "label": "hypothetical"
+        },
+        "medium": {
+          "value": 2.0,
+          "label": "hypothetical"
+        },
+        "high": {
+          "value": 4.0,
+          "label": "hypothetical"
+        }
+      },
+      "budget_levels": [
+        5.0,
+        10.0,
+        20.0,
+        40.0
+      ],
+      "primary_strategy": "greedy",
+      "metric": "weighted Coverage_Distance reduction",
+      "split": "full candidate pool vs projected ensemble targets",
+      "matched_baselines": [
+        "stratified",
+        "random",
+        "coverage_only"
+      ],
+      "n_combinations": 12,
+      "expected_combinations": 12,
+      "completeness": 1.0,
+      "cells": [
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 5.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 5,
+              "coverage": 0.136339,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 4,
+              "coverage": 0.025001,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.057056,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 5,
+              "coverage": 0.116453,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1113 (0.1363 vs 0.025).",
+            "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07928 (0.1363 vs 0.05706).",
+            "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01989 (0.1363 vs 0.1165)."
+          ]
+        },
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 10.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 10,
+              "coverage": 0.186588,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 8,
+              "coverage": 0.070817,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.094202,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 10,
+              "coverage": 0.180436,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1158 (0.1866 vs 0.07082).",
+            "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09239 (0.1866 vs 0.0942).",
+            "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.006152 (0.1866 vs 0.1804)."
+          ]
+        },
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 20.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 20,
+              "coverage": 0.242798,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 16,
+              "coverage": 0.11212,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.14962,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 19,
+              "coverage": 0.226371,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1307 (0.2428 vs 0.1121).",
+            "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09318 (0.2428 vs 0.1496).",
+            "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01643 (0.2428 vs 0.2264)."
+          ]
+        },
+        {
+          "cost_assumption": "low",
+          "cost_value": 1.0,
+          "cost_label": "hypothetical",
+          "budget": 40.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 40,
+              "coverage": 0.291372,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 32,
+              "coverage": 0.166814,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.211179,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 39,
+              "coverage": 0.272231,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1246 (0.2914 vs 0.1668).",
+            "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08019 (0.2914 vs 0.2112).",
+            "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01914 (0.2914 vs 0.2722)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 5.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 2,
+              "coverage": 0.078816,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 2,
+              "coverage": 0.007551,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.028523,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 2,
+              "coverage": 0.071412,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.07127 (0.07882 vs 0.007551).",
+            "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.05029 (0.07882 vs 0.02852).",
+            "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.007404 (0.07882 vs 0.07141)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 10.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 5,
+              "coverage": 0.136339,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 4,
+              "coverage": 0.025001,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.057056,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 5,
+              "coverage": 0.116453,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1113 (0.1363 vs 0.025).",
+            "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07928 (0.1363 vs 0.05706).",
+            "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01989 (0.1363 vs 0.1165)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 20.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 10,
+              "coverage": 0.186588,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 8,
+              "coverage": 0.070817,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.094202,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 10,
+              "coverage": 0.180436,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1158 (0.1866 vs 0.07082).",
+            "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09239 (0.1866 vs 0.0942).",
+            "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.006152 (0.1866 vs 0.1804)."
+          ]
+        },
+        {
+          "cost_assumption": "medium",
+          "cost_value": 2.0,
+          "cost_label": "hypothetical",
+          "budget": 40.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 20,
+              "coverage": 0.242798,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 16,
+              "coverage": 0.11212,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.14962,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 19,
+              "coverage": 0.226371,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1307 (0.2428 vs 0.1121).",
+            "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09318 (0.2428 vs 0.1496).",
+            "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01643 (0.2428 vs 0.2264)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 5.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 1,
+              "coverage": 0.050117,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 1,
+              "coverage": 0.005781,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.015814,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 1,
+              "coverage": 0.049611,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.04434 (0.05012 vs 0.005781).",
+            "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0343 (0.05012 vs 0.01581).",
+            "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.0005061 (0.05012 vs 0.04961)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 10.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 2,
+              "coverage": 0.078816,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 2,
+              "coverage": 0.007551,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.028523,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 2,
+              "coverage": 0.071412,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.07127 (0.07882 vs 0.007551).",
+            "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.05029 (0.07882 vs 0.02852).",
+            "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.007404 (0.07882 vs 0.07141)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 20.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 5,
+              "coverage": 0.136339,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 4,
+              "coverage": 0.025001,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.057056,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 5,
+              "coverage": 0.116453,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1113 (0.1363 vs 0.025).",
+            "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07928 (0.1363 vs 0.05706).",
+            "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01989 (0.1363 vs 0.1165)."
+          ]
+        },
+        {
+          "cost_assumption": "high",
+          "cost_value": 4.0,
+          "cost_label": "hypothetical",
+          "budget": 40.0,
+          "strategies": {
+            "greedy": {
+              "n_selected": 10,
+              "coverage": 0.186588,
+              "status": "computed"
+            },
+            "stratified": {
+              "n_selected": 8,
+              "coverage": 0.070817,
+              "status": "computed"
+            },
+            "random": {
+              "n_selected": null,
+              "coverage": 0.094202,
+              "status": "computed"
+            },
+            "coverage_only": {
+              "n_selected": 10,
+              "coverage": 0.180436,
+              "status": "computed"
+            }
+          },
+          "value_statements": [
+            "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1158 (0.1866 vs 0.07082).",
+            "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09239 (0.1866 vs 0.0942).",
+            "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.006152 (0.1866 vs 0.1804)."
+          ]
+        }
+      ],
+      "value_statements": [
+        "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1113 (0.1363 vs 0.025).",
+        "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07928 (0.1363 vs 0.05706).",
+        "Under the hypothetical cost assumption 'low' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01989 (0.1363 vs 0.1165).",
+        "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1158 (0.1866 vs 0.07082).",
+        "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09239 (0.1866 vs 0.0942).",
+        "Under the hypothetical cost assumption 'low' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.006152 (0.1866 vs 0.1804).",
+        "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1307 (0.2428 vs 0.1121).",
+        "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09318 (0.2428 vs 0.1496).",
+        "Under the hypothetical cost assumption 'low' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01643 (0.2428 vs 0.2264).",
+        "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1246 (0.2914 vs 0.1668).",
+        "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.08019 (0.2914 vs 0.2112).",
+        "Under the hypothetical cost assumption 'low' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01914 (0.2914 vs 0.2722).",
+        "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.07127 (0.07882 vs 0.007551).",
+        "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.05029 (0.07882 vs 0.02852).",
+        "Under the hypothetical cost assumption 'medium' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.007404 (0.07882 vs 0.07141).",
+        "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1113 (0.1363 vs 0.025).",
+        "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07928 (0.1363 vs 0.05706).",
+        "Under the hypothetical cost assumption 'medium' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01989 (0.1363 vs 0.1165).",
+        "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1158 (0.1866 vs 0.07082).",
+        "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09239 (0.1866 vs 0.0942).",
+        "Under the hypothetical cost assumption 'medium' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.006152 (0.1866 vs 0.1804).",
+        "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1307 (0.2428 vs 0.1121).",
+        "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09318 (0.2428 vs 0.1496).",
+        "Under the hypothetical cost assumption 'medium' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01643 (0.2428 vs 0.2264).",
+        "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.04434 (0.05012 vs 0.005781).",
+        "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.0343 (0.05012 vs 0.01581).",
+        "Under the hypothetical cost assumption 'high' at budget 5 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.0005061 (0.05012 vs 0.04961).",
+        "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.07127 (0.07882 vs 0.007551).",
+        "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.05029 (0.07882 vs 0.02852).",
+        "Under the hypothetical cost assumption 'high' at budget 10 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.007404 (0.07882 vs 0.07141).",
+        "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1113 (0.1363 vs 0.025).",
+        "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.07928 (0.1363 vs 0.05706).",
+        "Under the hypothetical cost assumption 'high' at budget 20 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.01989 (0.1363 vs 0.1165).",
+        "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'stratified' by 0.1158 (0.1866 vs 0.07082).",
+        "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'random' by 0.09239 (0.1866 vs 0.0942).",
+        "Under the hypothetical cost assumption 'high' at budget 40 (split: full candidate pool vs projected ensemble targets), greedy weighted Coverage_Distance reduction was higher than the matched baseline 'coverage_only' by 0.006152 (0.1866 vs 0.1804)."
+      ],
+      "evidence_label": "SIMULATED",
+      "cost_note": "All costs are hypothetical relative units; no industry cost data is used."
+    }
+  },
+  "note": "Value statements are measured coverage differences against matched baselines only."
+}

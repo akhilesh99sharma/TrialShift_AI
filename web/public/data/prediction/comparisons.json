@@ -1,0 +1,222 @@
+[
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": -0.14040193709336712,
+    "delta_rmse": -0.1681561232871247,
+    "better_than_baseline_mae": true,
+    "better_than_baseline_rmse": true
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_env_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.0027243425764775786,
+    "delta_rmse": 0.003574298866621195,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_env_only",
+    "versus": "genomic_ridge",
+    "kind": "ablation",
+    "delta_mae": 0.1431262796698447,
+    "delta_rmse": 0.1717304221537459,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_genotype_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.23755234395190605,
+    "delta_rmse": 0.274930834442372,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_genotype_only",
+    "versus": "genomic_ridge",
+    "kind": "ablation",
+    "delta_mae": 0.3779542810452732,
+    "delta_rmse": 0.4430869577294967,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "hgb",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": -0.2909111631729555,
+    "delta_rmse": -0.3037133489774182,
+    "better_than_baseline_mae": true,
+    "better_than_baseline_rmse": true
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "hgb_env_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.04834935816632546,
+    "delta_rmse": 0.09954079537582494,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "hgb_env_only",
+    "versus": "hgb",
+    "kind": "ablation",
+    "delta_mae": 0.339260521339281,
+    "delta_rmse": 0.40325414435324314,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "hgb_genotype_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.1760833545498719,
+    "delta_rmse": 0.19588083710027204,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "future_like",
+    "task": "observed_hybrid",
+    "model": "hgb_genotype_only",
+    "versus": "hgb",
+    "kind": "ablation",
+    "delta_mae": 0.4669945177228274,
+    "delta_rmse": 0.49959418607769024,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.007531753400769503,
+    "delta_rmse": -0.0072909823275546515,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": true
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_env_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": -0.00578894751073511,
+    "delta_rmse": -0.004716592781525364,
+    "better_than_baseline_mae": true,
+    "better_than_baseline_rmse": true
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_env_only",
+    "versus": "genomic_ridge",
+    "kind": "ablation",
+    "delta_mae": -0.013320700911504613,
+    "delta_rmse": 0.0025743895460292876,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_genotype_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.17571825043928602,
+    "delta_rmse": 0.1869212213513749,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "genomic_ridge_genotype_only",
+    "versus": "genomic_ridge",
+    "kind": "ablation",
+    "delta_mae": 0.1681864970385165,
+    "delta_rmse": 0.19421220367892955,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "hgb",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.051765319517000474,
+    "delta_rmse": 0.08944670456579029,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "hgb_env_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.09670153726284703,
+    "delta_rmse": 0.14702140087213733,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "hgb_env_only",
+    "versus": "hgb",
+    "kind": "ablation",
+    "delta_mae": 0.04493621774584655,
+    "delta_rmse": 0.05757469630634704,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "hgb_genotype_only",
+    "versus": "ridge",
+    "kind": "baseline",
+    "delta_mae": 0.10192342599768223,
+    "delta_rmse": 0.12333332330795344,
+    "better_than_baseline_mae": false,
+    "better_than_baseline_rmse": false
+  },
+  {
+    "partition": "primary",
+    "task": "observed_hybrid",
+    "model": "hgb_genotype_only",
+    "versus": "hgb",
+    "kind": "ablation",
+    "delta_mae": 0.05015810648068175,
+    "delta_rmse": 0.033886618742163144,
+    "better_than_baseline_mae": null,
+    "better_than_baseline_rmse": null
+  }
+]

@@ -1,0 +1,85 @@
+{
+  "decision_unit": "site_year",
+  "feasibility_rule": "county_has_complete_projected_covariates",
+  "candidate_pool": {
+    "ssp245": {
+      "decision_unit": "site_year",
+      "feasibility_rule": "county_has_complete_projected_covariates",
+      "n_candidates": 997,
+      "n_excluded": 0
+    },
+    "ssp585": {
+      "decision_unit": "site_year",
+      "feasibility_rule": "county_has_complete_projected_covariates",
+      "n_candidates": 997,
+      "n_excluded": 0
+    }
+  },
+  "cost_assumptions": {
+    "low": {
+      "value": 1.0,
+      "label": "hypothetical"
+    },
+    "medium": {
+      "value": 2.0,
+      "label": "hypothetical"
+    },
+    "high": {
+      "value": 4.0,
+      "label": "hypothetical"
+    }
+  },
+  "cost_structure": {
+    "type": "state_stratum",
+    "new_state_multiplier": 1.5,
+    "applied": "hypothetical: per-site-year cost = cost assumption x multiplier; counties in a state with no existing G2F trial location x 1.5",
+    "label": "hypothetical"
+  },
+  "budget_levels": [
+    5.0,
+    10.0,
+    20.0,
+    40.0
+  ],
+  "random_baseline_seeds": 100,
+  "objective": "weighted Coverage_Distance reduction",
+  "baselines": [
+    "stratified (by state)",
+    "random (mean, 5th/95th percentile)",
+    "coverage_only (unweighted targets)"
+  ],
+  "trial_locations": 199,
+  "trial_states_with_g2f_location": [
+    "AR",
+    "CO",
+    "DE",
+    "GA",
+    "IA",
+    "IL",
+    "IN",
+    "KS",
+    "MI",
+    "MN",
+    "MO",
+    "NC",
+    "NE",
+    "NY",
+    "OH",
+    "SC",
+    "SD",
+    "TX",
+    "WI"
+  ],
+  "genotype_aware_extension": "not implemented (optional)",
+  "retrospective_config": {
+    "selection_years": [
+      2014,
+      2021
+    ],
+    "evaluation_years": [
+      2023
+    ],
+    "unit_cost": 1.0,
+    "model": "genomic_ridge"
+  }
+}

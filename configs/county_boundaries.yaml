@@ -1,0 +1,23 @@
+# County-boundary export for the Showcase maps (task 16.1, M5b). Approved by the Project_Owner on 2026-12-08
+# (Decision_Log gate m5b-census-county-boundary-download).
+boundary:
+  dataset: "cb_2021_us_county_20m"
+  url: "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_20m.zip"
+  file_name: "cb_2021_us_county_20m.zip"
+  raw_subdir: "census"          # under data/raw/
+  geoid_field: "GEOID"          # 5-digit county FIPS
+  scale: "1:20,000,000"
+  vintage: "2021"
+# Display simplification (Douglas-Peucker in degrees, then coordinate rounding). Not for measurement.
+simplification:
+  tolerance_degrees: 0.01
+  coordinate_decimals: 3        # about 100 m; joined values are copied unchanged
+# Full-US outline and state-border exports (task 20.1, M5d). Same file, no new download.
+outline:
+  tolerance_degrees: 0.01
+  coordinate_decimals: 3        # coordinates rounded for the browser payload (combined size budget 2 MB)
+  max_combined_bytes: 2000000
+  export_subdir: "exports"      # under outputs/; the objective folder the exports index already scans
+  counties_file: "us_counties.json"
+  states_file: "us_states.json"
+  licence: "U.S. Census Bureau cartographic boundary files are free to use with acknowledgement of the U.S. Census Bureau as the source; for visual display at small scales only (not above 1:20,000,000) and not for geographic analysis of area or perimeter."

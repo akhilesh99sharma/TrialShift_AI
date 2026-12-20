@@ -1,0 +1,17 @@
+# Values below marked "approved 2026-11-30" were approved by the Project_Owner (see docs/decision_log.md).
+# Other values remain PLACEHOLDERS pending review.
+seeds:
+  global: 20240601
+storage_threshold_gb: 5.0
+# Pattern extended 2026-11-30 (approved) so that "7_Testing_Observed_Values.csv" matches via "observed_values".
+hidden_label_filename_pattern: "(?i)(hidden|withheld|blind|test[_-]?labels?|observed[_-]?values)"
+# Explicit hidden-label files (approved 2026-11-30). Matched case-insensitively against the file's path
+# relative to the G2F release root (forward slashes) or its bare file name. Never used for training,
+# tuning or evaluation, in whole or in part.
+hidden_label_files:
+  - "Testing_data/7_Testing_Observed_Values.csv"
+yield_unit: "Mg/ha"
+yield_unit_conversions:
+  "bu/ac": 0.0627   # maize, 56 lb/bu; verify before use
+  "kg/ha": 0.001
+crs: "EPSG:4326"
