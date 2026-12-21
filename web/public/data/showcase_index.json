@@ -609,6 +609,45 @@
       "run_id": "c571455a-f914-417c-9e20-2c5f2f140df3",
       "generated_at": "2026-12-05T15:53:35Z",
       "objective": "objective_2_prediction"
+    },
+    {
+      "path": "outputs/revision/3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty/allocation/equal_cost_comparison.csv",
+      "files": [
+        "allocation/equal_cost_comparison.csv"
+      ],
+      "manifest": "allocation/equal_cost_comparison.manifest.json",
+      "publish_as": "allocation/equal_cost_comparison.csv",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty",
+      "generated_at": "2026-12-20T19:27:33Z",
+      "objective": null
+    },
+    {
+      "path": "outputs/revision/3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty/allocation/equal_cost_selection.csv",
+      "files": [
+        "allocation/equal_cost_selection.csv"
+      ],
+      "manifest": "allocation/equal_cost_selection.manifest.json",
+      "publish_as": "allocation/equal_cost_selection.csv",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty",
+      "generated_at": "2026-12-20T19:27:33Z",
+      "objective": null
+    },
+    {
+      "path": "outputs/revision/3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty/allocation/first_pick_beneficiaries.csv",
+      "files": [
+        "allocation/first_pick_beneficiaries.csv"
+      ],
+      "manifest": "allocation/first_pick_beneficiaries.manifest.json",
+      "publish_as": "allocation/first_pick_beneficiaries.csv",
+      "evidence_type": "SIMULATED",
+      "status": "computed",
+      "run_id": "3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty",
+      "generated_at": "2026-12-20T19:27:33Z",
+      "objective": null
     }
   ],
   "excluded": [

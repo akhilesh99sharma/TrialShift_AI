@@ -3,7 +3,7 @@ import type { Page } from "@playwright/test";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { GLOSSARY, GLOSSARY_KEYS } from "../src/ui/glossary";
-import { ALLOWED_HOSTS, REDIRECTS, ROUTES, expect, navTo, open, openView, openWhatIf, pick, test, views, wide } from "./helpers";
+import { ALLOWED_HOSTS, REDIRECTS, ROUTES, SCENARIO_LABEL, expect, navTo, open, openView, openWhatIf, pick, test, views, wide } from "./helpers";
 
 // Req 25.3, 25.4, 25.5, 25.11, 25.12, 25.14, 23.15, 18.2, 18.3, 18.7, 18.9: the four routes at 1280 and 375 px (the
 // two Playwright projects) and at 1440 px (set inside the test) load with no console, page or HTTP error, no
@@ -55,13 +55,15 @@ for (const route of ROUTES) {
       await openView(page, route.id, view);
       await expect(page.locator("#page-title")).toBeVisible();
       await expect(page.locator("main")).not.toBeEmpty();
-      // The Planner count view says "Not evaluated yet" on purpose for a baseline with no exported row at the chosen
-      // number of sites (task 26.2). Those KPI cards are the only allowed exception.
+      // Two deliberate "Not evaluated yet" marks are allowed: the unseen-hybrid task on the benchmark (it is not scored), and
+      // a Planner comparison baseline with no exported row at the chosen setting (task 26.2).
       const stray = await page.locator(".not-evaluated").evaluateAll(
         (els) =>
           els.filter((e) => {
+            if (e.closest('[data-testid="unseen-hybrid-task"]')) return false;
+            const row = e.closest("[data-compare]")?.getAttribute("data-compare") ?? "";
             const h = e.closest("article")?.querySelector("h3")?.textContent ?? "";
-            return !(location.hash.startsWith("#/planner") && /^(Random mean|Equal spread|Coverage only)/.test(h));
+            return !(location.hash.startsWith("#/planner") && /^(Random mean|Equal spread|Coverage only)/.test(row || h));
           }).length,
       );
       expect(stray, "unevaluated slices outside the deliberate count gaps").toBe(0);
@@ -100,7 +102,8 @@ for (const route of ROUTES) {
         // MapLibre's own attribution control stays visible on the map.
         await expect(page.locator(".maplibregl-ctrl-attrib").first()).toBeVisible();
       } else {
-        await expect(page.getByText(ATTRIBUTION).first()).toBeAttached();
+        // No map on the page (the landing and the benchmark), so no basemap and no basemap attribution is shown.
+        await expect(attribution).toHaveCount(0);
       }
     });
 
@@ -114,23 +117,22 @@ for (const route of ROUTES) {
       }
     });
 
-    test(`opens with the three labelled blocks and closes with a How we know strip${sfx}`, async ({ page }) => {
+    test(`opens with one heading and, on the tools, a question, with the evidence label and provenance kept${sfx}`, async ({ page }) => {
       await openView(page, route.id, view);
       const main = page.locator("main");
-      for (const title of ["The problem", "What this page answers", "How to use it"]) {
-        await expect(main.getByRole("heading", { level: 2, name: title, exact: true }), `${route.id}: ${title}`).toHaveCount(1);
-        await expect(main.getByRole("heading", { level: 2, name: title, exact: true })).toBeVisible();
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator("h1#page-title")).toBeVisible();
+      // Phase 2 removed the three-block intro and the How we know strip (Requirements 14 and 22): the tools open with a question,
+      // and the old block headings are gone.
+      for (const old of ["The problem", "What this page answers", "How to use it", "How we know"]) {
+        await expect(main.getByRole("heading", { level: 2, name: old, exact: true }), `${route.id}: ${old} is gone`).toHaveCount(0);
       }
-      const how = main.getByRole("heading", { level: 2, name: "How we know", exact: true });
-      await expect(how).toHaveCount(1);
-      const points = main.getByRole("region", { name: "How we know" }).locator("li");
-      expect(await points.count(), `${route.id}: How we know points`).toBeGreaterThanOrEqual(3);
-      // Each point carries one evidence label and one provenance (i), and the label is not repeated.
-      for (let i = 0; i < (await points.count()); i++) {
-        await expect(points.nth(i).locator(".evidence-badge, .not-evaluated-badge"), `${route.id}: point ${i} has exactly one badge`).toHaveCount(1);
-      }
+      if (route.id === "overview") return;
+      expect(await page.locator("h1#page-title").innerText(), `${route.id}: the heading is a question`).toMatch(/\?$/);
+      // Every tool keeps an evidence label and a provenance popover for its figures.
+      await expect(page.locator(".evidence-badge, [data-evidence-label]").first(), `${route.id}: evidence label`).toBeAttached();
+      expect(await page.locator('button[aria-label^="Provenance"], [data-provenance]').count(), `${route.id}: provenance popovers`).toBeGreaterThan(0);
     });
-
     test(`every evidence badge appears once next to its figure${sfx}`, async ({ page }) => {
       await openView(page, route.id, view);
       const dup = await page.evaluate(() => {
@@ -156,7 +158,8 @@ test.describe("old routes redirect", () => {
       await page.goto("/#/overview");
       await page.goto(`/#/${r.from}`);
       await expect(page).toHaveURL(r.to);
-      await expect(page.locator("#page-title")).toBeVisible();
+      // #/methods opens the Methods view, whose heading is #methods-title; the other aliases open a route with #page-title.
+      await expect(page.locator(r.from === "methods" ? "#methods-title" : "#page-title")).toBeVisible();
       await page.goBack();
       await expect(page).toHaveURL(/#\/overview$/);
     });
@@ -165,11 +168,11 @@ test.describe("old routes redirect", () => {
   test("the query part (scenario, county) survives a redirect", async ({ page }) => {
     await page.goto("/#/where?scenario=ssp245&county=19169");
     await expect(page).toHaveURL(/#\/map\?scenario=ssp245&county=19169$/);
-    await expect(page.getByRole("group", { name: "Scenario", exact: true }).getByRole("radio", { name: "SSP245" })).toBeChecked();
+    await expect(page.getByRole("group", { name: "Scenario", exact: true }).getByRole("radio", { name: SCENARIO_LABEL.ssp245 })).toBeChecked();
     await expect(page.locator("[data-county-profile] h3")).toContainText("Story");
   });
 
-  test("an unknown hash goes to the overview and #/methods lands on the footer Data and methods section", async ({ page }) => {
+  test("an unknown hash goes to the overview and #/methods lands on the Data and methods section of the Methods view", async ({ page }) => {
     await page.goto("/#/nowhere");
     await expect(page).toHaveURL(/#\/overview$/);
     await page.goto("/#/methods");
@@ -181,90 +184,84 @@ test.describe("old routes redirect", () => {
 
 // ---------- shell and layout (Req 25.2, 25.6, 25.11) ----------
 
-test("landing text and limitations are visible without scrolling at 1280 x 720", async ({ page }, info) => {
+test("landing question, call to action and limitations link are visible without scrolling at 1280 x 720", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-1280", "desktop viewport only");
   await open(page, "overview");
-  const kicker = page.getByText("Research project | U.S. maize case study");
-  await expect(kicker).toBeVisible();
-  await expect(kicker).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole("note", { name: "Statement of limitations" })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("U.S. agriculture / Research project")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("link", { name: /^Explore the climate map/ })).toBeInViewport({ ratio: 1 });
+  const limits = page.getByRole("link", { name: "Read the limitations" });
+  await expect(limits).toBeInViewport({ ratio: 1 });
+  await expect(limits).toHaveAttribute("href", "#/overview#data-and-methods");
 });
-
-test("landing tells the story and offers keyboard-operable calls to action", async ({ page }) => {
+test("landing states the question, names the five sources, and offers keyboard-operable calls to action", async ({ page }) => {
   await open(page, "overview");
-  await expect(page.getByRole("heading", { name: "The problem", exact: true })).toBeVisible();
-  for (const step of ["Climate Gap Map", "Variety Prediction", "Trial Planner"]) {
-    await expect(page.locator("main").getByRole("heading", { level: 3, name: step })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Will today\u2019s corn trials reflect tomorrow\u2019s climate?");
+  const sources = page.getByRole("heading", { level: 2, name: "Where the data come from" });
+  await expect(sources).toBeVisible();
+  for (const name of ["Genomes to Fields", "Daymet", "LOCA2", "USDA NASS", "U.S. Census Bureau"]) {
+    await expect(page.locator("main").getByRole("heading", { level: 3, name }), name).toBeVisible();
   }
-  const cta = page.locator("main").getByRole("link", { name: /^Explore the Climate Gap Map/ }).first();
+  const cta = page.locator("main").getByRole("link", { name: /^Explore the climate map/ }).first();
   await cta.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#\/map$/);
-  await expect(page.locator("#page-title")).toHaveText("Climate Gap Map");
+  await expect(page.locator("#page-title")).toHaveText("Which counties have gaps in testing?");
   await page.goBack();
-  const planner = page.locator("main").getByRole("link", { name: /^See the Trial Planner/ }).first();
-  await planner.focus();
+  const limits = page.locator("main").getByRole("link", { name: "Read the limitations" });
+  await limits.focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/#\/planner$/);
+  await expect(page).toHaveURL(/#\/overview#data-and-methods$/);
+  await expect(page.locator("#methods-title")).toBeVisible();
 });
-
-test("full-bleed header and hero, and a content grid of at least 80rem or 85% of the viewport at 1440 px", async ({ page }, info) => {
+test("at 1440 px the header spans the viewport and the content is centred in a wide grid", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-1280", "the 1440 check runs once, inside the desktop project");
   await wide(page, 1440, 900);
   for (const r of ROUTES) {
     await open(page, r.id);
     const m = await page.evaluate(() => {
       const vw = document.documentElement.clientWidth;
-      const box = (el: Element | null) => {
-        const b = el?.getBoundingClientRect();
-        return b ? { left: b.left, width: b.width } : null;
-      };
-      const header = document.querySelector("header");
-      const hero = document.querySelector("main section[aria-labelledby='page-title']");
-      const containers = Array.from(document.querySelectorAll("main .shell")).map((e) => e.getBoundingClientRect());
-      const widest = containers.reduce((a, b) => (b.width > a.width ? b : a), containers[0]);
-      const fontPx = parseFloat(getComputedStyle(document.documentElement).fontSize);
-      // The content inside each container, without its padding, is what the reader sees.
-      const inner = Array.from(document.querySelectorAll("main .shell")).map((e) => {
-        const cs = getComputedStyle(e);
-        return e.getBoundingClientRect().width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      });
-      return { vw, fontPx, header: box(header), hero: box(hero), widest, innerMax: Math.max(...inner) };
+      const header = document.querySelector("header")?.getBoundingClientRect();
+      // The content grid: the widest block inside main that is not a full-bleed band.
+      const blocks = Array.from(document.querySelectorAll("main *"))
+        .map((e) => e.getBoundingClientRect())
+        .filter((b) => b.width > 0 && b.width < vw - 1);
+      const widest = blocks.reduce((a, b) => (b.width > a.width ? b : a), blocks[0]);
+      return { vw, header: header?.width ?? 0, widest: { left: widest.left, width: widest.width } };
     });
-    expect(m.header?.width, `${r.id}: header spans the viewport`).toBeCloseTo(m.vw, 0);
-    expect(m.hero?.width, `${r.id}: hero spans the viewport`).toBeCloseTo(m.vw, 0);
-    const need = Math.min(80 * m.fontPx, 0.85 * m.vw);
-    expect(m.innerMax, `${r.id}: content width ${Math.round(m.innerMax)} px vs ${Math.round(need)} px`).toBeGreaterThanOrEqual(need);
-    // No large empty side gutters: the container's side margin plus padding stays at 80 px or less.
-    const gutter = (m.vw - m.innerMax) / 2;
-    expect(gutter, `${r.id}: side gutter ${Math.round(gutter)} px`).toBeLessThanOrEqual(80);
+    expect(m.header, `${r.id}: header spans the viewport`).toBeCloseTo(m.vw, 0);
+    // Tool pages use a 72rem grid (ToolHeader and the maps), the landing a 90rem one: both fill at least 70% of 1440 px.
+    expect(m.widest.width, `${r.id}: content width ${Math.round(m.widest.width)} px`).toBeGreaterThanOrEqual(0.7 * m.vw);
+    const left = m.widest.left;
+    const right = m.vw - (m.widest.left + m.widest.width);
+    expect(Math.abs(left - right), `${r.id}: the grid is centred (${Math.round(left)} px left, ${Math.round(right)} px right)`).toBeLessThanOrEqual(24);
   }
 });
-
-test("footer has the Data and methods section and a credits block that lists every photograph", async ({ page }) => {
-  const credits = JSON.parse(readFileSync(join(process.cwd(), "public", "img", "credits.json"), "utf8")) as {
-    images: { id: string; author: string; licence: string; source_url: string }[];
-  };
+test("footer is short: no #data-and-methods or #credits inside it, it links Methods, Credits, code and the tour, and has no Print, FAQ or About button", async ({ page }) => {
   for (const r of ROUTES) {
     await open(page, r.id);
-    const foot = page.locator("footer");
-    await expect(foot.locator("#data-and-methods")).toHaveCount(1);
-    await expect(foot.locator("#data-and-methods").getByRole("heading", { name: "Data and methods" })).toBeAttached();
-    await expect(foot.locator("#data-and-methods")).toContainText("docs/showcase_methods.md");
-    await expect(foot.locator("#credits")).toHaveCount(1);
-    await expect(foot.locator("#credits li")).toHaveCount(credits.images.length);
-    // The footer is the same on every page, so one full listing check is enough.
-    if (r.id !== "overview") continue;
-    for (const c of credits.images) {
-      const li = foot.locator("#credits li").filter({ has: page.locator(`a[href="${c.source_url}"]`) });
-      await expect(li, `credit for ${c.id}`).toHaveCount(1);
-      await expect(li).toContainText(c.author);
-      await expect(li).toContainText(c.licence.replace(/\s*\(.*$/, ""));
-      await expect(li.locator("a")).toHaveAttribute("rel", /noopener/);
+    // The page footer (class on-dark); chart and table cards also render a <footer> of their own.
+    const foot = page.locator("footer.on-dark");
+    await expect(foot).toHaveCount(1);
+    await expect(foot.locator("#data-and-methods")).toHaveCount(0);
+    await expect(foot.locator("#credits")).toHaveCount(0);
+    await expect(foot).toContainText("Akhilesh Sharma \u00b7 Cornell University \u00b7 Semlitz Family Sustainability Fellowship");
+    await expect(foot).toContainText("Public research prototype \u00b7 Precomputed results \u00b7 U.S. maize case study.");
+    await expect(foot.getByRole("link", { name: "Methods" })).toHaveAttribute("href", "#/overview#data-and-methods");
+    await expect(foot.getByRole("link", { name: "Credits" })).toHaveAttribute("href", "#/overview#credits");
+    await expect(foot.getByRole("link", { name: "Project code" })).toHaveAttribute("href", "https://github.com/akhilesh99sharma/TrialShift_AI");
+    await expect(foot.getByRole("button", { name: "Take a tour" })).toBeVisible();
+    // The Print, FAQ and About buttons left the footer in Phase 2 (Requirement 21.5); FAQ and About live in the Methods view.
+    for (const gone of ["Print", "FAQ", "About"]) {
+      await expect(foot.getByRole("button", { name: new RegExp(gone, "i") }), `${r.id}: no ${gone} button`).toHaveCount(0);
+      await expect(foot.getByRole("link", { name: new RegExp(`^${gone}`, "i") }), `${r.id}: no ${gone} link`).toHaveCount(0);
     }
+    // Short: the footer holds one block of lines, not a site directory.
+    expect(await foot.getByRole("link").count(), `${r.id}: footer links`).toBeLessThanOrEqual(4);
+    expect((await foot.boundingBox())!.height, `${r.id}: footer height`).toBeLessThanOrEqual(page.viewportSize()!.width < 768 ? 240 : 150);
   }
 });
-
+// Task 11.1 mounts DataAndMethods and Credits in the Methods view; the photo-credit listing check lives in images.spec.ts.
 test("docs/showcase_methods.md exists, is not empty and lists every credits.json image", async () => {
   const root = join(process.cwd(), "..");
   const file = join(root, "docs", "showcase_methods.md");
@@ -295,12 +292,12 @@ test("mobile: the nav sits behind Open menu and works; desktop: the nav is persi
     const button = page.getByRole("button", { name: "Open menu" });
     await button.click();
     const nav = page.getByRole("navigation", { name: "Sections (mobile)" });
-    await expect(nav.getByRole("link")).toHaveCount(ROUTES.length);
+    await expect(nav.getByRole("link")).toHaveCount(5);
     expect(await axeViolations(page)).toEqual([]);
     await page.keyboard.press("Escape");
     await expect(nav).toHaveCount(0);
   } else {
-    await expect(page.getByRole("navigation", { name: "Sections", exact: true }).getByRole("link")).toHaveCount(ROUTES.length);
+    await expect(page.getByRole("navigation", { name: "Sections", exact: true }).getByRole("link")).toHaveCount(5);
     await expect(page.getByRole("button", { name: /menu/i })).toBeHidden();
   }
   let previous = "overview";
@@ -341,7 +338,7 @@ test("mobile: touch targets in the header and the map controls are at least 44 p
 
 test("the map page stays clean in a projected scenario with trial markers", async ({ page, problems }) => {
   await open(page, "map");
-  await pick(page, "Scenario", "SSP585");
+  await pick(page, "Scenario", SCENARIO_LABEL.ssp585);
   await page.getByLabel("G2F trial locations").check();
   await expect(page.getByRole("status").filter({ hasText: /^Loading/ })).toHaveCount(0);
   expect(await axeViolations(page)).toEqual([]);
@@ -351,9 +348,6 @@ test("the map page stays clean in a projected scenario with trial markers", asyn
 
 test("the planner stays clean on a non-default budget", async ({ page, problems }) => {
   await open(page, "planner");
-  const sites = page.getByRole("slider", { name: /new trial sites/ });
-  await sites.focus();
-  await page.keyboard.press("End");
   expect(await axeViolations(page)).toEqual([]);
   await openWhatIf(page);
   const slider = page.getByRole("slider", { name: /Budget/ });
@@ -366,6 +360,8 @@ test("the planner stays clean on a non-default budget", async ({ page, problems 
 
 test("map page: choosing a county from the top-10 table selects it on the map", async ({ page }) => {
   await open(page, "map");
+  // The top-ten table sits behind its own disclosure (Requirement 22.4).
+  await page.getByRole("button", { name: /^Top 10 counties by/ }).click();
   const first = page.locator("#top-counties :is(table tbody, [data-stacked-card]) button:visible").first();
   const name = (await first.innerText()).trim();
   await first.click();
@@ -383,7 +379,8 @@ test("every InfoTip on every route resolves to a Glossary entry", async ({ page 
     for (const view of views(r.id)) {
       await openView(page, r.id, view);
       const labels = await page.locator('button[aria-label^="About "]').evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label") as string));
-      expect(labels.length, `${r.id} ${view ?? ""} has InfoTips`).toBeGreaterThan(0);
+      // The landing is plain language with no glossary tips (Requirement 14); the tools keep theirs.
+      if (r.id !== "overview") expect(labels.length, `${r.id} ${view ?? ""} has InfoTips`).toBeGreaterThan(0);
       for (const l of labels) {
         const term = l.replace(/^About /, "");
         expect(TERMS.has(term), `${r.id} ${view ?? ""}: InfoTip "${term}" is in the glossary`).toBe(true);
@@ -393,7 +390,8 @@ test("every InfoTip on every route resolves to a Glossary entry", async ({ page 
 });
 
 test("InfoTip opens on click and on keyboard focus, and closes on Escape and on an outside click", async ({ page }) => {
-  await open(page, "overview");
+  // The planner carries several tips in view (the landing has none and the map page only one before a county is chosen).
+  await open(page, "planner");
   const tip = page.locator('main button[aria-label^="About "]').first();
   await tip.scrollIntoViewIfNeeded();
   const label = (await tip.getAttribute("aria-label")) as string;

@@ -110,3 +110,64 @@ def test_real_index_is_clean_and_restricted_never_exported(tmp_path):
     assert violations == []
     assert not any("restricted" in f.lower() for e in cleared for f in e["files"] + [e["manifest"]])
     assert {x["path"] for x in excluded} >= set(bsd.EXCLUDED_BY_POLICY)
+
+
+# --- revision path (task 4.10, W1.25; design C14) ---------------------------------------------------------
+
+RUN = "rev-run-1"
+CMP_TEXT = ("run_id,mode,pathway,cost_assumption,k,strategy\n"
+            f"{RUN},count,ssp245,unit,1,greedy\n{RUN},count,ssp245,unit,1,random\n")
+
+
+def _revision_entry(root, text=CMP_TEXT, publish_as="allocation/equal_cost_comparison.csv", **mf):
+    mf = {"run_id": RUN, "scenario": "ssp245", **mf}
+    e = _add(root, f"outputs/revision/{RUN}/{publish_as}", text=text, **mf)
+    return {**e, "publish_as": publish_as}
+
+
+def _write_revision_index(root, entries):
+    p = root / "outputs" / "revision" / "revision_index.json"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({"entries": entries}), encoding="utf-8")
+
+
+def test_missing_revision_index_is_ok(repo):
+    _write_index(repo, [_add(repo, "outputs/allocation/x.csv")])
+    assert _run(repo) == 0
+    assert bsd.plan(repo)[2] == []
+
+
+def test_valid_revision_entry_is_published_and_indexed(repo):
+    _write_index(repo, [_add(repo, "outputs/allocation/x.csv")])
+    _write_revision_index(repo, [_revision_entry(repo)])
+    assert _run(repo) == 0
+    data = repo / "web" / "public" / "data"
+    assert (data / "allocation" / "equal_cost_comparison.csv").is_file()
+    assert (data / "allocation" / "equal_cost_comparison.manifest.json").is_file()
+    listed = json.loads((data / "showcase_index.json").read_text())["entries"][-1]
+    assert listed["files"] == ["allocation/equal_cost_comparison.csv"]
+    assert listed["manifest"] == "allocation/equal_cost_comparison.manifest.json"
+    # stale cleanup: a rebuild without the revision index removes the revision files
+    (repo / "outputs" / "revision" / "revision_index.json").unlink()
+    assert _run(repo) == 0
+    assert not (data / "allocation" / "equal_cost_comparison.csv").exists()
+    assert (data / "allocation" / "x.csv").is_file()
+
+
+def test_publish_as_collision_with_original_fails(repo):
+    _write_index(repo, [_add(repo, "outputs/allocation/equal_cost_comparison.csv")])
+    _write_revision_index(repo, [_revision_entry(repo)])
+    _, _, violations = bsd.plan(repo)
+    assert any("collides" in v for v in violations)
+    assert _run(repo) == 1
+    assert not (repo / "web").exists()
+
+
+def test_contract_violation_fails(repo):
+    _write_index(repo, [_add(repo, "outputs/allocation/x.csv")])
+    bad = CMP_TEXT.replace("count", "budget")
+    _write_revision_index(repo, [_revision_entry(repo, text=bad)])
+    _, _, violations = bsd.plan(repo)
+    assert any("mode differs" in v for v in violations)
+    assert _run(repo) == 1
+    assert not (repo / "web").exists()

@@ -1,4 +1,4 @@
-﻿// Tree-shaken ECharts build: only the chart types and components the Showcase uses.
+// Tree-shaken ECharts build: only the chart types and components the Showcase uses.
 // Loaded lazily by ChartPanel so pages without charts do not download it.
 import * as echarts from "echarts/core";
 import { BarChart, LineChart, ScatterChart } from "echarts/charts";

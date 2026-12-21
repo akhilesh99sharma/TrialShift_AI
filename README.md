@@ -1,4 +1,4 @@
-# TrialShift AI
+﻿# TrialShift AI
 
 Academic research project, Semlitz Family Sustainability Fellowship, Cornell University. U.S. maize case study. Target completion: May 2027. Project owner: Akhilesh Sharma.
 
@@ -95,7 +95,7 @@ Static Showcase fallback (task 14.5, used while `npm run build` is blocked, see 
 .\.venv\Scripts\python.exe scripts\build_static_fallback.py  # outputs\static_fallback\index.html
 ```
 
-Interactive Showcase (task 14.3, M5, local only; static files, no server code). Needs Node.js and a filled `web\public\data\` (command above):
+Interactive Showcase (task 14.3, M5; a public research prototype of static, precomputed files with no server code; county polygons are provided). Needs Node.js and a filled `web\public\data\` (command above):
 
 ```powershell
 cd web
@@ -130,7 +130,8 @@ Product features and real-data layers (task 26, M5g, Req 28). Every number is st
 - **FAQ and About.** Closed sections at the bottom of the Overview, reachable from the footer Help list or directly at `#/overview#faq` and `#/overview#about`.
 - **Print.** "Print this page" in the footer; a print stylesheet hides navigation, controls, the tour and map chrome and keeps headings, values, evidence labels and limitations.
 - **Climate Gap Map.** A fourth colour measure, "Maize production" (mean annual bushels 1995-2014, `county_production.csv`). The county panel shows a climate profile (season climate now, change under SSP245 and SSP585, `county_climate_profile.csv`), "Compare with another county" (search or map click, shareable `compare=` hash query, Remove to clear) and "Download report": a one-page county report as CSV or a print-styled HTML page, built in the browser from the loaded exports. A county outside the analysis says "Not in analysis (outside top 95% of production)".
-- **Trial Planner.** Opens on "How many new trial sites?" (every site counts the same, only the exported greedy counts can be chosen). Costs are in the closed "What if costs differ?" toggle and stay hypothetical. Equal spread has values only at counts with an exported row, coverage-only only at some counts and random picks have no count rows, so those show "Not evaluated yet" rather than an interpolated value.
+- **Time horizon.** The Trial Planner is a simulation of a 2041-2060 network. Each candidate county is represented by its projected mid-century climate. The result is not a recommendation for next-season field placement.
+- **Trial Planner.** Opens on "How many new trial sites?" (a count of new sites; the greedy, equal-spread and coverage-only strategies are compared at the same number of sites, and exported greedy counts can be chosen). Costs are in the closed "What if costs differ?" toggle and stay hypothetical. Equal spread has values only at counts with an exported row, coverage-only only at some counts and random picks have no count rows, so those show "Not evaluated yet" rather than an interpolated value.
 - **New exports.** `outputs/climate_gap/county_climate_profile.csv` and `county_production.csv` with manifests, built by `scripts/build_county_profile_exports.py` and copied to the site by `scripts/build_showcase_data.py`:
 ```powershell
 .\.venv\Scripts\python.exe scripts\build_county_profile_exports.py
@@ -149,7 +150,7 @@ To swap a photo: put the new original in `web\img-src\`, edit its entry in `web\
 
 The Showcase has four pages (M5d, Req 25), reached by hash links: `#/overview`, `#/map` (Climate Gap Map), `#/prediction` (Variety Prediction) and `#/planner` (Trial Planner). The old hashes `#/where`, `#/select` and `#/next` redirect to `#/map`, `#/prediction` and `#/planner`, and `#/methods` redirects to the "Data and methods" section in the footer of the Overview (`#/overview#data-and-methods`). The full methods, glossary, evidence register, sources, limitations and photo credits live in `docs\showcase_methods.md`; each page keeps a short "How we know" strip and the footer has a "Data and methods" section. The map draws all US counties as outlines (`us_counties.json`; 997 in analysis, the rest near white "Not in analysis (outside top 95% of production)" with a thin grey outline) with state borders (`us_states.json`), both derived from the already downloaded `cb_2021_us_county_20m`.
 
-Viewing commands (from `web`): `npm run build`, then `npm run preview -- --host 127.0.0.1 --port 4191` and open `http://127.0.0.1:4191/#/overview`; or `npm run dev`. Checks: set `SHOWCASE_PORT` (for example 4190) and run `npm run check`; the suite covers the four pages at 1280 and 375 px, with 1440 px layout checks. Nothing is pushed or deployed; the site is viewed locally only.
+Viewing commands (from `web`): `npm run build`, then `npm run preview -- --host 127.0.0.1 --port 4191` and open `http://127.0.0.1:4191/#/overview`; or `npm run dev`. Checks: set `SHOWCASE_PORT` (for example 4190) and run `npm run check`; the suite covers the four pages at 1280 and 375 px, with 1440 px layout checks. The same build is published as the static public site (see Status above).
 
 How to view the Showcase (M5b redesign with Tailwind, MapLibre and ECharts):
 ```powershell
@@ -164,7 +165,7 @@ Static file server alternative (no Node server; it needs no native binaries, so 
 cd web\dist
 ..\..\.venv\Scripts\python.exe -m http.server 8080 --bind 127.0.0.1   # then open http://127.0.0.1:8080/
 ```
-Map tiles need an internet connection when you view the site (the test run does not, see above). The county maps use the approved CARTO Positron basemap (OpenStreetMap data, attribution "© OpenStreetMap contributors © CARTO", no API key, local demo only; D-025). The only external hosts are `basemaps.cartocdn.com` and `tiles.basemaps.cartocdn.com`. Offline, or if CARTO is blocked, each map shows a notice and draws the county shapes on a plain background; everything else works. Fonts, scripts and styles are all local.
+Map tiles need an internet connection when you view the site (the test run does not, see above). The county maps use the approved CARTO Positron basemap (OpenStreetMap data, attribution "© OpenStreetMap contributors © CARTO", no API key; D-025). The only external hosts are `basemaps.cartocdn.com` and `tiles.basemaps.cartocdn.com`. Offline, or if CARTO is blocked, each map shows a notice and draws the county shapes on a plain background; everything else works. Fonts, scripts and styles are all local.
 
 Ingest downloads only sources cleared by a Decision_Gate and the storage threshold. G2F record-level data is never exported (see `outputs\prediction\restricted\`, ignored by the export index).
 ## Repository layout

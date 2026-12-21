@@ -1,6 +1,6 @@
 import type { Locator, Page } from "@playwright/test";
 import { DEFAULT_RAMP, NODATA_FILL, NODATA_STROKE, NO_VALUE } from "../src/ui/map/colours";
-import { expect, expectLegendMatches, getJson, open, pick, range, test } from "./helpers";
+import { SCENARIO_LABEL, expect, expectLegendMatches, getJson, open, openMetricSwitch, pick, range, test } from "./helpers";
 
 // Req 25.7, 25.8, 25.9: the Climate Gap Map draws every U.S. county as an outline with state borders, shows the 997
 // analysis counties with their data, shows the others in near white (--map-nodata-fill, Req 27) and labels them "Not in analysis", and offers a
@@ -36,7 +36,7 @@ async function hoverUntil(page: Page, want: RegExp, avoid?: RegExp): Promise<str
   for (const fy of [0.45, 0.3, 0.6, 0.2, 0.7, 0.5, 0.35, 0.8]) {
     for (const fx of [0.12, 0.2, 0.28, 0.36, 0.44, 0.52, 0.6, 0.68, 0.76, 0.84]) {
       await page.mouse.move(box.x + box.width * fx, box.y + box.height * fy);
-      await page.waitForTimeout(70);
+      await page.waitForTimeout(110); // a longer pause keeps the tooltip lookup steady when three workers share the CPU
       if ((await tip.count()) === 0) continue;
       const text = (await tip.first().innerText()).trim();
       if (want.test(text) && !(avoid && avoid.test(text))) {
@@ -53,7 +53,8 @@ test.describe("full U.S. county layer", () => {
     const feats = await counties(page);
     const inAnalysis = feats.filter((f) => f.properties.in_analysis).length;
     expect(inAnalysis, "analysis counties in the export").toBe(997);
-    for (const route of ["map", "overview", "planner"]) {
+    // The landing page has no map by design (Requirement 14), so the background layer is checked on the two map routes.
+    for (const route of ["map", "planner"]) {
       await open(page, route);
       const fig = page.locator("figure[data-bg-county-count]").first();
       await expect(fig, `${route}: background county layer`).toHaveAttribute("data-bg-county-count", String(feats.length));
@@ -188,12 +189,13 @@ test.describe("compare mode", () => {
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-pressed", "true");
     await expect(page.locator("#county-map [data-map-canvas]")).toHaveCount(2);
-    await expect(page.locator("[data-compare-title='a']")).toContainText("Baseline");
+    await expect(page.locator("[data-compare-title='a']")).toContainText(SCENARIO_LABEL.observed);
     const second = page.getByRole("combobox", { name: "Scenario shown on the second map" });
     await expect(second).toHaveValue("ssp585");
     await second.selectOption("ssp245");
     await expect(second).toHaveValue("ssp245");
-    await expect(page.locator("#county-map")).toContainText("Both maps use this one scale");
+    // One shared scale for every scenario (Requirement 22.2), so the two maps are directly comparable.
+    await expect(page.locator("#county-map")).toContainText(/This one scale runs from [\d.]+ to [\d.]+ across every scenario/);
     // Both maps are visible and not clipped.
     for (const i of [0, 1]) {
       const b = (await page.locator("#county-map [data-map-canvas]").nth(i).boundingBox())!;
@@ -288,40 +290,52 @@ interface GapFeature {
   properties: Record<string, unknown>;
 }
 const SCENARIO_EXPORTS = [
-  { label: "Baseline", slug: "climate_gap/county_gap_observed.geojson" },
-  { label: "SSP245", slug: "climate_gap/county_gap_ssp245.geojson" },
-  { label: "SSP585", slug: "climate_gap/county_gap_ssp585.geojson" },
+  { label: SCENARIO_LABEL.observed, slug: "climate_gap/county_gap_observed.geojson" },
+  { label: SCENARIO_LABEL.ssp245, slug: "climate_gap/county_gap_ssp245.geojson" },
+  { label: SCENARIO_LABEL.ssp585, slug: "climate_gap/county_gap_ssp585.geojson" },
 ];
+/** Values of one measure over the three scenario exports: the Climate map colours all three on ONE shared scale. */
+async function sharedValues(page: Page, key: string): Promise<number[]> {
+  const all = await Promise.all(SCENARIO_EXPORTS.map((s) => getJson<{ features: GapFeature[] }>(page, s.slug)));
+  return all.flatMap((a) => a.features.map((f) => numOrNull(f.properties[key]))).filter((v): v is number => v !== null);
+}
 const numOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
 const withCommas = (n: number) => n.toLocaleString("en-US");
-const checked = (page: Page, name: string) => page.locator("#county-map").getByRole("radio", { name }).isChecked();
+/** The metric switch sits behind the "Colour by" button (Requirement 22.4), so it is opened before a radio is read. */
+const checked = async (page: Page, name: string) => {
+  await openMetricSwitch(page);
+  return page.getByRole("group", { name: "Metric" }).getByRole("radio", { name }).isChecked();
+};
 
 test.describe("default measure, zero note and legend swatches", () => {
   test("the map opens on coverage distance with no gap-score note and no zero swatch", async ({ page }) => {
     await open(page, "map");
+    // Closed by default: the button names the active measure, and the switch itself is not on the page.
+    await expect(page.getByRole("button", { name: /^Colour by: Coverage distance/ })).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByRole("group", { name: "Metric" })).toHaveCount(0);
     expect(await checked(page, "Coverage distance"), "coverage distance is the default").toBe(true);
     expect(await checked(page, "Gap score"), "gap score is not the default").toBe(false);
-    const feats = (await getJson<{ features: GapFeature[] }>(page, SCENARIO_EXPORTS[0].slug)).features;
-    await expectLegendMatches(page, range(feats.map((f) => numOrNull(f.properties.coverage_distance))), "default legend", page.locator("#county-map"));
+    // The legend runs over the shared scale of the three scenarios, not only the one shown.
+    await expectLegendMatches(page, range(await sharedValues(page, "coverage_distance")), "default legend", page.locator("#county-map"));
     await expect(page.locator("#county-map [data-gap-note]")).toHaveCount(0);
     await expect(page.locator("#county-map [data-legend-zero]")).toHaveCount(0);
   });
-
   test("a projected scenario also opens on coverage distance, and gap score stays selectable", async ({ page }) => {
     await open(page, "map");
     for (const s of SCENARIO_EXPORTS.slice(1)) {
       await pick(page, "Scenario", s.label);
-      // Wait for the slice to load: the metric radios are re-rendered with the new scenario.
-      await expect(page.locator("#county-map").getByRole("radio", { name: "Coverage distance" }), `${s.label}: coverage distance stays active`).toBeChecked();
+      await expect(page.getByRole("button", { name: /^Colour by: Coverage distance/ }), `${s.label}: coverage distance stays active`).toBeVisible();
+      expect(await checked(page, "Coverage distance"), `${s.label}: coverage distance stays active`).toBe(true);
     }
     await pick(page, "Metric", "Gap score");
     expect(await checked(page, "Gap score")).toBe(true);
   });
-
   test("a metric named in the link overrides the default", async ({ page }) => {
     await page.goto("/#/map?metric=gap_weighted");
     await expect(page.locator("#page-title")).toBeVisible();
     await expect(page.locator("#county-map [data-gap-note]")).toBeVisible();
+    // The link opens the metric switch and the top-ten table (Requirement 22.4: they sit behind explicit actions, and a link is one).
+    await expect(page.getByRole("button", { name: /^Colour by: Gap score/ })).toHaveAttribute("aria-expanded", "true");
     expect(await checked(page, "Gap score")).toBe(true);
   });
 
@@ -340,8 +354,8 @@ test.describe("default measure, zero note and legend swatches", () => {
       const swatch = page.locator("#county-map [data-legend-zero]");
       await expect(swatch, `${s.label}: swatch`).toContainText("0 = covered");
       await expect(page.locator("#county-map [data-legend-zero-count]")).toContainText(counts);
-      // The scale still runs from the true minimum to the true maximum.
-      await expectLegendMatches(page, range(vals), `${s.label} gap score legend`, page.locator("#county-map"));
+      // The scale still runs from the true minimum to the true maximum, over the three scenarios together.
+      await expectLegendMatches(page, range(await sharedValues(page, "gap_weighted")), `${s.label} gap score legend`, page.locator("#county-map"));
       // Switching away removes the note and the swatch.
       await pick(page, "Metric", "Coverage distance");
       await expect(note).toHaveCount(0);

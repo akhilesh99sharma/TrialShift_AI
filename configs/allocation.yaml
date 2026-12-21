@@ -26,3 +26,8 @@ retrospective:
   evaluation_years: [2023]
   unit_cost: 1.0
   model: genomic_ridge
+# Equal-cost comparison (unit cost per site): numbers of sites per strategy, the subset used for the overlap check, and the first-pick beneficiaries list length.
+equal_cost:
+  k_values: [1, 2, 5, 10, 20, 40]
+  overlap_k_values: [5, 10, 20]
+  beneficiaries_top_n: 5

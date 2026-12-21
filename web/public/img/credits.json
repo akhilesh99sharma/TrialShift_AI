@@ -309,5 +309,14 @@
       "width": 1600,
       "height": 1143
     }
-  ]
+  ],
+  "shareImage": {
+    "file": "../share-field-plots-1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "derivedFrom": "field-plots",
+    "alt": "Two people standing beside a grassed strip in a green Iowa maize field, looking over the crop. Photo: Lynn Betts, USDA Natural Resources Conservation Service (public domain).",
+    "author": "Lynn Betts, USDA Natural Resources Conservation Service",
+    "licence": "Public domain (work of the U.S. federal government)"
+  }
 }

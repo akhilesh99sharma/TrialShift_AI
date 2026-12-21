@@ -228,7 +228,7 @@ export const GLOSSARY = {
     term: "New trial site",
     group: "What to test next",
     definition:
-      "One additional county chosen to host new trials. In the default Planner view every new site counts the same, so the choice is a plain count of sites and no cost is assumed. Costs only appear in the optional what-if view, where they are hypothetical.",
+      "One additional county chosen to host new trials. In the Planner, each site has a hypothetical cost, so a budget buys a different number of sites depending on the cost assumption.",
   },
   hypothetical_cost: {
     term: "Hypothetical cost",

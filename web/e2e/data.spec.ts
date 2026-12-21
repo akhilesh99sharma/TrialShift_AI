@@ -1,17 +1,17 @@
 import type { Page } from "@playwright/test";
 import {
+  SCENARIO_LABEL,
   distinct,
   expect,
   expectLegendMatches,
   fmt,
   getCsv,
   getJson,
-  kpi,
   kpiValue,
   leadingNumber,
-  navTo,
   num,
   open,
+  openCostAdvanced,
   openWhatIf,
   pick,
   plannerTab,
@@ -19,9 +19,11 @@ import {
   test,
 } from "./helpers";
 
-// Req 25.14, 23.15, 18.5, 18.10: the legend range equals the plotted data range (MapPanel exposes
-// data-legend-min and data-legend-max), a metric shown on more than one page has one value on every page,
-// KPI cards equal the exports, and the budget control offers only precomputed levels.
+// Req 25.14, 23.15, 18.5, 18.10 and Phase 2 (Requirements 20 to 22, task 15.6): the legend range equals the plotted data range
+// (MapPanel exposes data-legend-min and data-legend-max; the Climate map uses ONE shared scale for its three scenarios),
+// a metric shown in more than one place has one value everywhere, the numbers of the new presentations (active-share
+// sentence, MAE table, plan comparison, optional-section cards) equal the exports, and the budget control offers only
+// precomputed levels.
 // Expected values are computed from the exports the preview serves; no metric appears in this file.
 
 interface Feature {
@@ -31,58 +33,52 @@ async function features(page: Page, slug: string): Promise<Feature[]> {
   return (await getJson<{ features: Feature[] }>(page, slug)).features;
 }
 const asNum = (v: unknown): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
-/** One decimal, as the Overview formats a share. */
+/** One decimal, as the plan comparison formats a share. */
 const pct1 = (x: number) => (x * 100).toFixed(1);
 /** One decimal with no trailing zero, as the map page formats a share. */
-const pctMap = (x: number) => `${(x * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
+const pctMap = (x: number) => `${(x * 100).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
 const mean = (v: number[]) => v.reduce((a, b) => a + b, 0) / v.length;
+/** "ssp245" as the Planner writes it: "SSP2-4.5". */
+const sspLabel = (p: string) => p.toUpperCase().replace(/^SSP(\d)(\d)(\d)$/, "SSP$1-$2.$3");
 
 // ---------------------------------------------------------------- legends
 test.describe("legend range equals plotted data range", () => {
-  test("Climate Gap Map: every scenario and metric", async ({ page }) => {
+  test("Climate Gap Map: one shared scale for the three scenarios, from the true minimum to the true maximum of all of them", async ({ page }) => {
     await open(page, "map");
     const layers = [
-      { slug: "climate_gap/county_gap_observed.geojson", label: "Baseline" },
-      { slug: "climate_gap/county_gap_ssp245.geojson", label: "SSP245" },
-      { slug: "climate_gap/county_gap_ssp585.geojson", label: "SSP585" },
+      { slug: "climate_gap/county_gap_observed.geojson", label: SCENARIO_LABEL.observed },
+      { slug: "climate_gap/county_gap_ssp245.geojson", label: SCENARIO_LABEL.ssp245 },
+      { slug: "climate_gap/county_gap_ssp585.geojson", label: SCENARIO_LABEL.ssp585 },
     ];
+    const all = await Promise.all(layers.map((l) => features(page, l.slug)));
     const measures = [
       { label: "Gap score", key: "gap_weighted" },
       { label: "Coverage distance", key: "coverage_distance" },
       { label: "Above threshold", key: "above_threshold" },
     ];
     let checked = 0;
-    for (const layer of layers) {
-      const feats = await features(page, layer.slug);
-      await pick(page, "Scenario", layer.label);
-      for (const m of measures) {
-        const r = range(feats.map((f) => asNum(f.properties[m.key])));
-        if (r === null) continue; // the metric is not offered when the export has no value for it
-        await pick(page, "Metric", m.label);
+    for (const m of measures) {
+      // The shared scale is built from every scenario export, so the legend of each scenario equals the union range.
+      const r = range(all.flatMap((feats) => feats.map((f) => asNum(f.properties[m.key]))));
+      if (r === null) continue; // the metric is not offered when the exports have no value for it
+      await pick(page, "Metric", m.label);
+      for (const layer of layers) {
+        await pick(page, "Scenario", layer.label);
         await expectLegendMatches(page, r, `${layer.slug} ${m.key}`, page.locator("#county-map"));
         checked++;
       }
     }
     expect(checked, "at least the three scenarios were compared").toBeGreaterThanOrEqual(3);
   });
-
-  test("Overview preview map: every scenario", async ({ page }) => {
+  test("the landing page has no map, so there is no preview legend to check", async ({ page }) => {
+    // Phase 2 (Requirement 14): the Overview preview map was removed by design; its legend check moved to the Climate map above.
     await open(page, "overview");
-    const panel = page.locator("#preview-panel");
-    for (const [label, slug] of [
-      ["Observed", "climate_gap/county_gap_observed.geojson"],
-      ["ssp245", "climate_gap/county_gap_ssp245.geojson"],
-      ["ssp585", "climate_gap/county_gap_ssp585.geojson"],
-    ]) {
-      await pick(panel, "Scenario", label);
-      const feats = await features(page, slug);
-      await expectLegendMatches(page, range(feats.map((f) => asNum(f.properties.coverage_distance))), `overview ${slug}`, panel);
-    }
+    await expect(page.locator("[data-legend-min]")).toHaveCount(0);
+    await expect(page.locator("canvas")).toHaveCount(0);
   });
-
   test("Trial Planner candidates: default view, strictest model filter and a state filter", async ({ page }) => {
     await open(page, "planner");
-    await plannerTab(page, "Table and download");
+    await plannerTab(page, "table");
     const section = page.locator("#candidates");
     const feats = (await features(page, "climate_gap/county_gap_ssp245.geojson")).filter(
       (f) => asNum(f.properties.candidate_rank) !== null,
@@ -117,7 +113,7 @@ test.describe("legend range equals plotted data range", () => {
     let checked = 0;
     for (const p of pathways) {
       const feats = await features(page, `allocation/county_selection_${p}.geojson`);
-      await pick(page, /Climate pathway/, p.toUpperCase());
+      await pick(page, /Climate pathway/, sspLabel(p));
       for (const c of costs) {
         await pick(page, /Cost assumption/, new RegExp(`^${c}`, "i"));
         await slider.focus();
@@ -138,7 +134,7 @@ test.describe("legend range equals plotted data range", () => {
 
 // ---------------------------------------------------------------- cross-page equality
 test.describe("cross-page metric equality", () => {
-  test("climate-gap shares: Overview equals Climate Gap Map equals the export", async ({ page }) => {
+  test("climate-gap shares: the Climate map's active-share sentence equals the export for every scenario", async ({ page }) => {
     const summary = await getJson<{
       threshold: number;
       observed_baseline: { n_regions: number; share_above_weighted: number };
@@ -148,150 +144,150 @@ test.describe("cross-page metric equality", () => {
       Object.entries(summary.scenario_models)
         .filter(([k]) => k.split("/")[0] === p)
         .map(([, b]) => b.share_above_weighted);
+    const m245 = mean(shares("ssp245"));
+    const m585 = mean(shares("ssp585"));
+    await open(page, "map");
+    const line = page.getByTestId("active-share");
+    const tail = `mean across models ${pctMap(m245)} for SSP2-4.5 and ${pctMap(m585)} for SSP5-8.5.`;
+    // Historical: the weighted share of the observed baseline, with its denominator (top 95 percent of production).
+    await expect(line).toContainText(`${SCENARIO_LABEL.observed}: ${pctMap(summary.observed_baseline.share_above_weighted)} of study-area maize production (top 95% of counties)`);
+    await expect(line).toContainText(tail);
+    for (const [id, p] of [["ssp245", "ssp245"], ["ssp585", "ssp585"]] as const) {
+      const lo = Math.min(...shares(p));
+      const hi = Math.max(...shares(p));
+      await pick(page, "Scenario", SCENARIO_LABEL[id]);
+      const range = lo === hi ? "" : `, models range ${pctMap(lo)} to ${pctMap(hi)}`;
+      await expect(line, `${id} sentence equals the export`).toContainText(`${SCENARIO_LABEL[id]}: ${pctMap(mean(shares(p)))} of study-area maize production (top 95% of counties) is in counties above the climate distance cutoff${range}; ${tail}`);
+    }
+    // The landing states the same county count as the export, and nothing else from the summary (no map, no fetch).
     await open(page, "overview");
-    const ov: Record<string, string> = {};
-    for (const p of ["ssp245", "ssp585"]) {
-      ov[p] = await kpiValue(page, `Beyond threshold, ${p}`);
-      expect(ov[p], `Overview ${p} equals export mean`).toBe(pct1(mean(shares(p))));
-    }
-    await expect(kpi(page, "Beyond threshold, ssp245")).toContainText(`Observed baseline: ${pct1(summary.observed_baseline.share_above_weighted)}%`);
-    expect(leadingNumber(await kpiValue(page, "Counties analysed"))).toBe(summary.observed_baseline.n_regions);
-    const finding = await page.locator("#findings article").filter({ hasText: "Climate gap" }).first().innerText();
-    expect(finding).toContain(`${pct1(mean(shares("ssp585")))}%`);
-    expect(finding).toContain(`${pct1(mean(shares("ssp245")))}%`);
-    await navTo(page, "Climate Gap Map");
-    expect(await kpiValue(page, "Above threshold, baseline")).toBe(pctMap(summary.observed_baseline.share_above_weighted));
-    for (const [id, label] of [["ssp245", "SSP245"], ["ssp585", "SSP585"]] as const) {
-      const lo = Math.min(...shares(id));
-      const hi = Math.max(...shares(id));
-      const lo1 = lo === hi ? pctMap(lo) : `${pctMap(lo)} to ${pctMap(hi)}`;
-      expect(await kpiValue(page, `Above threshold, ${label}`), `map page ${id} range equals export`).toBe(lo1);
-      expect(Number(pct1(lo)) <= Number(ov[id]) && Number(ov[id]) <= Number(pct1(hi)), `Overview ${id} mean lies inside the map page range`).toBe(true);
-    }
-    expect(leadingNumber(await kpiValue(page, "Counties scored"))).toBe(summary.observed_baseline.n_regions);
-    expect(await kpiValue(page, "Coverage threshold")).toBe(fmt(summary.threshold));
+    await expect(page.locator("main")).toContainText(`${summary.observed_baseline.n_regions.toLocaleString("en-US")} U.S. counties`);
   });
-
-  test("candidate counties: Overview equals Trial Planner equals the export", async ({ page }) => {
+  test("candidate counties: the map export, the candidate table and the Planner list have one count", async ({ page }) => {
     const feats = await features(page, "climate_gap/county_gap_ssp245.geojson");
     const candidates = feats.filter((f) => asNum(f.properties.candidate_rank) !== null).length;
     const csv = await getCsv(page, "climate_gap/candidate_regions.csv");
     expect(csv.rows.length, "candidate_regions.csv has the same count as the map export").toBe(candidates);
-    await open(page, "overview");
-    expect(leadingNumber(await kpiValue(page, "Candidate counties"))).toBe(candidates);
-    await navTo(page, "Trial Planner");
-    await plannerTab(page, "Table and download");
+    await open(page, "planner");
+    await plannerTab(page, "table");
     expect(leadingNumber(await kpiValue(page, "Candidates shown"))).toBe(candidates);
   });
-
-  test("model error: Overview equals Variety Prediction equals the export", async ({ page }) => {
+  test("model error: the main-result table equals the export for the three main models on both tasks", async ({ page }) => {
     const t = await getCsv(page, "exports/tables/model_comparison_table.csv");
-    const rows = t.rows.filter((r) => r.partition === "primary");
-    const base = rows.find((r) => r.role === "baseline")!;
-    const ml = rows.filter((r) => r.role === "ml" && num(r.mae) !== null).sort((a, b) => num(a.mae)! - num(b.mae)!)[0];
-    const want = `${num(ml.mae)!.toFixed(2)} vs ${num(base.mae)!.toFixed(2)}`;
-    await open(page, "overview");
-    const finding = page.locator("#findings article").filter({ hasText: "Yield prediction" }).first();
-    await expect(finding.locator("span.tabular-nums").first()).toHaveText(want);
-    await navTo(page, "Variety Prediction");
-    const shown = await kpiValue(page, /^Best model vs baseline, MAE/);
-    const [a, b] = shown.split(" vs ").map(Number);
-    expect(a.toFixed(2), "Prediction best ML error equals Overview").toBe(num(ml.mae)!.toFixed(2));
-    expect(b.toFixed(2), "Prediction baseline error equals Overview").toBe(num(base.mae)!.toFixed(2));
-    expect(leadingNumber(await kpiValue(page, "Test records"))).toBe(num(base.n_test));
-    expect(leadingNumber(await kpiValue(page, "Test environments"))).toBe(num(base.n_test_envs));
+    const names: Record<string, string> = { ridge: "Ridge", genomic_ridge: "Genomic ridge", hgb: "Gradient boosting" };
+    await open(page, "prediction");
+    for (const [partition, label] of [["primary", null], ["future_like", "2023 only"]] as const) {
+      if (label) await page.getByRole("group", { name: "Task", exact: true }).getByText(label, { exact: true }).first().click();
+      const shown = await page.getByTestId("main-result").locator("tbody tr").evaluateAll((trs) =>
+        trs.map((tr) => [(tr.querySelector("th")?.textContent ?? "").trim(), (tr.querySelector("td")?.textContent ?? "").trim()]),
+      );
+      expect(shown.length, `${partition}: the main models are listed`).toBe(3);
+      for (const [model, name] of Object.entries(names)) {
+        const row = t.rows.find((r) => r.partition === partition && r.model === model)!;
+        const hit = shown.find(([th]) => th.startsWith(name));
+        expect(hit, `${partition}: ${name} is in the table`).toBeTruthy();
+        expect(hit![1], `${partition}: ${name} error equals the export`).toBe(num(row.mae)!.toFixed(3));
+      }
+    }
   });
-
   test("model error: the leaderboard table equals the export for every model and measure", async ({ page }) => {
     const t = await getCsv(page, "exports/tables/model_comparison_table.csv");
     await open(page, "prediction");
-    const board = page.locator("#model-leaderboard");
-    const details = board.locator("details").first();
-    await details.locator("summary").click();
-    const header = await details.locator("thead th").allInnerTexts();
-    const body = await details.locator("tbody tr").evaluateAll((trs) =>
+    const details = page.locator("#explore-leaderboard");
+    await details.locator("summary").first().click();
+    // On a phone the table is replaced by a card list, but the table stays in the DOM, so it is read from there.
+    const table = details.locator("table").last();
+    await expect(table).toBeAttached();
+    const header = await table.locator("thead th").allTextContents();
+    const body = await table.locator("tbody tr").evaluateAll((trs) =>
       trs.map((tr) => Array.from(tr.querySelectorAll("th,td")).map((c) => (c.textContent ?? "").trim())),
     );
     expect(body.length, "leaderboard rows").toBeGreaterThan(0);
-    // Every number in the table is a number of the export (to the shown precision), for the first test set.
+    // Every exported measure in the table is a number of the export (to the shown precision), for the first test set.
     const primary = t.rows.filter((r) => r.partition === "primary");
+    const measureCols = header.map((h, i) => (/^(MAE|RMSE)$|^R-squared/.test(h.trim()) ? i : -1)).filter((i) => i >= 0);
+    expect(measureCols.length, `measure columns in (${header.join(" | ")})`).toBe(3);
     const exportValues = primary.flatMap((r) => [num(r.mae), num(r.rmse), num(r.r2)]).filter((v): v is number => v !== null);
-    const shownNumbers = body.flatMap((r) => r.slice(1).map((c) => Number(c.replace(/,/g, "")))).filter((v) => Number.isFinite(v));
-    expect(shownNumbers.length, `numbers in the table (${header.join(" | ")})`).toBeGreaterThan(0);
-    for (const v of shownNumbers) {
-      const hit = exportValues.some((e) => Math.abs(e - v) <= Math.max(Math.abs(e) * 0.01, 0.006));
-      expect(hit, `table value ${v} is in the export`).toBe(true);
+    for (const row of body) {
+      for (const i of measureCols) {
+        const v = Number(row[i].replace(/,/g, ""));
+        if (!Number.isFinite(v)) continue;
+        const hit = exportValues.some((e) => Math.abs(e - v) <= Math.max(Math.abs(e) * 0.01, 0.006));
+        expect(hit, `table value ${v} is in the export`).toBe(true);
+      }
+    }
+    // The "vs baseline" column is the exported error minus the baseline error, to the shown precision.
+    const vsCol = header.findIndex((h) => /vs baseline/.test(h));
+    const maeCol = header.findIndex((h) => /^MAE$/.test(h.trim()));
+    const base = num(primary.find((r) => r.role === "baseline")!.mae)!;
+    const byName = new Map(primary.map((r) => [r.model, num(r.mae)!]));
+    expect(byName.size).toBeGreaterThan(0);
+    for (const row of body) {
+      const d = Number(row[vsCol].replace(/^\+/, ""));
+      if (!Number.isFinite(d)) continue;
+      const mae = Number(row[maeCol]);
+      expect(Math.abs(d - (mae - base)), `difference in "${row.join(" | ")}"`).toBeLessThanOrEqual(0.0015);
     }
   });
-
-  test("greedy and random coverage: Overview equals Trial Planner equals the export", async ({ page }) => {
+  test("greedy and random coverage: the plan comparison equals the export at the largest budget", async ({ page }) => {
     const cov = await getCsv(page, "exports/tables/coverage_vs_budget_table.csv");
     const p = "ssp245";
     const top = Math.max(...distinct(cov.rows, "budget").map(Number));
-    const atTop = (strategy: string) =>
-      cov.rows
-        .filter((r) => r.pathway === p && Number(r.budget) === top && r.strategy === strategy)
-        .map((r) => num(r.coverage_fraction_of_baseline_distance))
-        .filter((x): x is number => x !== null);
-    await open(page, "overview");
-    expect(await kpiValue(page, "Greedy coverage")).toBe(`${pct1(mean(atTop("greedy")))}%`);
-    await expect(kpi(page, "Greedy coverage")).toContainText(`Random: ${pct1(mean(atTop("random")))}%`);
-    await navTo(page, "Trial Planner");
-    await pick(page, /Climate pathway/, p.toUpperCase());
+    await open(page, "planner");
+    await pick(page, /Climate pathway/, sspLabel(p));
     await openWhatIf(page);
     const slider = page.getByRole("slider", { name: /Budget/ });
     await slider.focus();
     await page.keyboard.press("End");
     await expect(slider).toHaveAttribute("aria-valuetext", new RegExp(`^Budget ${top} `));
-    const perCost: number[] = [];
+    const cmp = page.locator('[data-plan-view="cards"]');
     for (const c of distinct(cov.rows, "cost_assumption")) {
       await pick(page, /Cost assumption/, new RegExp(`^${c}`, "i"));
       const row = cov.rows.find((r) => r.pathway === p && r.cost_assumption === c && Number(r.budget) === top && r.strategy === "greedy")!;
       const rnd = cov.rows.find((r) => r.pathway === p && r.cost_assumption === c && Number(r.budget) === top && r.strategy === "random")!;
-      expect(await kpiValue(page, "Greedy coverage"), `${c} cost: greedy card equals export`).toBe(`${pct1(num(row.coverage_fraction_of_baseline_distance)!)}%`);
-      expect(await kpiValue(page, "Random mean"), `${c} cost: random card equals export`).toBe(`${pct1(num(rnd.coverage_fraction_of_baseline_distance)!)}%`);
-      perCost.push(num(row.coverage_fraction_of_baseline_distance)!);
+      await expect(cmp.locator('[data-compare="Greedy plan"]'), `${c} cost: greedy equals export`).toContainText(`${pct1(num(row.coverage_fraction_of_baseline_distance)!)}%`);
+      await expect(cmp.locator('[data-compare="Random mean"]'), `${c} cost: random equals export`).toContainText(`${pct1(num(rnd.coverage_fraction_of_baseline_distance)!)}%`);
     }
-    expect(pct1(mean(perCost)), "Overview average equals the mean of the per-cost cards").toBe(pct1(mean(atTop("greedy"))));
   });
 });
-
 // ---------------------------------------------------------------- traceability
-test.describe("KPI cards are traceable to the exports", () => {
-  test("Variety Prediction: hybrids in test equal the split metadata", async ({ page }) => {
+test.describe("numbers are traceable to the exports", () => {
+  test("Variety Prediction: the full holdout in the scored-sample line equals the split metadata", async ({ page }) => {
     const split = await getJson<{ partitions: Record<string, { n_test_hybrids?: number }> }>(page, "prediction/split_metadata.json");
     const first = Object.values(split.partitions)[0];
     await open(page, "prediction");
-    expect(leadingNumber(await kpiValue(page, "Hybrids in test"))).toBe(first.n_test_hybrids);
+    const text = await page.getByTestId("scored-sample").innerText();
+    const m = /Full holdout: [\d,]+ plots, ([\d,]+) hybrids/.exec(text);
+    expect(m, text).not.toBeNull();
+    expect(Number(m![1].replace(/,/g, ""))).toBe(first.n_test_hybrids);
   });
-
   test("Trial Planner: retrospective reference error and evaluation site-years", async ({ page }) => {
     const r = await getJson<{
       reference_all_selection_panel: { mae: number };
       panels: { n_evaluation_site_years: number };
     }>(page, "allocation/retrospective_metrics.json");
     await open(page, "planner");
-    await plannerTab(page, "Past seasons");
+    await plannerTab(page, "past");
     expect(await kpiValue(page, "Reference error")).toBe(fmt(r.reference_all_selection_panel.mae));
     expect(leadingNumber(await kpiValue(page, "Evaluation site-years"))).toBe(r.panels.n_evaluation_site_years);
   });
-
-  test("Trial Planner: counties chosen equal the selection export at the chosen setting (what-if view)", async ({ page }) => {
+  test("Trial Planner: the spend sentence and the list name the counties of the selection export at the chosen setting", async ({ page }) => {
     await open(page, "planner");
     await openWhatIf(page);
     const sel = await getCsv(page, "allocation/selected_counties.csv");
     const slider = page.getByRole("slider", { name: /Budget/ });
     const budget = leadingNumber(((await slider.getAttribute("aria-valuetext")) as string).replace(/^Budget /, ""));
     const pathway = (await page.getByRole("group", { name: /Climate pathway/ }).locator("input:checked").getAttribute("value")) as string;
+    await openCostAdvanced(page);
     const cost = (await page.getByRole("group", { name: /Cost assumption/ }).locator("input:checked").getAttribute("value")) as string;
     const n = sel.rows.filter((r) => r.pathway === pathway && r.cost_assumption === cost && Number(r.budget) === budget).length;
-    expect(leadingNumber(await kpiValue(page, "Counties chosen"))).toBe(n);
+    // One sentence states the actual spend and county count (Requirement 22.5).
+    await expect(page.locator("p", { hasText: "hypothetical budget units selects" })).toContainText(`${n} ${n === 1 ? "county" : "counties"}`);
     // The table (md and up) or the card list (below md) lists the same number of counties.
     const rows = page.viewportSize()!.width >= 768 ? page.locator("#selected-counties tbody tr") : page.locator("#selected-counties ol > li");
     await expect(rows).toHaveCount(n);
   });
 });
-
 // ---------------------------------------------------------------- budget control
 test.describe("budget control", () => {
   test("offers only the precomputed budget levels and no free-entry field", async ({ page }) => {
@@ -320,19 +316,24 @@ test.describe("budget control", () => {
     await expect(page.locator('input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):not([role="combobox"]), textarea, [contenteditable="true"]')).toHaveCount(0);
     await expect(page.locator('input[type="range"]')).toHaveCount(1);
     await expect(page.locator('input[type="number"]')).toHaveCount(0);
-    await expect(page.getByText(/the slider offers only the budgets in the export/)).toBeVisible();
+    await expect(page.getByText("Only the precomputed budget levels can be chosen.")).toBeVisible();
   });
 });
-
 // ---------------------------------------------------------------- charts
 test.describe("charts", () => {
   test("every chart has axis titles with units and a table alternative", async ({ page }) => {
-    for (const id of ["map", "prediction", "planner", "planner-past"]) {
+    for (const id of ["map", "prediction", "planner-coverage", "planner-past"]) {
       await open(page, id.startsWith("planner") ? "planner" : id);
-      // The Planner charts sit in two tabs: the coverage chart and the past-seasons check.
-      if (id === "planner") await plannerTab(page, "Coverage gain");
-      if (id === "planner-past") await plannerTab(page, "Past seasons");
+      // Charts sit behind explicit actions (Requirement 22): the map's "Detailed scenario charts", the benchmark's
+      // "Explore the analysis" sections and the Planner's optional sections.
+      if (id === "map") await page.getByRole("button", { name: /^Detailed scenario charts/ }).click();
+      if (id === "prediction") {
+        for (const d of await page.locator("main details").all()) await d.evaluate((e) => ((e as HTMLDetailsElement).open = true));
+      }
+      if (id === "planner-coverage") await plannerTab(page, "coverage");
+      if (id === "planner-past") await plannerTab(page, "past");
       const charts = page.locator("figure").filter({ has: page.locator("[role=img][aria-describedby]") });
+      await expect(charts.first(), `${id} has charts`).toBeAttached();
       const n = await charts.count();
       expect(n, `${id} has charts`).toBeGreaterThan(0);
       for (let i = 0; i < n; i++) {
@@ -341,113 +342,5 @@ test.describe("charts", () => {
     }
   });
 });
-
-
-// ---------------------------------------------------------------- count view (task 26.2, Req 28.1)
-test.describe("count view: number of new trial sites", () => {
-  const sitesSlider = (page: Page) => page.getByRole("slider", { name: /new trial sites/ });
-  const nSel = (r: Record<string, string>) => num(r.n_selected);
-  /** The site counts the greedy rule was evaluated at, per pathway, read from the export. */
-  const countsOf = (rows: Record<string, string>[], p: string) =>
-    [...new Set(rows.filter((r) => r.pathway === p && r.strategy === "greedy").map(nSel).filter((x): x is number => x !== null))].sort((a, b) => a - b);
-
-  test("is the default, offers only the precomputed site counts and has no free-entry field", async ({ page }) => {
-    await open(page, "planner");
-    const cov = await getCsv(page, "exports/tables/coverage_vs_budget_table.csv");
-    await expect(page.getByRole("heading", { name: /^New trial sites/ })).toBeVisible();
-    await expect(page.getByRole("slider", { name: /Budget/ })).toHaveCount(0);
-    await expect(page.getByRole("group", { name: /Cost assumption/ })).toHaveCount(0);
-    for (const p of distinct(cov.rows, "pathway")) {
-      await pick(page, /Climate pathway/, p.toUpperCase());
-      const counts = countsOf(cov.rows, p);
-      const slider = sitesSlider(page);
-      await expect(slider).toHaveAttribute("min", "0");
-      await expect(slider).toHaveAttribute("max", String(counts.length - 1));
-      await expect(slider).toHaveAttribute("step", "1");
-      await slider.focus();
-      await page.keyboard.press("Home");
-      const seen: number[] = [];
-      for (let i = 0; i < counts.length; i++) {
-        if (i > 0) await page.keyboard.press("ArrowRight");
-        seen.push(leadingNumber((await slider.getAttribute("aria-valuetext")) as string));
-      }
-      expect(seen, `${p}: the slider visits exactly the exported site counts`).toEqual(counts);
-      await page.keyboard.press("ArrowRight");
-      expect(leadingNumber((await slider.getAttribute("aria-valuetext")) as string)).toBe(counts[counts.length - 1]);
-    }
-    await expect(page.locator('input[type="number"], textarea, [contenteditable="true"]')).toHaveCount(0);
-    await expect(page.locator('input[type="range"]')).toHaveCount(1);
-  });
-
-  test("shown values equal the export rows and a count without a row says Not evaluated yet", async ({ page }) => {
-    await open(page, "planner");
-    const cov = await getCsv(page, "exports/tables/coverage_vs_budget_table.csv");
-    const sel = await getCsv(page, "allocation/selected_counties.csv");
-    const mapSection = page.locator("#selection-map");
-    const wideScreen = page.viewportSize()!.width >= 768;
-    let notEvaluated = 0;
-    for (const p of distinct(cov.rows, "pathway")) {
-      await pick(page, /Climate pathway/, p.toUpperCase());
-      const feats = await features(page, `allocation/county_selection_${p}.geojson`);
-      const counts = countsOf(cov.rows, p);
-      const slider = sitesSlider(page);
-      await slider.focus();
-      await page.keyboard.press("Home");
-      for (let i = 0; i < counts.length; i++) {
-        if (i > 0) await page.keyboard.press("ArrowRight");
-        const k = counts[i];
-        const at = (s: string) => cov.rows.find((r) => r.pathway === p && r.strategy === s && nSel(r) === k);
-        expect(leadingNumber(await kpiValue(page, "New trial sites")), `${p} k=${k}`).toBe(k);
-        const g = at("greedy")!;
-        expect(await kpiValue(page, "Greedy coverage"), `${p} k=${k}: greedy`).toBe(pctMap(num(g.coverage_fraction_of_baseline_distance)!));
-        for (const [label, s] of [["Equal spread", "stratified"], ["Coverage only", "coverage_only"]] as const) {
-          const row = at(s);
-          if (row) expect(await kpiValue(page, label), `${p} k=${k}: ${s}`).toBe(pctMap(num(row.coverage_fraction_of_baseline_distance)!));
-          else {
-            await expect(kpi(page, label), `${p} k=${k}: ${s} has no exported row`).toContainText("Not evaluated yet");
-            notEvaluated++;
-          }
-        }
-        await expect(kpi(page, "Random mean")).toContainText("Not evaluated yet");
-        // The selected counties are the exported step rows of the cell that chose exactly k counties.
-        const cells = new Map<string, Record<string, string>[]>();
-        for (const r of sel.rows.filter((x) => x.pathway === p)) cells.set(`${r.cost_assumption}|${r.budget}`, [...(cells.get(`${r.cost_assumption}|${r.budget}`) ?? []), r]);
-        const cell = [...cells.entries()].filter(([, rows]) => rows.length === k).sort(([a], [b]) => a.localeCompare(b));
-        expect(cell.length, `${p} k=${k}: a selection cell with exactly ${k} steps exists`).toBeGreaterThan(0);
-        const steps = cell[0][1].sort((a, b) => Number(a.step) - Number(b.step));
-        const last = steps[steps.length - 1];
-        expect(Math.abs(num(last.cumulative_coverage)! - num(g.coverage)!), `${p} k=${k}: step coverage equals the greedy coverage row`).toBeLessThan(1e-9);
-        const rows = wideScreen ? page.locator("#selected-counties tbody tr") : page.locator("#selected-counties ol > li");
-        await expect(rows).toHaveCount(k);
-        if (wideScreen) await expect(rows.last().locator("td").last()).toHaveText(fmt(num(last.cumulative_coverage)));
-        const [cost, budget] = cell[0][0].split("|");
-        const key = `step_${cost}_b${Number(budget)}`;
-        await expectLegendMatches(page, range(feats.map((f) => asNum(f.properties[key]))), `${p} k=${k}`, mapSection);
-      }
-    }
-    expect(notEvaluated, "at least one count without an exported baseline row was checked").toBeGreaterThan(0);
-  });
-
-  test("the coverage chart table holds only exported rows and leaves other counts empty", async ({ page }) => {
-    test.skip((page.viewportSize()?.width ?? 0) < 768, "table view is checked at desktop width");
-    await open(page, "planner");
-    const cov = await getCsv(page, "exports/tables/coverage_vs_budget_table.csv");
-    const p = distinct(cov.rows, "pathway")[0];
-    await pick(page, /Climate pathway/, p.toUpperCase());
-    await plannerTab(page, "Coverage gain");
-    await page.getByText("View as table").first().click();
-    const table = page.getByRole("table", { name: /number of new trial sites/ });
-    const strategies = ["greedy", "stratified", "coverage_only"];
-    const ks = [...new Set(cov.rows.filter((r) => r.pathway === p && strategies.includes(r.strategy)).map((r) => num(r.n_selected)).filter((x): x is number => x !== null))].sort((a, b) => a - b);
-    await expect(table.locator("tbody tr")).toHaveCount(ks.length);
-    for (let i = 0; i < ks.length; i++) {
-      const cells = await table.locator("tbody tr").nth(i).locator("th, td").allTextContents();
-      expect(Number(cells[0].replace(/,/g, ""))).toBe(ks[i]);
-      strategies.forEach((s, j) => {
-        const row = cov.rows.find((r) => r.pathway === p && r.strategy === s && nSel(r) === ks[i]);
-        const want = row ? num(row.coverage_fraction_of_baseline_distance)!.toLocaleString("en-US", { maximumFractionDigits: 4 }) : "no value";
-        expect(cells[j + 1].trim(), `${p} k=${ks[i]} ${s}`).toBe(want);
-      });
-    }
-  });
-});
+// The count view (number of new trial sites) was removed in task 5.4: the Planner opens on the matched-budget DEFAULT_PLAN
+// and Count_Mode is not offered without an equal-cost export (Requirement 5.1).

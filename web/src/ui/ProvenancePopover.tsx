@@ -56,11 +56,11 @@ export function ProvenancePopover({
           <Row label="Generated at">{manifest.generated_at}</Row>
           <Row label="Source">{manifest.source ?? "not stated"}</Row>
           <Row label="Run ID">
-            <code>{manifest.run_id}</code>
+            <code className="break-all">{manifest.run_id}</code>
           </Row>
           {exportId ? (
             <Row label="Export">
-              <code>{exportId}</code>
+              <code className="break-all">{exportId}</code>
             </Row>
           ) : null}
           {manifest.units ? <Row label="Units">{manifest.units}</Row> : null}

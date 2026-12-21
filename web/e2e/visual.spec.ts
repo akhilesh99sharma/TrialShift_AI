@@ -1,7 +1,7 @@
-import { expect, ready, test } from "./helpers";
+import { expect, openMetricSwitch, ready, test } from "./helpers";
 import type { Page } from "@playwright/test";
 
-// Visual regression (Req 26.7): full-page screenshots of the four pages at 1440 and 375 px, eight baselines in
+// Visual regression (Req 26.7): full-page screenshots of the four pages at 1440 and 390 px, eight baselines in
 // `e2e/visual.spec.ts-snapshots/`. They are generated on the development machine (Windows, Microsoft Edge) and are
 // platform-specific. A test fails when more than 1 percent of the pixels differ (`maxDiffPixelRatio` in
 // playwright.config.ts). After an intended visual change run `npm run test:visual:update`, look at every changed
@@ -22,8 +22,9 @@ const PAGES = [
 ] as const;
 
 const VIEWPORTS = [
+  // The project names stay desktop-1280 and mobile-375 (they only set the starting viewport); each test resizes to 1440 or 390.
   { width: 1440, height: 900, project: "desktop-1280" },
-  { width: 375, height: 812, project: "mobile-375" },
+  { width: 390, height: 844, project: "mobile-375" },
 ] as const;
 
 /** Scroll the whole page so lazy images load, then wait for fonts, images, charts and the map to settle. */
@@ -61,7 +62,11 @@ for (const vp of VIEWPORTS) {
       }
       if (pg.id === "map") {
         // The production measure appears when county_production.csv has loaded; wait so the capture is deterministic.
+        // The metric switch sits behind the "Colour by" disclosure (Requirement 22.4), so it is opened before choosing.
+        await openMetricSwitch(page);
         await expect(page.getByRole("radio", { name: "Maize production" })).toBeAttached();
+        await page.getByRole("group", { name: "Metric", exact: true }).getByText("Maize production", { exact: true }).first().click();
+        await expect(page.getByRole("radio", { name: "Maize production" })).toBeChecked();
       }
       await page.addStyleTag({
         content: "*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}",

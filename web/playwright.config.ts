@@ -12,6 +12,8 @@ const WORKERS = Number(process.env.SHOWCASE_WORKERS ?? Math.min(6, Math.max(2, M
 
 export default defineConfig({
   testDir: "./e2e",
+  // Viewport, contrast and 200 percent text specs run five widths: `npm run test:viewports` (playwright.viewports.config.ts).
+  testIgnore: ["**/viewports.spec.ts", "**/contrast.spec.ts", "**/text200.spec.ts"],
   timeout: 60_000,
   expect: {
     timeout: 10_000,
@@ -25,7 +27,8 @@ export default defineConfig({
   outputDir: "test-results",
   use: {
     baseURL: `http://127.0.0.1:${PORT}`,
-    channel: "msedge",
+    // CI sets SHOWCASE_BROWSER=chromium (Playwright Chromium on Linux). The Windows default stays Edge.
+    channel: process.env.SHOWCASE_BROWSER ?? "msedge",
     headless: true,
     trace: "off",
     screenshot: "off",

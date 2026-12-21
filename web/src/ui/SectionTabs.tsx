@@ -138,6 +138,7 @@ export function SectionTabs({
         <div className="shell min-w-0">
           <div
             ref={list}
+            data-tour={`${idPrefix}-tabs`}
             role="tablist"
             aria-label={label}
             aria-orientation="horizontal"

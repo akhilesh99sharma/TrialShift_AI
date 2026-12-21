@@ -22,6 +22,8 @@ export interface KpiItem {
   note?: string;
   /** Optional provenance control, usually a <ProvenancePopover />, shown beside the source line. */
   provenance?: ReactNode;
+  /** keyString of the PlanResult this card shows, written as data-plan-key. */
+  planKey?: string;
 }
 
 /**
@@ -29,11 +31,11 @@ export interface KpiItem {
  * A formal KPI card: small uppercase label, a large tabular figure in forest with a gold top rule, the unit and a
  * one-line source. `value` comes from props only; a missing value shows "Not evaluated yet" with no number.
  */
-export function KpiCard({ label, value, unit, source, term, manifest, icon, note, provenance }: KpiItem) {
+export function KpiCard({ label, value, unit, source, term, manifest, icon, note, provenance, planKey }: KpiItem) {
   const missing = value === null || value === undefined;
   const shown = typeof value === "number" ? value.toLocaleString("en-US", { maximumFractionDigits: 3 }) : value;
   return (
-    <article className="relative flex min-w-0 flex-col gap-2 rounded-[10px] border border-border border-t-[3px] border-t-gold bg-surface p-4 shadow-card sm:p-5 xl:p-4">
+    <article data-plan-key={planKey} className="relative flex min-w-0 flex-col gap-2 rounded-[10px] border border-border border-t-[3px] border-t-gold bg-surface p-4 shadow-card sm:p-5 xl:p-4">
       <header className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
         <h3 className="m-0 flex min-w-0 items-center gap-1 text-xs font-bold uppercase tracking-[0.04em] text-ink-500">
           {icon ? <span className="mr-1 text-base text-forest-700">{icon}</span> : null}

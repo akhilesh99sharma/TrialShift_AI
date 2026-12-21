@@ -38,3 +38,5 @@ web/img-src/
 **/playwright-report/
 logs/
 *.log
+
+manuscript/

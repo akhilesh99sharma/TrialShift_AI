@@ -146,11 +146,11 @@ for (const route of ROUTES) {
 
 // ---------- credits block in the footer (Req 25.6) ----------
 
-test("Footer: the credits block lists every image in credits.json with author, licence and source link", async ({ page }) => {
+test("Credits: the #credits block (Methods view, moved out of the footer in task 9.5) lists every image in credits.json with author, licence and source link", async ({ page }) => {
   const { images } = await manifest(page);
   expect(images.length).toBeGreaterThanOrEqual(9);
-  await open(page, "overview");
-  const section = page.locator("footer #credits");
+  await page.goto("/#/overview#credits");
+  const section = page.locator("#credits");
   await expect(section.getByRole("heading", { name: "Photo credits" })).toBeAttached();
   await expect(section.locator("li")).toHaveCount(images.length);
   for (const c of images) {
@@ -206,7 +206,33 @@ test.describe("text over photographs meets WCAG AA", () => {
       await page.waitForTimeout(300);
       const contexts = page.locator("main section:has(img[class*='absolute'])");
       const n = await contexts.count();
-      expect(n, `${route.id} has at least one photo banner`).toBeGreaterThan(0);
+      if (n === 0) {
+        // Phase 2 removed the photo banners and heroes (Requirements 14 and 22): the landing shows its photograph beside the text
+        // and the tools show none. The intent of the check stays: no text may sit on top of a photograph.
+        const overlaps = await page.evaluate(() => {
+          const photos = Array.from(document.querySelectorAll("main img")).map((i) => i.getBoundingClientRect()).filter((r) => r.width > 40 && r.height > 40);
+          const out: string[] = [];
+          const walker = document.createTreeWalker(document.querySelector("main")!, NodeFilter.SHOW_TEXT);
+          for (let t = walker.nextNode(); t; t = walker.nextNode()) {
+            const el = t.parentElement;
+            const text = (t.textContent ?? "").trim();
+            if (!text || !el || el.closest(".sr-only, [role=tooltip], script, style")) continue;
+            const range = document.createRange();
+            range.selectNodeContents(t);
+            for (const r of Array.from(range.getClientRects())) {
+              if (r.width < 1 || r.height < 1) continue;
+              for (const p of photos) {
+                const w = Math.min(r.right, p.right) - Math.max(r.left, p.left);
+                const h = Math.min(r.bottom, p.bottom) - Math.max(r.top, p.top);
+                if (w > 1 && h > 1) out.push(text.slice(0, 40));
+              }
+            }
+          }
+          return out;
+        });
+        expect(overlaps, `${route.id}: text that overlaps a photograph`).toEqual([]);
+        return;
+      }
       const failures: string[] = [];
       let measured = 0;
       for (let k = 0; k < n; k++) {

@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { ROUTES, expect, kpi, navTo, onlyIgnorableConsole, open, pick, plannerTab, ready, test, type Problems } from "./helpers";
+import { ROUTES, SCENARIO_LABEL, expect, navTo, onlyIgnorableConsole, open, pick, plannerTab, ready, test, type Problems } from "./helpers";
 // Req 23.8, 23.15, 18.7, 18.8: for each route, an export that is missing, not computed, blocked or empty is
 // served in place of the real one. The affected slice shows "Not evaluated yet" and no value for that
 // artifact, and every other route still renders. Interception is done in the browser; the data files on
@@ -38,19 +38,21 @@ function clean(p: Problems): void {
 const NOT_EVALUATED = (page: Page) => page.locator(".not-evaluated");
 
 test.describe("missing data per route", () => {
-  test("overview: summary export not evaluated", async ({ page, problems }) => {
+  test("overview: the landing needs no export, so a missing summary leaves it intact; the map page then states Not evaluated yet", async ({ page, problems }) => {
     await serve(page, "climate_gap/summary_metrics.json", "not evaluated");
     await open(page, "overview");
-    await expect(NOT_EVALUATED(page).first()).toBeVisible();
-    // The cards that need the summary show no value; cards from other exports still show theirs.
-    await expect(kpi(page, "Beyond threshold, ssp245").locator(".not-evaluated")).toHaveCount(1);
-    await expect(kpi(page, "Beyond threshold, ssp245").locator("span.tabular-nums")).toHaveCount(0);
-    await expect(kpi(page, "Counties analysed").locator("span.tabular-nums")).toHaveCount(0);
-    await expect(kpi(page, "Greedy coverage").locator("span.tabular-nums")).toHaveCount(1);
-    await otherRoutesStillWork(page, "overview");
+    // The landing fetches nothing from /data/ (Requirement 14), so there is nothing to mark. It still renders in full.
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(NOT_EVALUATED(page)).toHaveCount(0);
+    // The map page shows no invented share: the active-share sentence is absent, and the scenario charts say Not evaluated yet.
+    await open(page, "map");
+    await expect(page.getByTestId("active-share")).toHaveCount(0);
+    await page.getByRole("button", { name: /^Detailed scenario charts/ }).click();
+    await expect(page.locator("#scenario-comparison .not-evaluated").first()).toBeVisible();
+    await expect(page.locator("#scenario-comparison [role=img][aria-describedby]")).toHaveCount(0);
+    await otherRoutesStillWork(page, "map");
     clean(problems);
   });
-
   test("map: all county maps missing", async ({ page, problems }) => {
     for (const s of ["county_gap_observed", "county_gap_ssp245", "county_gap_ssp585"]) {
       await serve(page, `climate_gap/${s}.geojson`, "missing");
@@ -60,7 +62,7 @@ test.describe("missing data per route", () => {
     await expect(page.locator("[data-map-canvas]")).toHaveCount(0);
     await expect(page.locator("[data-legend-min]")).toHaveCount(0);
     // The page still opens with its blocks and the evidence strip.
-    await expect(page.getByRole("heading", { level: 2, name: "How to use it" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Limitations" })).toBeVisible();
     await otherRoutesStillWork(page, "map");
     clean(problems);
   });
@@ -70,10 +72,10 @@ test.describe("missing data per route", () => {
     await open(page, "map");
     await expect(page.locator("[data-map-canvas]")).toHaveCount(1);
     await expect(NOT_EVALUATED(page).first()).toBeVisible();
-    await pick(page, "Scenario", "SSP585");
+    await pick(page, "Scenario", SCENARIO_LABEL.ssp585);
     await expect(page.locator("[data-map-canvas]")).toHaveCount(0);
     await expect(NOT_EVALUATED(page).first()).toBeVisible();
-    await page.getByRole("group", { name: "Other scenarios" }).getByRole("button", { name: "SSP245" }).click();
+    await page.getByRole("group", { name: "Other scenarios" }).getByRole("button", { name: SCENARIO_LABEL.ssp245 }).click();
     await expect(page.locator("[data-map-canvas]")).toHaveCount(1);
     clean(problems);
   });
@@ -81,10 +83,12 @@ test.describe("missing data per route", () => {
   test("map: the summary is empty, the map and its legend still work", async ({ page, problems }) => {
     await serve(page, "climate_gap/summary_metrics.json", "empty");
     await open(page, "map");
-    await expect(NOT_EVALUATED(page).first()).toBeVisible();
     await expect(page.locator("[data-map-canvas]")).toHaveCount(1);
     await expect(page.locator("[data-legend-min]").first()).toBeVisible();
-    await expect(kpi(page, "Counties scored").locator("span.tabular-nums")).toHaveCount(0);
+    // No share is invented from an empty summary: the sentence is absent and the charts section says Not evaluated yet.
+    await expect(page.getByTestId("active-share")).toHaveCount(0);
+    await page.getByRole("button", { name: /^Detailed scenario charts/ }).click();
+    await expect(page.locator("#scenario-comparison .not-evaluated").first()).toBeVisible();
     clean(problems);
   });
 
@@ -101,9 +105,11 @@ test.describe("missing data per route", () => {
   test("prediction: model comparison not evaluated, other routes still work", async ({ page, problems }) => {
     await serve(page, "exports/tables/model_comparison_table.csv", "not evaluated");
     await open(page, "prediction");
-    await expect(NOT_EVALUATED(page).first()).toBeVisible();
-    await expect(kpi(page, "Test records").locator("span.tabular-nums")).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 2, name: "The problem" })).toBeVisible();
+    await expect(page.locator("#model-leaderboard .not-evaluated").first()).toBeVisible();
+    // No error value and no scored sample appear for a table that is not evaluated.
+    await expect(page.getByTestId("main-result")).toHaveCount(0);
+    await expect(page.getByTestId("scored-sample")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 2, name: "Explore the analysis" })).toBeVisible();
     await otherRoutesStillWork(page, "prediction");
     clean(problems);
   });
@@ -111,9 +117,15 @@ test.describe("missing data per route", () => {
   test("prediction: calibration table missing, model leaderboard still works", async ({ page, problems }) => {
     await serve(page, "exports/tables/calibration_table.csv", "missing");
     await open(page, "prediction");
-    await expect(NOT_EVALUATED(page).first()).toBeVisible();
-    await expect(page.locator("#model-leaderboard").getByRole("heading", { name: "Model leaderboard" })).toBeVisible();
-    await expect(page.locator("#model-leaderboard .not-evaluated")).toHaveCount(0);
+    // The uncertainty section is behind its disclosure; opened, it says Not evaluated yet.
+    await page.locator("#uncertainty summary").first().click();
+    await expect(page.locator("#uncertainty .not-evaluated").first()).toBeVisible();
+    // The main result and the leaderboard still work.
+    await expect(page.getByTestId("main-result")).toBeVisible();
+    await expect(page.locator("#main-result .not-evaluated")).toHaveCount(0);
+    await page.locator("#explore-leaderboard summary").first().click();
+    await expect(page.locator("#explore-leaderboard").getByRole("heading", { name: "Model leaderboard" })).toBeVisible();
+    await expect(page.locator("#explore-leaderboard .not-evaluated")).toHaveCount(0);
     await otherRoutesStillWork(page, "prediction");
     clean(problems);
   });
@@ -122,9 +134,9 @@ test.describe("missing data per route", () => {
     await serve(page, "allocation/selected_counties.csv", "missing");
     await open(page, "planner");
     await expect(NOT_EVALUATED(page).first()).toBeVisible();
-    await expect(page.getByRole("slider", { name: /new trial sites/ })).toBeVisible();
-    await plannerTab(page, "Coverage gain");
-    await expect(page.getByText("Coverage closed by number of new trial sites").first()).toBeVisible();
+    await expect(page.getByRole("slider", { name: /Budget/ })).toBeVisible();
+    await plannerTab(page, "coverage");
+    await expect(page.getByText("Coverage closed by budget").first()).toBeVisible();
     await otherRoutesStillWork(page, "planner");
     clean(problems);
   });
@@ -134,7 +146,7 @@ test.describe("missing data per route", () => {
     await open(page, "planner");
     await expect(NOT_EVALUATED(page).first()).toBeVisible();
     await expect(page.getByRole("slider")).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 2, name: "How to use it" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "What this simulation does not show" })).toBeVisible();
     await otherRoutesStillWork(page, "planner");
     clean(problems);
   });
@@ -142,16 +154,17 @@ test.describe("missing data per route", () => {
   test("planner: candidate counties blocked and empty, the planner above still works", async ({ page, problems }) => {
     await serve(page, "climate_gap/county_gap_ssp245.geojson", "empty");
     await open(page, "planner");
-    await plannerTab(page, "Table and download");
+    await plannerTab(page, "table");
     await expect(NOT_EVALUATED(page).first()).toBeVisible();
-    await expect(page.getByRole("slider", { name: /new trial sites/ })).toBeVisible();
+    await expect(page.getByRole("slider", { name: /Budget/ })).toBeVisible();
     await otherRoutesStillWork(page, "planner");
     clean(problems);
   });
 });
 test.describe("basemap failure", () => {
   const CARTO = /^https:\/\/(basemaps|tiles\.basemaps)\.cartocdn\.com\//;
-  for (const route of ["overview", "map", "planner"]) {
+  // The landing has no map (Requirement 14), so the basemap fallback applies to the two map routes.
+  for (const route of ["map", "planner"]) {
     test(`${route}: with the CARTO hosts blocked, a notice appears and county shapes still render`, async ({ page, problems }) => {
       await page.route(CARTO, (r) => r.abort());
       await open(page, route);

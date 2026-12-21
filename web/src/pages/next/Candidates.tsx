@@ -251,6 +251,7 @@ export function Candidates() {
               <Panel title="Candidate counties for new trials" flush>
                 <div className="p-2 sm:p-3">
                   <MapPanel
+                    tableAlt={false}
                     label={`Candidate counties, ${scen.label}`}
                     shapes={plotShapes}
                     valueKey="plot_value"

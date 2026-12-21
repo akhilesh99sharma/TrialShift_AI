@@ -34,7 +34,7 @@ A county appearing in either list is a climate-space candidate only. It is not a
 - Coverage is measured in a limited set of interpretable covariates: growing-season tmax_mean, tmin_mean, precip_total and a monthly-approximation GDD.
 - Solar radiation and VPD are omitted for all groups because LOCA2 has no counterpart (decision 2026-11-30). Water-stress and radiation effects are therefore not represented in coverage.
 - Extreme heat days and dry spells are out of scope: they need daily LOCA2 files (over 100 GB). Heat-extreme and drought-spell exposure are not assessed (decision 2026-11-30).
-- GDD uses monthly mean temperatures, not daily values. It understates daily-threshold GDD and ignores within-month variability; the bias is shared by all groups but not removed.
+- GDD uses monthly mean temperatures, not daily values. It ignores within-month variability. The bias direction is uncertain (the 10 degC floor biases low, the 30 degC cap biases high) and is not shared equally by all groups, because the cap binds mainly in hot and projected counties; it is not removed.
 - Projections use two models (GFDL-ESM4, ACCESS-CM2, one run each), so the model range understates structural uncertainty.
 - Coverage_Threshold is a calibrated choice, not a physical boundary.
 - Production weights use current production as the reference; future cropping patterns are not modeled.

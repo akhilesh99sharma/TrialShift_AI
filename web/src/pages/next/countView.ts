@@ -42,8 +42,8 @@ export function seriesByCount(rows: Row[], pathway: string, strategy: string): C
 }
 /**
  * The exported greedy cell (cost assumption and budget) that selected exactly k counties, so the map, the ranked list
- * and the step rows can be read for it. The greedy order is the same in every cost cell, so any cell with k counties
- * shows the same counties. `costOrder` fixes which cell is used when several exist (the first listed wins).
+ * and the step rows can be read for it. The greedy order is identical across cost cells only because the costs scale uniformly.
+ * States without a trial carry a 1.5x cost multiplier, which changes the order, so a cell is chosen by `costOrder` and not assumed equal to the others. `costOrder` fixes which cell is used when several exist (the first listed wins).
  */
 export function cellForCount(
   rows: Row[],

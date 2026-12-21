@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import { fmt } from "../../data/csv";
+import { mae3 } from "./claims";
 import { SLUG } from "../../data/exports";
 import type { Manifest } from "../../data/loadExport";
 import { ChartPanel, FindingText, InfoTip, NotEvaluatedYet, Panel, ProvenancePopover, StackedTable, Term } from "../../ui";
@@ -50,6 +51,9 @@ function Key({ items, line }: { items: { label: string; color: string }[]; line?
   );
 }
 
+/** One precision (3 decimals) for every error value and difference on the benchmark page. */
+const fmtM = (v: number | null): string => (v === null ? "Not evaluated" : mae3(v));
+const diffM = (d: number): string => (mae3(d) === "0.000" ? "0.000" : d > 0 ? `+${mae3(d)}` : mae3(d));
 export function Leaderboard({
   rows,
   partition,
@@ -63,8 +67,8 @@ export function Leaderboard({
   rows: ModelRow[];
   partition: string;
   partitionLabel: string;
-  partitionOptions: Option[];
-  onPartition: (v: string) => void;
+  partitionOptions?: Option[];
+  onPartition?: (v: string) => void;
   metric: "mae" | "rmse";
   onMetric: (v: "mae" | "rmse") => void;
   manifest: Manifest;
@@ -90,7 +94,7 @@ export function Leaderboard({
           formatter: (p: { dataIndex: number }) => {
             const r = sorted[p.dataIndex];
             if (!r) return "";
-            return `<div style="font:13px/1.45 system-ui,sans-serif"><b>${esc(r.name)}</b><div>${esc(ROLE_LONG[r.role] ?? r.role)}</div><div>${M}: <b>${esc(fmt(val(r)))}</b> Mg/ha</div><div>R-squared: ${esc(fmt(r.r2))}</div><div style="color:#4a5a52">${esc(r.info)}</div><div style="margin-top:4px;color:#4a5a52">Evidence: PREDICTED</div></div>`;
+            return `<div style="font:13px/1.45 system-ui,sans-serif"><b>${esc(r.name)}</b><div>${esc(ROLE_LONG[r.role] ?? r.role)}</div><div>${M}: <b>${esc(fmtM(val(r)))}</b> Mg/ha</div><div>R-squared: ${esc(fmt(r.r2))}</div><div style="color:#4a5a52">${esc(r.info)}</div><div style="margin-top:4px;color:#4a5a52">Evidence: PREDICTED</div></div>`;
           },
         },
         xAxis: { type: "value", min: 0, splitLine: { lineStyle: { color: "#e2e8e5" } } },
@@ -108,7 +112,7 @@ export function Leaderboard({
               };
             }),
             // Value sits inside the base of each bar, so the dashed baseline line never crosses a number.
-            label: { show: true, position: "insideLeft", fontSize: 11, fontWeight: 700, formatter: (p: { value: number | null }) => fmt(p.value) },
+            label: { show: true, position: "insideLeft", fontSize: 11, fontWeight: 700, formatter: (p: { value: number | null }) => fmtM(p.value) },
             markLine:
               baseVal === null
                 ? undefined
@@ -129,12 +133,14 @@ export function Leaderboard({
   return (
     <Panel
       id="leaderboard"
+      tour="leaderboard"
       title="Model leaderboard"
       actions={<ProvenancePopover manifest={manifest} exportId={SLUG.modelCmp} />}
       footer="Error is in Mg per hectare (megagrams per hectare of grain). Lower is better. The axis starts at zero, so small gaps stay small."
     >
       <div className="grid gap-4">
         <div className="flex flex-wrap items-start gap-x-10 gap-y-3 rounded-lg border border-border-soft bg-ivory p-3">
+          {partitionOptions && onPartition ? (
           <Segmented
             legend="Test set"
             term="holdout"
@@ -143,6 +149,7 @@ export function Leaderboard({
             onChange={onPartition}
             hint="Primary split: whole location-years drawn at random. Holdout: the most recent year, kept out of training."
           />
+          ) : null}
           <Segmented
             legend="Error measure"
             options={[
@@ -210,10 +217,10 @@ export function Leaderboard({
                 r.name,
                 <RoleBadge key="role" role={r.role} />,
                 <span key="info" className="text-xs font-normal text-ink-700">{r.info}</span>,
-                fmt(r.mae),
-                fmt(r.rmse),
+                fmtM(r.mae),
+                fmtM(r.rmse),
                 fmt(r.r2),
-                r.role === "baseline" ? "reference" : d === null ? "Not evaluated" : `${d > 0 ? "+" : d < 0 ? "-" : ""}${fmt(Math.abs(d))}`,
+                r.role === "baseline" ? "reference (0.000)" : d === null ? "Not evaluated" : diffM(d),
               ],
             };
           })}
@@ -312,7 +319,7 @@ export function Calibration({
               itemStyle: { color: r.ok ? "#0f3d2e" : "#a85a2a", borderRadius: [0, 4, 4, 0] },
               label: { color: "#ffffff" },
             })),
-            label: { show: true, position: "insideLeft", fontSize: 11, fontWeight: 700, formatter: (p: { value: number | null }) => fmt(p.value) },
+            label: { show: true, position: "insideLeft", fontSize: 11, fontWeight: 700, formatter: (p: { value: number | null }) => fmtM(p.value) },
             markLine:
               target === null
                 ? undefined
@@ -325,6 +332,7 @@ export function Calibration({
   return (
     <Panel
       id="calibration"
+      tour="calibration"
       className="flex h-full flex-col"
       bodyClassName="flex-1"
       title="Can the uncertainty ranges be trusted?"
@@ -427,6 +435,7 @@ export function Ranking({ rows, partitionLabel, manifest }: { rows: RankRow[]; p
   return (
     <Panel
       id="ranking"
+      tour="ranking"
       className="flex h-full flex-col"
       bodyClassName="flex-1"
       title="Do models rank hybrids correctly?"

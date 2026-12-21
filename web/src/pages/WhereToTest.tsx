@@ -1,32 +1,29 @@
 import { useEffect, useMemo, useState } from "react";
 import { fmt } from "../data/csv";
-import { SLUG, useSummary, type Summary, type SummaryBlock } from "../data/exports";
-import { geoContract, jsonContract, useSlice, type Slice } from "../data/useSlice";
+import { SLUG, useSummary, type Summary } from "../data/exports";
+import { geoContract, useSlice, type Slice } from "../data/useSlice";
 import type { Manifest } from "../data/loadExport";
 import {
   Band,
   ChartPanel,
-  HowWeKnow,
   IconChart,
   IconMap,
   IconTarget,
-  KpiStrip,
   MapPanel,
   NotEvaluatedYet,
   Panel,
-  PageHero,
-  ProblemCards,
   ProvenancePopover,
   ScenarioFallback,
-  imageSpecOf,
-  type EvidencePoint,
   type GlossaryKey,
-  type KpiItem,
   type ShapeProps,
   type Shapes,
 } from "../ui";
 import { DEFAULT_RAMP } from "../ui/map/colours";
+import { sharedScaleValues } from "../ui/map/scale";
 import { Skeleton } from "../ui/Skeleton";
+import { ToolHeader } from "../ui/ToolHeader";
+import { ActiveShareLine } from "./where/ShareNotes";
+import { Disclosure } from "./where/Disclosure";
 import { CountyExtras, type ScenarioData } from "./where/CountyExtras";
 import { PRODUCTION_KEY, fmtBushels, hashWithParam, productionUnit, useCountyTables, withProduction } from "./where/countyData";
 import { metricUnit } from "./where/countyReport";
@@ -35,9 +32,9 @@ import { Limitations, MetricSwitch, TopTable, type MetricDef } from "./where/par
 type ScenarioId = "observed" | "ssp245" | "ssp585";
 
 const SCENARIOS: { id: ScenarioId; label: string; slug: string }[] = [
-  { id: "observed", label: "Baseline", slug: SLUG.countyObserved },
-  { id: "ssp245", label: "SSP245", slug: SLUG.countySsp245 },
-  { id: "ssp585", label: "SSP585", slug: SLUG.countySsp585 },
+  { id: "observed", label: "Historical", slug: SLUG.countyObserved },
+  { id: "ssp245", label: "Intermediate emissions (SSP2-4.5)", slug: SLUG.countySsp245 },
+  { id: "ssp585", label: "Very high emissions (SSP5-8.5)", slug: SLUG.countySsp585 },
 ];
 
 function countyContract(raw: unknown): Shapes {
@@ -51,29 +48,7 @@ function countyContract(raw: unknown): Shapes {
   return fc;
 }
 
-interface ThresholdRule {
-  threshold_rule: { type: string; percentile: number };
-}
-
-const pct = (v: number) => `${(v * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%`;
-
-function blocksFor(s: Summary, scenario: ScenarioId): SummaryBlock[] {
-  if (scenario === "observed") return [s.observed_baseline];
-  return Object.entries(s.scenario_models)
-    .filter(([k]) => k.startsWith(`${scenario}/`))
-    .map(([, b]) => b);
-}
-
-/** "8.7%" for one value, "8.7% to 12.3%" across models. */
-function rangeText(vals: number[], f: (v: number) => string): string | null {
-  if (vals.length === 0) return null;
-  const lo = Math.min(...vals);
-  const hi = Math.max(...vals);
-  return lo === hi ? f(lo) : `${f(lo)} to ${f(hi)}`;
-}
-
 const manifestOf = (s: Slice<unknown>): Manifest | null => (s.status === "loading" ? null : s.manifest);
-const shortRun = (m: Manifest | null) => (m ? m.run_id.slice(0, 8) : null);
 
 /** Properties of every county of one scenario export, by FIPS. */
 function useByFips(s: Slice<Shapes>): Map<string, ShapeProps> | null {
@@ -86,7 +61,7 @@ function useByFips(s: Slice<Shapes>): Map<string, ShapeProps> | null {
 }
 
 /** Deep link state kept in the hash query, for example `#/map?scenario=ssp245&county=19169`. */
-function initialQuery(): { scenario: ScenarioId; county: string | null; compare: string | null; metric: string } {
+function initialQuery(): { scenario: ScenarioId; county: string | null; compare: string | null; metric: string; metricLinked: boolean } {
   const q = new URLSearchParams(window.location.hash.split("?")[1]?.split("#")[0] ?? "");
   const s = q.get("scenario");
   const scenario = SCENARIOS.some((x) => x.id === s) ? (s as ScenarioId) : "observed";
@@ -95,7 +70,8 @@ function initialQuery(): { scenario: ScenarioId; county: string | null; compare:
   // spread across all analysis counties (no zeros). Gap score is 0 for 947 of 997 counties in the baseline and for
   // most counties in the projections too, so as a first view it is mostly one pale colour. It stays selectable, and
   // a deep link such as `#/map?metric=gap_weighted` overrides this default.
-  return { scenario, county: q.get("county"), compare: q.get("compare"), metric: METRIC_IDS.includes(m ?? "") ? (m as string) : DEFAULT_METRIC };
+  const metricLinked = METRIC_IDS.includes(m ?? "");
+  return { scenario, county: q.get("county"), compare: q.get("compare"), metric: metricLinked ? (m as string) : DEFAULT_METRIC, metricLinked };
 }
 const DEFAULT_METRIC = "coverage_distance";
 const METRIC_IDS = ["gap_weighted", "coverage_distance", "above_threshold", PRODUCTION_KEY];
@@ -110,7 +86,6 @@ export function WhereToTest() {
   const s585 = useSlice(SLUG.countySsp585, countyContract);
   const trials = useSlice(SLUG.trials, geoContract(["location_id"]));
   const summary = useSummary();
-  const rule = useSlice(SLUG.summary, jsonContract<ThresholdRule>(["threshold_rule"]));
 
   const slices: Record<ScenarioId, Slice<Shapes>> = { observed: obs, ssp245: s245, ssp585: s585 };
   const [initial] = useState(initialQuery);
@@ -120,6 +95,10 @@ export function WhereToTest() {
   const [fips, setFips] = useState<string | null>(initial.county);
   const [compareFips, setCompareFips] = useState<string | null>(initial.compare);
   const [compareArmed, setCompareArmed] = useState(false);
+  // "More analysis" actions, closed by default. A `?metric=` deep link opens the metric switch and the top ten.
+  const [metricOpen, setMetricOpen] = useState(initial.metricLinked);
+  const [topOpen, setTopOpen] = useState(initial.metricLinked);
+  const [chartsOpen, setChartsOpen] = useState(false);
   const tables = useCountyTables();
   const prodReady = tables.production.status === "ready";
   const prodManifest = tables.production.status === "ready" ? tables.production.manifest : null;
@@ -139,9 +118,9 @@ export function WhereToTest() {
   const byFips245 = useByFips(s245);
   const byFips585 = useByFips(s585);
   const scenarioData: ScenarioData[] = [
-    { id: "observed", label: "Baseline", byFips: byFipsObs, manifest: manifestOf(obs), exportId: SLUG.countyObserved },
-    { id: "ssp245", label: "SSP245", byFips: byFips245, manifest: manifestOf(s245), exportId: SLUG.countySsp245 },
-    { id: "ssp585", label: "SSP585", byFips: byFips585, manifest: manifestOf(s585), exportId: SLUG.countySsp585 },
+    { id: "observed", label: "Historical", byFips: byFipsObs, manifest: manifestOf(obs), exportId: SLUG.countyObserved },
+    { id: "ssp245", label: "Intermediate emissions (SSP2-4.5)", byFips: byFips245, manifest: manifestOf(s245), exportId: SLUG.countySsp245 },
+    { id: "ssp585", label: "Very high emissions (SSP5-8.5)", byFips: byFips585, manifest: manifestOf(s585), exportId: SLUG.countySsp585 },
   ];
   const metrics: MetricDef[] = [
     { id: "gap_weighted", label: "Gap score", term: "gap_score", unit: "score (unitless)" },
@@ -230,54 +209,47 @@ export function WhereToTest() {
   }, [shapes, metric.id]);
 
   const isProduction = metric.id === PRODUCTION_KEY;
+  // One colour scale for all three scenarios, built from every scenario export, so a value has the same colour on every view.
+  // Production does not change with the scenario, so it keeps its own scale.
+  const scaleValues = useMemo<number[] | undefined>(() => {
+    if (isProduction || obs.status !== "ready" || s245.status !== "ready" || s585.status !== "ready") return undefined;
+    const of = (d: Shapes) => d.features.map((f) => (f.properties as ShapeProps | null)?.[metric.id]).filter((v): v is number => typeof v === "number");
+    return sharedScaleValues(sharedScaleValues(of(obs.data), of(s245.data)), of(s585.data));
+  }, [isProduction, metric.id, obs, s245, s585]);
   const metricManifest = isProduction && prodManifest ? prodManifest : mapManifest;
   const metricExport = isProduction && prodManifest ? SLUG.countyProduction : active.slug;
 
-  const status = mapManifest
-    ? `${mapManifest.evidence_type} evidence | ${active.label} | run ${shortRun(mapManifest)}`
-    : "Evidence label pending";
-
-  const kpis = kpiItems(summary, { obs, s245, s585 });
-
   return (
     <>
-      <PageHero
-        priority
-        breadcrumb={[{ label: "Home", href: "#/overview" }, { label: "Climate Gap Map" }]}
-        title="Climate Gap Map"
-        subtitle="Where do today's maize trial locations fail to represent the climate that counties face now and under two future scenarios?"
-        status={status}
-        image={imageSpecOf("aerial-patchwork-fields", "100vw")}
-      />
-
-      <ProblemCards
-        problem={
-          <>
-            Maize varieties are tested at a limited set of trial locations. A county whose climate is unlike every trial
-            location is poorly covered, so the network says little about how a variety would perform there. A changing
-            climate can move more counties into that position.
-          </>
-        }
-        answers={
-          <>
-            Which counties are far, in climate terms, from every trial location today and under two future scenarios,
-            and how much of U.S. maize production they carry. The gap score weights each county by its production.
-          </>
-        }
-        howTo={
-          <>
-            Pick a <strong>Scenario</strong> and a <strong>Metric</strong>. Search for a county or choose a state to zoom,
-            click a county for its profile, or use <strong>Compare scenarios</strong> to view baseline and a future
-            scenario side by side.
-          </>
-        }
-      />
-
-      <KpiStrip label="National climate gap figures" items={kpis} />
-
+      <ToolHeader
+        copyLink
+        question="Which counties have gaps in testing?"
+        instruction="A county can have a climate gap even if a trial is geographically close: what counts is whether any trial site has a similar climate. Pick a scenario, then select a county on the map."
+      >
+        <fieldset aria-label="Scenario" className="m-0 min-w-0 max-w-full border-0 p-0" data-tour="scenario">
+          <div className="inline-flex max-w-full flex-wrap rounded-md border border-border bg-surface p-0.5">
+            {SCENARIOS.map((s) => (
+              <label key={s.id} className="cursor-pointer">
+                <input
+                  type="radio"
+                  name="map-scenario"
+                  value={s.id}
+                  checked={scenario === s.id}
+                  onChange={() => setScenario(s.id)}
+                  className="peer sr-only"
+                />
+                <span className="block rounded px-3 py-1.5 text-sm font-semibold text-ink-700 transition-colors peer-not-checked:hover:bg-forest-100 peer-checked:bg-forest peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-gold-600 max-sm:py-2">
+                  {s.label}
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </ToolHeader>
       <Band tone="surface" label="Interactive county map" innerClassName="py-8 sm:py-10">
         <Panel
           id="county-map"
+          tour="map"
           title={`County climate gap map, ${active.label}`}
           icon={<IconMap />}
           actions={metricManifest ? <ProvenancePopover manifest={metricManifest} exportId={metricExport} /> : undefined}
@@ -302,6 +274,8 @@ export function WhereToTest() {
                 valueLabel={metric.label}
                 valueTerm={metric.term}
                 scale={metric.id === "above_threshold" ? "linear" : "quantile"}
+                scaleValues={scaleValues}
+                thresholdLegend={metric.id === "above_threshold"}
                 unit={metric.unit}
                 evidence={isProduction && prodManifest ? prodManifest.evidence_type : slice.manifest.evidence_type}
                 fipsKey="region_id"
@@ -309,7 +283,27 @@ export function WhereToTest() {
                 scenarios={SCENARIOS.map(({ id, label }) => ({ id, label }))}
                 scenario={scenario}
                 onScenarioChange={(id) => setScenario(id as ScenarioId)}
-                toolbarExtra={<MetricSwitch metrics={metrics} value={metric.id} onChange={setMetricId} />}
+                hideScenarioPicker
+                controlsBelowMapOnMobile
+                toolbarExtra={
+                  <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      aria-expanded={metricOpen}
+                      aria-controls="metric-switch"
+                      onClick={() => setMetricOpen((o) => !o)}
+                      data-tour={metricOpen ? undefined : "metric"}
+                      className="rounded-md border border-border bg-surface px-3 py-1.5 text-sm font-semibold text-forest hover:bg-forest-100 focus-visible:outline-3 focus-visible:outline-gold-600 max-sm:py-3"
+                    >
+                      Colour by: {metric.label} {metricOpen ? "(hide options)" : "(change)"}
+                    </button>
+                    {metricOpen ? (
+                      <div id="metric-switch">
+                        <MetricSwitch metrics={metrics} value={metric.id} onChange={setMetricId} />
+                      </div>
+                    ) : null}
+                  </div>
+                }
                 controlsNote={gapNote}
                 zeroNote={metric.id === "gap_weighted" ? GAP_ZERO_NOTE : undefined}
                 mobileHeightClass="max-sm:h-[max(420px,60svh)]"
@@ -367,156 +361,62 @@ export function WhereToTest() {
         </Panel>
       </Band>
 
-      <Band tone="alt" label="Scenario comparison and top counties" innerClassName="py-8 sm:py-10">
-        <div className="grid gap-5 xl:grid-cols-2">
-          <Panel
-            id="scenario-comparison"
-            title="Scenario comparison"
-            icon={<IconChart />}
-            bodyClassName="p-0 [&_figure]:rounded-none [&_figure]:border-0 [&_figure]:shadow-none"
-          >
-            <ScenarioChart summary={summary} />
-          </Panel>
-          <Panel
-            id="top-counties"
+      <ActiveShareLine summary={summary.status === "ready" ? summary.data : null} scenario={scenario} label={active.label} />
+      <Band tone="alt" label="More analysis" innerClassName="py-8 sm:py-10">
+        <div className="grid gap-4">
+          <h2 className="m-0 text-xl font-bold text-forest">More analysis</h2>
+          <Disclosure
+            id="top-counties-disclosure"
+            open={topOpen}
+            onToggle={setTopOpen}
             title={`Top 10 counties by ${metric.label.toLowerCase()}`}
-            term={metric.term}
-            icon={<IconTarget />}
-            actions={metricManifest ? <ProvenancePopover manifest={metricManifest} exportId={metricExport} /> : undefined}
+            hint="table"
           >
-            {shapes ? (
-              <TopTable
-                rows={top}
-                metric={metric}
-                scenarioLabel={active.label}
-                selected={fips}
-                onPick={(f) => {
-                  setFips(f);
-                  document.getElementById("county-map")?.scrollIntoView({ behavior: "smooth", block: "start" });
-                }}
-                fmtValue={metric.format ?? fmt}
-              />
-            ) : (
-              <NotEvaluatedYet label="top counties" />
-            )}
-          </Panel>
+            <Panel
+              id="top-counties"
+              title={`Top 10 counties by ${metric.label.toLowerCase()}`}
+              term={metric.term}
+              icon={<IconTarget />}
+              actions={metricManifest ? <ProvenancePopover manifest={metricManifest} exportId={metricExport} /> : undefined}
+            >
+              {shapes ? (
+                <TopTable
+                  rows={top}
+                  metric={metric}
+                  scenarioLabel={active.label}
+                  selected={fips}
+                  onPick={(f) => {
+                    setFips(f);
+                    document.getElementById("county-map")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }}
+                  fmtValue={metric.format ?? fmt}
+                />
+              ) : (
+                <NotEvaluatedYet label="top counties" />
+              )}
+            </Panel>
+          </Disclosure>
+          <Disclosure
+            id="scenario-comparison-disclosure"
+            open={chartsOpen}
+            onToggle={setChartsOpen}
+            title="Detailed scenario charts"
+            hint="baseline and climate models"
+          >
+            <Panel
+              id="scenario-comparison"
+              title="Scenario comparison"
+              icon={<IconChart />}
+              bodyClassName="p-0 [&_figure]:rounded-none [&_figure]:border-0 [&_figure]:shadow-none"
+            >
+              <ScenarioChart summary={summary} />
+            </Panel>
+          </Disclosure>
         </div>
       </Band>
-
-      <HowWeKnow points={evidencePoints(summary, rule, { obs, s245 })} />
-
       <Limitations />
     </>
   );
-}
-
-function kpiItems(
-  summary: Slice<Summary>,
-  slices: { obs: Slice<Shapes>; s245: Slice<Shapes>; s585: Slice<Shapes> },
-): KpiItem[] {
-  const ready = summary.status === "ready" ? summary : null;
-  const src = ready ? `summary_metrics.json, run ${shortRun(ready.manifest)}` : undefined;
-  const evidenceOf = (s: Slice<unknown>) => (s.status === "ready" ? { evidence_type: s.manifest.evidence_type } : null);
-  const range = (id: ScenarioId) => (ready ? rangeText(blocksFor(ready.data, id).map((b) => b.share_above_weighted), pct) : null);
-  return [
-    {
-      label: "Above threshold, baseline",
-      term: "coverage_threshold",
-      value: ready ? pct(ready.data.observed_baseline.share_above_weighted) : null,
-      unit: "of production-weighted counties",
-      source: src,
-      manifest: evidenceOf(slices.obs),
-    },
-    {
-      label: "Above threshold, SSP245",
-      term: "coverage_threshold",
-      value: range("ssp245"),
-      unit: "range across climate models",
-      source: src,
-      manifest: evidenceOf(slices.s245),
-    },
-    {
-      label: "Above threshold, SSP585",
-      term: "coverage_threshold",
-      value: range("ssp585"),
-      unit: "range across climate models",
-      source: src,
-      manifest: evidenceOf(slices.s585),
-    },
-    {
-      label: "Counties scored",
-      term: "production_weight",
-      value: ready ? ready.data.observed_baseline.n_regions : null,
-      unit: "counties",
-      source: src,
-      manifest: ready ? { evidence_type: ready.manifest.evidence_type } : null,
-    },
-    {
-      label: "Coverage threshold",
-      term: "coverage_threshold",
-      value: ready ? fmt(ready.data.threshold) : null,
-      unit: "standardized units",
-      source: src,
-      manifest: ready ? { evidence_type: ready.manifest.evidence_type } : null,
-    },
-  ];
-}
-
-function evidencePoints(
-  summary: Slice<Summary>,
-  rule: Slice<ThresholdRule>,
-  slices: { obs: Slice<Shapes>; s245: Slice<Shapes> },
-): EvidencePoint[] {
-  const obsM = slices.obs.status === "ready" ? slices.obs.manifest : null;
-  const projM = slices.s245.status === "ready" ? slices.s245.manifest : null;
-  const percentile = rule.status === "ready" ? rule.data.threshold_rule.percentile : null;
-  const threshold = summary.status === "ready" ? fmt(summary.data.threshold) : null;
-  return [
-    {
-      text: (
-        <>
-          <strong>Data sources.</strong> Observed baseline climate comes from Daymet, projected change from LOCA2, trial
-          sites from the G2F network and production weights from USDA NASS corn-for-grain.
-        </>
-      ),
-      evidence: obsM?.evidence_type ?? null,
-      provenance: obsM ? <ProvenancePopover manifest={obsM} exportId={SLUG.countyObserved} /> : undefined,
-    },
-    {
-      text:
-        percentile !== null && threshold !== null ? (
-          <>
-            <strong>Threshold method.</strong> A county is poorly covered when its climate distance to the nearest trial
-            location exceeds {threshold} standardized units, the {percentile}th percentile of historical county distances.
-          </>
-        ) : (
-          <>
-            <strong>Threshold method.</strong> Not evaluated yet.
-          </>
-        ),
-      evidence: summary.status === "ready" ? summary.manifest.evidence_type : null,
-      provenance: summary.status === "ready" ? <ProvenancePopover manifest={summary.manifest} exportId={SLUG.summary} /> : undefined,
-    },
-    {
-      text: (
-        <>
-          <strong>Delta method.</strong> Future climate is the observed baseline plus the modelled change for each county
-          and month{projM?.period ? `, for ${projM.period}` : ""}. Two climate models and two pathways are shown.
-        </>
-      ),
-      evidence: projM?.evidence_type ?? null,
-      provenance: projM ? <ProvenancePopover manifest={projM} exportId={SLUG.countySsp245} /> : undefined,
-    },
-    {
-      text: (
-        <>
-          <strong>Evidence labels.</strong> The baseline is labelled observed and every future scenario is labelled
-          projected: a scenario, not an observation. Full methods are in <code>docs/showcase_methods.md</code>.
-        </>
-      ),
-      evidence: projM?.evidence_type ?? null,
-    },
-  ];
 }
 
 function ScenarioChart({ summary }: { summary: Slice<Summary> }) {
@@ -584,3 +484,4 @@ function ScenarioChart({ summary }: { summary: Slice<Summary> }) {
 }
 
 export type { GlossaryKey };
+

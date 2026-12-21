@@ -1,8 +1,8 @@
-import AxeBuilder from "@axe-core/playwright";
+﻿import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
 import type { Locator, Page } from "@playwright/test";
 import { parseCsv } from "../src/data/csv";
-import { expect, fmt, getCsv, getJson, num, open, ready, test, wide } from "./helpers";
+import { SCENARIO_LABEL, expect, fmt, getCsv, getJson, num, open, openMetricSwitch, ready, test, wide } from "./helpers";
 
 // Task 26.3 (Req 28.3, 28.5, 28.6, 28.7): the maize production measure, the county climate profile, compare two counties
 // and the county report. Every expected value is read from the served exports, never typed.
@@ -16,9 +16,9 @@ const VARS = ["tmax_mean", "tmin_mean", "precip_total", "gdd_monthly_approx"] as
 const DIGITS: Record<(typeof VARS)[number], number> = { tmax_mean: 2, tmin_mean: 2, precip_total: 1, gdd_monthly_approx: 0 };
 const PATHWAYS = ["ssp245", "ssp585"] as const;
 const SCENARIOS = [
-  { label: "Baseline", slug: "climate_gap/county_gap_observed.geojson" },
-  { label: "SSP245", slug: "climate_gap/county_gap_ssp245.geojson" },
-  { label: "SSP585", slug: "climate_gap/county_gap_ssp585.geojson" },
+  { label: SCENARIO_LABEL.observed, slug: "climate_gap/county_gap_observed.geojson" },
+  { label: SCENARIO_LABEL.ssp245, slug: "climate_gap/county_gap_ssp245.geojson" },
+  { label: SCENARIO_LABEL.ssp585, slug: "climate_gap/county_gap_ssp585.geojson" },
 ];
 
 interface Manifest {
@@ -81,7 +81,10 @@ test.describe("maize production measure", () => {
     const max = Math.max(...values);
     const m = await manifestOf(page, PRODUCTION);
     await open(page, "map");
-    const group = page.locator("#county-map").getByRole("group", { name: "Metric" });
+    // The metric switch sits behind "Colour by" (Requirement 22.4); the button names the default measure while it is closed.
+    await expect(page.getByRole("button", { name: /^Colour by: Coverage distance/ })).toBeVisible();
+    await openMetricSwitch(page);
+    const group = page.getByRole("group", { name: "Metric" });
     await expect(group.getByRole("radio")).toHaveCount(4);
     await expect(group.getByRole("radio", { name: "Coverage distance" })).toBeChecked();
     await group.getByText("Maize production", { exact: true }).click();
@@ -121,8 +124,7 @@ test.describe("maize production measure", () => {
     await expect(block).toContainText(`Production weight ${row.production_weight_normalized}`);
     await expect(block).toContainText("share of the total production");
     await expect(block.locator('[data-evidence-label="OBSERVED"]')).toHaveCount(1);
-    await expect(block.locator("[data-source-line]")).toContainText("county_production.csv");
-    await expect(block.locator("[data-source-line]")).toContainText(m.run_id.slice(0, 8));
+    await expect(block.locator("[data-source-line]")).toContainText("county production export");
   });
 });
 
@@ -152,8 +154,7 @@ test.describe("county climate profile", () => {
     expect(row.evidence_observed).toBe("OBSERVED");
     expect(row.evidence_change).toBe("PROJECTED");
     // Source line: export name and run id.
-    await expect(block.locator("[data-source-line]")).toContainText("county_climate_profile.csv");
-    await expect(block.locator("[data-source-line]")).toContainText(m.run_id.slice(0, 8));
+    await expect(block.locator("[data-source-line]")).toContainText("county climate profile export");
     // The standard profile keeps exactly one evidence badge.
     await expect(profile.locator(".evidence-badge")).toHaveCount(1);
   });
@@ -328,6 +329,7 @@ test.describe("county report", () => {
       expect(o.evidence_label).toBe("OBSERVED");
       expect(o.run_id).toBe(pm.run_id);
       expect(o.source_export).toBe(PROFILE);
+      // The climate-profile block keeps the pathway codes of countyData.PATHWAYS in its labels (only the scenario picker was renamed).
       for (const [p, label] of [["ssp245", "SSP245"], ["ssp585", "SSP585"]] as const) {
         const d = by.get(`${names[v]}, change under ${label}`)!;
         expect(d.value).toBe(pr[`delta_${v}_${p}`]);

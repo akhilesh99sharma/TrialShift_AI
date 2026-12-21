@@ -1,76 +1,100 @@
-import { useEffect, useState } from "react";
-import { ROUTES, type RouteId } from "../route";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
+import { NAV, isMethodsAnchor, useAnchor, type RouteId } from "../route";
 import { IconClose, IconMenu, LogoMark } from "./icons";
+import { startTour } from "./tour/tourState";
 
 function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark className="size-8 shrink-0" />
-      <span className="text-lg font-bold tracking-tight text-white">
-        TrialShift <span className="text-gold">AI</span>
+      <LogoMark className="size-9 shrink-0" />
+      <span className="text-xl font-bold tracking-tight text-forest">
+        TrialShift <span className="text-teal-text">AI</span>
       </span>
     </span>
   );
 }
 
+/** Whether a NAV item is the current one. Methods is an anchor on Overview, so Overview is active only without it. */
+export function isNavActive(id: string, route: RouteId, anchor: string): boolean {
+  const methods = route === "overview" && isMethodsAnchor(anchor);
+  if (id === "methods") return methods;
+  if (id === "overview") return route === "overview" && !methods;
+  return id === route;
+}
+
 /**
  * Usage (AppShell): `<AppHeader route={route} />`
- * Full-bleed dark forest bar with the wordmark, a short tagline chip, four nav links (active link in gold with a
- * gold marker) and, below 768 px, an "Open menu" button that opens the "Sections (mobile)" navigation.
- * The desktop navigation is labelled "Sections". Escape closes the mobile menu; touch targets are 44 px.
+ * Ivory bar with the logo mark and wordmark and the five text items (Overview, Climate map, Trial planner,
+ * Yield benchmark, Methods). The active item is underlined and carries aria-current="page". Below 768 px a menu
+ * button (aria-expanded, aria-controls) opens the list: focus moves to the first item, Escape closes it and
+ * returns focus to the button, and leaving the header closes it. "Take a tour" sits in the phone menu.
  */
 export function AppHeader({ route }: { route: RouteId }) {
+  const anchor = useAnchor();
   const [menuOpen, setMenuOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
-  }, [route]);
+  }, [route, anchor]);
 
   useEffect(() => {
     if (!menuOpen) return;
+    menuRef.current?.querySelector<HTMLElement>("a, button")?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        buttonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
+  // Keyboard focus that leaves the header (Tab past the last item) closes the menu without moving focus.
+  const onBlur = (e: FocusEvent<HTMLElement>) => {
+    const next = e.relatedTarget as Node | null;
+    if (menuOpen && next && !e.currentTarget.contains(next)) setMenuOpen(false);
+  };
+
   const link =
-    "relative inline-flex min-h-11 items-center px-3.5 text-sm font-semibold no-underline transition-colors focus-visible:outline-3 focus-visible:outline-gold";
-
+    "relative inline-flex min-h-11 items-center border-b-2 px-0.5 text-[15px] font-semibold no-underline transition-colors focus-visible:outline-3 focus-visible:outline-gold-600";
   return (
-    <header className="on-dark sticky top-0 z-30 w-full border-b border-white/10 bg-forest shadow-[0_2px_10px_rgb(7_29_21/0.35)] [--tip-fg:#ffffff]">
-      <div className="shell flex h-16 items-center justify-between gap-4">
-        <div className="flex min-w-0 items-center gap-4">
-          <a href="#/overview" className="inline-flex min-h-11 items-center rounded-md no-underline focus-visible:outline-3 focus-visible:outline-gold" aria-label="TrialShift AI, home">
-            <Wordmark />
-          </a>
-          <span className="hidden items-center rounded-md border border-gold/60 px-2.5 py-1 text-xs font-semibold tracking-wide text-gold lg:inline-flex">
-            Climate-gap research for U.S. maize
-          </span>
-        </div>
-
-        <nav aria-label="Sections" className="hidden h-full items-stretch gap-1 md:flex">
-          {ROUTES.map((r) => {
-            const active = r.id === route;
+    <header
+      className="sticky top-0 z-30 w-full border-b border-border bg-ivory text-forest"
+      onBlur={onBlur}
+    >
+      <div className="shell flex min-h-16 items-center justify-between gap-4">
+        <a
+          href="#/overview"
+          className="inline-flex min-h-11 items-center rounded-md no-underline focus-visible:outline-3 focus-visible:outline-gold-600"
+          aria-label="TrialShift AI, home"
+        >
+          <Wordmark />
+        </a>
+        <nav aria-label="Sections" className="hidden items-center gap-7 md:flex">
+          {NAV.map((r) => {
+            const active = isNavActive(r.id, route, anchor);
             return (
               <a
                 key={r.id}
-                href={`#/${r.id}`}
+                href={r.href}
                 aria-current={active ? "page" : undefined}
                 data-tour={r.id === "planner" ? "planner" : undefined}
-                className={`${link} ${active ? "text-gold" : "text-on-dark hover:text-white"}`}
+                className={`${link} ${
+                  active ? "border-forest text-forest" : "border-transparent text-charcoal hover:text-teal-text"
+                }`}
               >
                 {r.label}
-                {active ? <span aria-hidden="true" className="absolute inset-x-3.5 bottom-0 h-[3px] bg-gold" /> : null}
               </a>
             );
           })}
         </nav>
-
         <button
+          ref={buttonRef}
           type="button"
-          className="inline-flex size-11 items-center justify-center rounded-md border border-white/30 text-white hover:bg-white/10 md:hidden"
+          className="inline-flex size-11 cursor-pointer items-center justify-center rounded-md border border-border bg-surface text-forest hover:bg-ivory-deep focus-visible:outline-3 focus-visible:outline-gold-600 md:hidden"
           data-tour="menu"
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
@@ -80,20 +104,24 @@ export function AppHeader({ route }: { route: RouteId }) {
           {menuOpen ? <IconClose className="size-5" /> : <IconMenu className="size-5" />}
         </button>
       </div>
-
       {menuOpen ? (
-        <nav id="mobile-menu" aria-label="Sections (mobile)" className="border-t border-white/10 bg-forest-deep md:hidden">
+        <nav
+          id="mobile-menu"
+          ref={menuRef}
+          aria-label="Sections (mobile)"
+          className="border-t border-border bg-ivory-deep md:hidden"
+        >
           <ul className="shell m-0 flex list-none flex-col py-2">
-            {ROUTES.map((r) => {
-              const active = r.id === route;
+            {NAV.map((r) => {
+              const active = isNavActive(r.id, route, anchor);
               return (
                 <li key={r.id}>
                   <a
-                    href={`#/${r.id}`}
+                    href={r.href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setMenuOpen(false)}
-                    className={`flex min-h-11 items-center border-l-4 px-3 text-base font-semibold no-underline ${
-                      active ? "border-gold text-gold" : "border-transparent text-on-dark hover:text-white"
+                    className={`flex min-h-11 items-center border-l-4 px-3 text-base font-semibold no-underline focus-visible:outline-3 focus-visible:outline-gold-600 ${
+                      active ? "border-forest text-forest" : "border-transparent text-charcoal hover:text-teal-text"
                     }`}
                   >
                     {r.label}
@@ -101,6 +129,19 @@ export function AppHeader({ route }: { route: RouteId }) {
                 </li>
               );
             })}
+            <li>
+              <button
+                type="button"
+                data-tour="take-tour"
+                onClick={() => {
+                  setMenuOpen(false);
+                  startTour();
+                }}
+                className="flex min-h-11 w-full cursor-pointer items-center border-l-4 border-transparent bg-transparent px-3 text-left text-base font-semibold text-charcoal hover:text-teal-text focus-visible:outline-3 focus-visible:outline-gold-600"
+              >
+                Take a tour
+              </button>
+            </li>
           </ul>
         </nav>
       ) : null}

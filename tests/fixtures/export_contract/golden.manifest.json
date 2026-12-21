@@ -1,0 +1,5 @@
+{
+  "run_id": "golden-run",
+  "scenario": "ssp245,ssp585",
+  "evidence_type": "SIMULATED"
+}

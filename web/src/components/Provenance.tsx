@@ -28,7 +28,7 @@ export function Provenance({
     <footer className="provenance">
       <p className="provenance-line">
         <EvidenceBadge manifest={manifest} /> <span className="muted">Export</span>{" "}
-        <code>{exportId}</code>
+        <code className="break-all">{exportId}</code>
       </p>
       <dl className="provenance-grid">
         <dt>Last run (generated_at)</dt>
@@ -37,7 +37,7 @@ export function Provenance({
         <dd>{manifest.source ?? "not stated"}</dd>
         <dt>Run ID</dt>
         <dd>
-          <code>{manifest.run_id}</code>
+          <code className="break-all">{manifest.run_id}</code>
         </dd>
         {manifest.units ? (
           <>

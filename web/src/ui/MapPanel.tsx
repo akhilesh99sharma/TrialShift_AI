@@ -12,6 +12,8 @@ import { useMapBackground, type Background } from "./map/background";
 import { formatProp, normalizeQuery, prettyKey } from "./map/format";
 import { boundsOfFeatures, LOWER_48, type Bounds } from "./map/geo";
 import { DEFAULT_RAMP, NODATA_FILL, NODATA_STROKE, NO_VALUE } from "./map/colours";
+import { scaleDomain } from "./map/scale";
+import { MapTable } from "./map/MapTable";
 
 export { DEFAULT_RAMP };
 
@@ -51,6 +53,10 @@ export interface MapPanelProps {
   scenarios?: MapScenario[];
   scenario?: string;
   onScenarioChange?: (id: string) => void;
+  /** Hide the built-in scenario picker when the page already offers one (labels in compare mode still come from `scenarios`). */
+  hideScenarioPicker?: boolean;
+  /** Below 640 px, show the map first and the controls under it, so the map is in the first viewport. */
+  controlsBelowMapOnMobile?: boolean;
   /** Property names. Defaults: "fips" and "name". */
   fipsKey?: string;
   nameKey?: string;
@@ -76,6 +82,11 @@ export interface MapPanelProps {
    * the true minimum and maximum and lists every bin edge.
    */
   scale?: "linear" | "quantile";
+  /**
+   * Values that set the colour scale (linear range and quantile bins) instead of this panel's own values. Two panels shown
+   * together pass the same array, the union of both maps' values, so equal colours mean equal values. The legend says the scale is shared.
+   */
+  scaleValues?: number[];
   /**
    * Draw every U.S. county as an outline (non-analysis counties filled near white) and the state borders from the
    * local exports, centre the first view on the lower 48 states and enable county search and the state selector.
@@ -113,7 +124,19 @@ export interface MapPanelProps {
   tooltipNote?: string;
   /** Put the legend and the county profile under the map (two columns from 768 px) instead of beside it. For maps in a narrow column. */
   stacked?: boolean;
+  /**
+   * For the "above threshold" measure (Req 22): the legend names within-cutoff close matches (0), above-cutoff counties (1) and
+   * counties where the two climate models disagree (the exported ensemble flag 0.5), and the map draws a hatch over the 0.5 counties.
+   * The values and counts come from the plotted exports; nothing is derived.
+   */
+  thresholdLegend?: boolean;
+  /** Set false where a ranked list beside the map already is its tabular alternative (the planner). Default true. */
+  tableAlt?: boolean;
 }
+/** Ensemble flag the export writes when exactly one of two climate models puts a county above the cutoff. */
+export const MODEL_DISAGREE = 0.5;
+const NEVER_FILTER = ["==", ["get", "__never__"], "__never__"];
+const HATCH_INK = "#14201b";
 
 /** Approved basemap: CARTO Positron, no API key (Decision_Log, Req 23.13). */
 const POSITRON_STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
@@ -239,9 +262,11 @@ function SvgShapes({
   quantile,
   fipsKey,
   selected,
+  hatch,
   onPick,
   onHover,
 }: {
+  hatch: boolean;
   shapes: Shapes;
   valueKey: string;
   min: number;
@@ -277,6 +302,11 @@ function SvgShapes({
       aria-label="County shapes on a plain background"
       onMouseLeave={() => onHover(null, 0, 0)}
     >
+      <defs>
+        <pattern id="svg-hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="1.2" stroke={HATCH_INK} strokeWidth="0.22" />
+        </pattern>
+      </defs>
       {paths.items.map((it, i) => {
         const v = numberOf(it.props[valueKey]);
         const fips = String(it.props[fipsKey] ?? i);
@@ -293,6 +323,13 @@ function SvgShapes({
           />
         );
       })}
+      {hatch
+        ? paths.items.map((it, i) =>
+            numberOf(it.props[valueKey]) === MODEL_DISAGREE ? (
+              <path key={`h${i}`} d={it.d} fill="url(#svg-hatch)" stroke="none" pointerEvents="none" />
+            ) : null,
+          )
+        : null}
     </svg>
   );
 }
@@ -344,6 +381,7 @@ interface GlMapProps {
   label: string;
   shapes: Shapes;
   fill: unknown;
+  hatchFilter: unknown;
   fipsKey: string;
   bg: Background | null;
   points?: Shapes | null;
@@ -480,6 +518,25 @@ function GlMap(props: GlMapProps) {
           { id: "county-fill", type: "fill", source: "counties", paint: { "fill-color": NO_VALUE, "fill-opacity": 1 } },
           firstSymbol,
         );
+        const hc = document.createElement("canvas");
+        hc.width = 8;
+        hc.height = 8;
+        const hx = hc.getContext("2d");
+        if (hx) {
+          hx.strokeStyle = HATCH_INK;
+          hx.lineWidth = 1.6;
+          hx.beginPath();
+          for (const o of [-8, 0, 8]) {
+            hx.moveTo(o, 8);
+            hx.lineTo(o + 8, 0);
+          }
+          hx.stroke();
+          map.addImage("hatch", hx.getImageData(0, 0, 8, 8), { pixelRatio: 1 });
+          map.addLayer(
+            { id: "disagree-hatch", type: "fill", source: "counties", filter: live.current.hatchFilter as never, paint: { "fill-pattern": "hatch", "fill-opacity": 1 } },
+            firstSymbol,
+          );
+        }
         map.addLayer(
           {
             id: "bg-line",
@@ -578,6 +635,11 @@ function GlMap(props: GlMapProps) {
     (map.getSource("counties") as GeoJSONSource | undefined)?.setData(shapes);
     map.setPaintProperty("county-fill", "fill-color", fill as never);
   }, [ready, shapes, fill]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !map.getLayer("disagree-hatch")) return;
+    map.setFilter("disagree-hatch", props.hatchFilter as never);
+  }, [ready, props.hatchFilter]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -797,6 +859,8 @@ export function MapPanel(props: MapPanelProps) {
     scenarios,
     scenario,
     onScenarioChange,
+  hideScenarioPicker,
+  controlsBelowMapOnMobile,
     fipsKey = "fips",
     nameKey = "name",
     points,
@@ -817,6 +881,8 @@ export function MapPanel(props: MapPanelProps) {
     controlsNote,
     mobileHeightClass,
     stacked = false,
+  thresholdLegend = false,
+  tableAlt = true,
   } = props;
   const legendBodyId = useId();
   const [legendOpen, setLegendOpen] = useState(false);
@@ -843,21 +909,17 @@ export function MapPanel(props: MapPanelProps) {
   const compareActive = compareOn && !!cmpShapes && mode !== "svg";
 
   const range = useMemo(() => {
-    let min = Infinity;
-    let max = -Infinity;
-    const values: number[] = [];
+    const own: number[] = [];
     const sets = [shapes, compareActive ? cmpShapes : null];
     for (const set of sets) {
       for (const f of set?.features ?? []) {
         const v = numberOf(f.properties?.[valueKey]);
         if (v !== null) {
-          values.push(v);
-          if (v < min) min = v;
-          if (v > max) max = v;
+          own.push(v);
         }
       }
     }
-    const any = Number.isFinite(min);
+    const { values, min, max, any } = scaleDomain(own, props.scaleValues);
     const quantile = any && scale === "quantile" && max > min ? quantileScale(values, min, max, ramp) : null;
     // Zero counts for the "0 = covered" legend swatch come from the main map's shapes; `anyZero` also looks at the comparison map.
     let zeros = 0;
@@ -868,13 +930,26 @@ export function MapPanel(props: MapPanelProps) {
       plotted++;
       if (v === 0) zeros++;
     }
-    const anyZero = values.some((v) => v === 0);
+    const anyZero = own.some((v) => v === 0);
     return { min, max, any, quantile, zeros, plotted, anyZero };
-  }, [shapes, cmpShapes, compareActive, valueKey, scale, ramp]);
+  }, [shapes, cmpShapes, compareActive, valueKey, scale, ramp, props.scaleValues]);
   const fill = useMemo(
     () => fillExpression(valueKey, range.min, range.max, ramp, range.quantile),
     [valueKey, range, ramp],
   );
+  const hatchFilter = useMemo(() => (thresholdLegend ? ["==", ["get", valueKey], MODEL_DISAGREE] : NEVER_FILTER), [thresholdLegend, valueKey]);
+  // Counts of the three above-threshold states, read from the plotted export (the 0.5 flag is written by the export, never inferred).
+  const tiers = useMemo(() => {
+    const t = { close: 0, above: 0, disagree: 0 };
+    if (!thresholdLegend) return t;
+    for (const f of shapes?.features ?? []) {
+      const v = numberOf(f.properties?.[valueKey]);
+      if (v === 0) t.close++;
+      else if (v === 1) t.above++;
+      else if (v === MODEL_DISAGREE) t.disagree++;
+    }
+    return t;
+  }, [shapes, valueKey, thresholdLegend]);
 
   const byFips = useMemo(() => {
     const m = new Map<string, ShapeProps>();
@@ -1179,6 +1254,7 @@ export function MapPanel(props: MapPanelProps) {
         label={lbl}
         shapes={sh}
         fill={fill}
+        hatchFilter={hatchFilter}
         fipsKey={fipsKey}
         bg={bg}
         points={points}
@@ -1211,7 +1287,7 @@ export function MapPanel(props: MapPanelProps) {
   return (
     <figure
       ref={figure}
-      className={full ? "fixed inset-0 z-[60] m-0 min-w-0 overflow-auto bg-surface p-3 sm:p-5" : "m-0 min-w-0"}
+      className={full ? "fixed inset-0 z-[60] m-0 min-w-0 overflow-auto bg-surface p-3 sm:p-5" : controlsBelowMapOnMobile ? "m-0 min-w-0 max-sm:flex max-sm:flex-col" : "m-0 min-w-0"}
       style={sheetPad > 0 ? { paddingBottom: sheetPad } : undefined}
       aria-label={label}
       data-bg-county-count={bg ? bg.counties.features.length : undefined}
@@ -1224,9 +1300,9 @@ export function MapPanel(props: MapPanelProps) {
         else if (sheetPad > 0 && (e.target as HTMLElement).getAttribute("aria-expanded") !== "true") clearSelection();
       }}
     >
-      <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-lg border border-border bg-ivory p-3" role="group" aria-label="Map controls">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          {scenarios && scenarios.length > 0 ? (
+      <div className={`mb-3 flex flex-wrap items-center gap-x-5 gap-y-3 rounded-lg border border-border bg-ivory p-3 ${controlsBelowMapOnMobile && !full ? "max-sm:order-2 max-sm:mb-0 max-sm:mt-3" : ""}`} role="group" aria-label="Map controls">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3" data-tour="scenario" data-tour-focus="map-controls">
+          {scenarios && scenarios.length > 0 && !hideScenarioPicker ? (
             <Segmented name={`scenario-${label}`} label="Scenario" term="scenario" items={scenarios} value={scenario} onChange={(id) => onScenarioChange?.(id)} />
           ) : null}
           {toolbarExtra}
@@ -1302,6 +1378,7 @@ export function MapPanel(props: MapPanelProps) {
                   max={range.max}
                   ramp={ramp}
                   quantile={range.quantile}
+                  hatch={!!thresholdLegend}
                   fipsKey={fipsKey}
                   selected={selected}
                   onPick={(p) => select(p, true)}
@@ -1426,6 +1503,34 @@ export function MapPanel(props: MapPanelProps) {
             ) : (
               <p className="mt-2 text-sm text-ink-500">No values to plot.</p>
             )}
+            {thresholdLegend && range.any ? (
+              <ul className="m-0 mt-2 grid list-none gap-1 p-0 text-xs text-ink-900" data-legend-thresholds>
+                <li className="flex items-center gap-2" data-legend-swatch="close">
+                  <span className="inline-block size-3 shrink-0 rounded-sm border border-ink-500" style={{ background: colorAt(0, range.min, range.max, ramp) }} />
+                  <span>
+                    <strong className="font-semibold">Within cutoff (close match)</strong>
+                    <span className="text-ink-500"> {tiers.close.toLocaleString("en-US")} counties, both models</span>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2" data-legend-swatch="above">
+                  <span className="inline-block size-3 shrink-0 rounded-sm border border-ink-500" style={{ background: colorAt(1, range.min, range.max, ramp) }} />
+                  <span>
+                    <strong className="font-semibold">Above cutoff</strong>
+                    <span className="text-ink-500"> {tiers.above.toLocaleString("en-US")} counties, both models</span>
+                  </span>
+                </li>
+                <li className="flex items-center gap-2" data-legend-swatch="disagree">
+                  <span
+                    className="inline-block size-3 shrink-0 rounded-sm border border-ink-500"
+                    style={{ background: `repeating-linear-gradient(45deg, ${HATCH_INK} 0 1.5px, ${colorAt(MODEL_DISAGREE, range.min, range.max, ramp)} 1.5px 4px)` }}
+                  />
+                  <span>
+                    <strong className="font-semibold">Models disagree (hatched)</strong>
+                    <span className="text-ink-500"> {tiers.disagree.toLocaleString("en-US")} counties, one of two climate models above cutoff</span>
+                  </span>
+                </li>
+              </ul>
+            ) : null}
             <div id={legendBodyId} className={legendOpen ? "" : `max-sm:hidden ${compactLegend ? "lg:hidden" : ""}`} data-legend-body>
               {range.any && range.quantile ? (
                 <>
@@ -1465,9 +1570,9 @@ export function MapPanel(props: MapPanelProps) {
                 </span>
               </p>
             ) : null}
-            {compareActive ? (
+            {compareActive || props.scaleValues ? (
               <p className="mb-0 mt-3 text-xs text-ink-500">
-                Both maps use this one scale, so colours can be compared directly. The legend range covers both scenarios.
+                This one scale runs from {formatValue(range.min)} to {formatValue(range.max)} across every scenario, so the same value has the same colour on every map.
               </p>
             ) : null}
             </div>
@@ -1607,7 +1712,12 @@ export function MapPanel(props: MapPanelProps) {
         </aside>
       </div>
 
-      <figcaption className="mt-3 text-xs leading-relaxed text-ink-500">
+      {tableAlt && shapes ? (
+        <div className={controlsBelowMapOnMobile && !full ? "max-sm:order-3" : ""}>
+          <MapTable shapes={shapes} valueKey={valueKey} fipsKey={fipsKey} nameKey={nameKey} valueLabel={valueLabel} unit={unit} formatValue={formatValue} scenarioLabel={scenarioLabel} />
+        </div>
+      ) : null}
+      <figcaption className={`mt-3 text-xs leading-relaxed text-ink-500 ${controlsBelowMapOnMobile && !full ? "max-sm:order-3" : ""}`}>
         <span className="sm:hidden">On a phone the map opens on the central states: drag to see the rest, or use Reset view and the state selector. </span>
         Drag to pan. Use the + and - buttons or scroll to zoom. With the map focused, arrow keys pan and + and - zoom. The county search and the state selector reach any county by keyboard.
         <br />

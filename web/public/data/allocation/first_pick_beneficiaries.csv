@@ -1,0 +1,11 @@
+run_id,pathway,plan_cost,plan_budget,step,region_id,target_region_id,target_name,target_state,weighted_reduction,share_of_pick_gain,base_distance,new_distance,n_targets_improved
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp245,unit,1.0,1,18157,17183,Vermilion County,IL,0.001413,0.032783,0.58304,0.167154,150
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp245,unit,1.0,1,18157,17019,Champaign County,IL,0.001393,0.03231,0.539265,0.22314,150
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp245,unit,1.0,1,18157,17075,Iroquois County,IL,0.001376,0.031932,0.425299,0.149457,150
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp245,unit,1.0,1,18157,17073,Henry County,IL,0.001331,0.030871,0.477068,0.100735,150
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp245,unit,1.0,1,18157,17095,Knox County,IL,0.001251,0.029014,0.529025,0.046464,150
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp585,unit,1.0,1,18017,17011,Bureau County,IL,0.002114,0.042182,0.542715,0.055163,155
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp585,unit,1.0,1,18017,17075,Iroquois County,IL,0.00209,0.041709,0.545505,0.126575,155
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp585,unit,1.0,1,18017,17195,Whiteside County,IL,0.001449,0.028911,0.560239,0.128383,155
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp585,unit,1.0,1,18017,17099,LaSalle County,IL,0.001444,0.028805,0.537823,0.229671,155
+3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty,ssp585,unit,1.0,1,18017,17091,Kankakee County,IL,0.001321,0.026368,0.56101,0.084146,155

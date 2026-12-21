@@ -1,5 +1,19 @@
 import { getImage, imageAlt, imageSrc, imageSrcSet, IMAGE_SIZES, type ImageId } from "./images";
-import type { ImageSpec } from "./PhotoBanner";
+/**
+ * The image shape an image carries (used by `Picture`). It matches an entry of `web/public/img/credits.json` once the
+ * image pipeline (task 18.1) lands; pages pass `{src, srcSet, alt, credit}` directly.
+ * Use `alt=""` for a purely decorative photograph.
+ */
+export interface ImageSpec {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  alt: string;
+  /** Short credit line, for example "Author, licence". Shown as a small caption chip. */
+  credit?: string;
+  width?: number;
+  height?: number;
+}
 
 /** Short credit line for an image, for example "Erwin Cole, USDA Natural Resources Conservation Service". */
 export function imageCredit(id: ImageId): string {
@@ -7,7 +21,7 @@ export function imageCredit(id: ImageId): string {
   return c.note ? `${c.author}. ${c.note}` : c.author;
 }
 
-/** An `ImageSpec` (for `PhotoBanner`) for a manifest image: srcset, intrinsic size, alt and credit. */
+/** An `ImageSpec` (for hero images) for a manifest image: srcset, intrinsic size, alt and credit. */
 export function imageSpecOf(id: ImageId, sizes: string = IMAGE_SIZES): ImageSpec {
   const meta = getImage(id);
   return {

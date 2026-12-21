@@ -43,7 +43,7 @@ export function Choice({
               onChange={() => onChange(o.value)}
               className="peer sr-only"
             />
-            <span className="block border-b-[3px] border-transparent px-4 py-2 text-center text-sm font-semibold text-ink-700 transition-colors peer-not-checked:hover:bg-forest-100 peer-checked:border-gold peer-checked:bg-forest peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:-outline-offset-3 peer-focus-visible:outline-gold-600">
+            <span className="block border-b-[3px] border-transparent px-4 py-2 text-center [overflow-wrap:anywhere] text-sm font-semibold text-ink-700 transition-colors peer-not-checked:hover:bg-forest-100 peer-checked:border-gold peer-checked:bg-forest peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:-outline-offset-3 peer-focus-visible:outline-gold-600">
               {o.label}
             </span>
           </label>

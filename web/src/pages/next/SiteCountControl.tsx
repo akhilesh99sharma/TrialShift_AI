@@ -49,7 +49,7 @@ export function SiteCountControl({
         </div>
       </div>
       <p className="mb-0 mt-1.5 text-xs text-ink-500">
-        Every site counts the same. Only the precomputed counts can be chosen.
+        Only the precomputed counts can be chosen.
       </p>
     </div>
   );

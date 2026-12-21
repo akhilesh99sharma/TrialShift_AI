@@ -1,0 +1,14 @@
+{
+  "mode": "count",
+  "key_cols": ["pathway", "cost_assumption", "budget", "strategy"],
+  "declared_pathways": ["ssp245", "ssp585"],
+  "declared_costs": ["unit"],
+  "cases": [
+    {"file": "golden.csv", "accept": true},
+    {"file": "duplicate_key.csv", "accept": false, "mentions": ["ssp245", "greedy"]},
+    {"file": "bad_run.csv", "accept": false, "mentions": ["other-run"]},
+    {"file": "bad_pathway.csv", "accept": false, "mentions": ["ssp126"]},
+    {"file": "bad_cost.csv", "accept": false, "mentions": ["mega"]},
+    {"file": "bad_mode.csv", "accept": false, "mentions": ["budget"]}
+  ]
+}

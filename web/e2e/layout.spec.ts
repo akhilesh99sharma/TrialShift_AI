@@ -1,10 +1,10 @@
 import { expect, open, openView, PLANNER_TAB_IDS, test, wide } from "./helpers";
 import type { Locator, Page } from "@playwright/test";
 
-// Req 27.4 to 27.8 (M5f, task 24.2): the phone map fits its frame, the county profile is balanced with the map,
-// Overview and Variety Prediction stay short, and wide tables become stacked cards on a phone.
-
-const MAX_PAGE_HEIGHT = 4000;
+// Req 27.4 to 27.8 (M5f, task 24.2): the phone map fits its frame, the county profile is balanced with the map and wide tables
+// become stacked cards on a phone. Phase 2 (task 15.6, D-039): the page-height limits are replaced by Requirement 20 (the landing
+// is at most about two phone screens) and by a check that each number has one primary presentation on the tools.
+const MAX_LANDING_PHONE_HEIGHT = 1800;
 const MAX_BAND = 0.05;
 
 const isPhone = (page: Page) => (page.viewportSize()?.width ?? 1280) <= 640;
@@ -72,8 +72,9 @@ test.describe("phone map fit (Req 27.4)", () => {
     expect(b.bottom, "empty band below").toBeLessThanOrEqual(MAX_BAND);
   });
 
-  test("the Overview preview and the Planner maps fill their frames the same way", async ({ page }) => {
-    for (const [route, view] of [["overview", null], ["planner", "ranked"]] as const) {
+  test("the Planner map fills its frame the same way", async ({ page }) => {
+    // The landing has no preview map (Requirement 14), so only the Planner map is compared with the Climate map.
+    for (const [route, view] of [["planner", "ranked"]] as const) {
       await openView(page, route, view);
       const fig = page.locator("figure[data-bg-county-count]").first();
       await mapSettled(page, fig);
@@ -159,28 +160,82 @@ test.describe("county profile beside the map (Req 27.5)", () => {
   });
 });
 
-test.describe("page length at 1440 px (Req 27.6)", () => {
-  for (const id of ["overview", "prediction"] as const) {
-    test(`${id} is at most ${MAX_PAGE_HEIGHT} px tall`, async ({ page }, info) => {
-      test.skip(info.project.name !== "desktop-1280", "measured once, at 1440 px");
-      await wide(page, 1440, 900);
-      await open(page, id);
-      await page.waitForTimeout(1200); // charts, maps and lazy images settle
-      await page.evaluate(async () => {
-        for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
-          window.scrollTo(0, y);
-          await new Promise((r) => setTimeout(r, 40));
-        }
-        window.scrollTo(0, 0);
-      });
-      await page.waitForTimeout(600);
-      const h = await page.evaluate(() => document.documentElement.scrollHeight);
-      console.log(`${id} at 1440: ${h}px (limit ${MAX_PAGE_HEIGHT})`);
-      expect(h, `${id} is ${h}px tall`).toBeLessThanOrEqual(MAX_PAGE_HEIGHT);
-    });
-  }
+test.describe("page length and primary presentations (Requirements 20 and 22, replaces the skipped D-039 height tests)", () => {
+  test("the landing is at most about two phone screens (1,800 px) tall at 390 px", async ({ browser, baseURL }, info) => {
+    test.skip(info.project.name !== "desktop-1280", "the viewport is set here, so one project is enough");
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const page = await context.newPage();
+    await page.goto(`${baseURL}/#/overview`);
+    await expect(page.locator("#page-title")).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(600); // the photograph settles
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    console.log(`landing at 390: ${h}px (limit ${MAX_LANDING_PHONE_HEIGHT})`);
+    await context.close();
+    expect(h, `the landing is ${h}px tall`).toBeLessThanOrEqual(MAX_LANDING_PHONE_HEIGHT);
+  });
+  test("the Climate map shows the map before the first scroll at 390 x 850 (Requirement 20.2)", async ({ browser, baseURL }, info) => {
+    test.skip(info.project.name !== "desktop-1280", "the viewport is set here, so one project is enough");
+    const context = await browser.newContext({ viewport: { width: 390, height: 850 } });
+    const page = await context.newPage();
+    await page.goto(`${baseURL}/#/map`);
+    await expect(page.locator("#page-title")).toBeVisible();
+    await expect(page.locator("#county-map [data-map-canvas]").first()).toBeVisible();
+    const box = (await page.locator("#county-map [data-map-canvas]").first().boundingBox())!;
+    await context.close();
+    // The map frame starts inside the first screen with at least 200 px of it in view, without scrolling.
+    expect(box.y, "map top").toBeLessThan(850 - 200);
+  });
+  test("Planner: one control set, no KPI grid, and each plan number has one primary presentation", async ({ page }) => {
+    await open(page, "planner");
+    // One shared pathway selector, one budget control, one cost note (Requirement 22.5), and none repeated inside the map.
+    await expect(page.getByRole("group", { name: /Climate pathway/ })).toHaveCount(1);
+    await expect(page.getByRole("slider", { name: /Budget/ })).toHaveCount(1);
+    await expect(page.locator("#selection-map").getByRole("group", { name: /pathway|scenario/i })).toHaveCount(0);
+    // The primary view has no KPI cards: KPI cards live only inside the optional sections, which are closed.
+    await expect(page.locator("main article")).toHaveCount(0);
+    // One comparison on one scale, one spend sentence, one reduction sentence.
+    await expect(page.locator('[data-plan-view="cards"]')).toHaveCount(1);
+    await expect(page.locator('[data-plan-view="cards"] li[data-compare]')).toHaveCount(4);
+    await expect(page.locator("p", { hasText: "hypothetical budget units selects" })).toHaveCount(1);
+    await expect(page.locator("p[data-plan-key]")).toHaveCount(1);
+    // The greedy share is written once as a figure, in its comparison row.
+    const greedy = (await page.locator('[data-compare="Greedy plan"]').innerText()).match(/\d+(\.\d+)?%/)![0];
+    await expect(page.locator('[data-plan-view="cards"] li', { hasText: greedy }).filter({ hasText: "Greedy plan" })).toHaveCount(1);
+    // Map, ranked list and download are views of one plan (Requirement 22.7).
+    for (const v of ["map", "table", "download"]) await expect(page.locator(`[data-plan-view="${v}"]`).first()).toBeAttached();
+  });
+  test("Climate map: one scenario control, one active-share sentence, no KPI grid, one county profile", async ({ page }) => {
+    await open(page, "map");
+    await expect(page.getByRole("group", { name: "Scenario", exact: true })).toHaveCount(1);
+    await expect(page.getByTestId("active-share")).toHaveCount(1);
+    await expect(page.locator("main article")).toHaveCount(0);
+    await expect(page.locator("#county-map [data-county-profile]")).toHaveCount(1);
+    // The metric switch, top-ten table and scenario charts sit behind explicit actions (Requirement 22.4).
+    await expect(page.getByRole("group", { name: "Metric" })).toHaveCount(0);
+    await expect(page.locator("#top-counties")).toHaveCount(0);
+    await expect(page.locator("#scenario-comparison")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Top 10 counties by/ })).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByRole("button", { name: /^Detailed scenario charts/ })).toHaveAttribute("aria-expanded", "false");
+  });
+  test("Benchmark: one MAE table for the main result, one scored-sample line, and the leaderboard is not repeated as a card grid", async ({ page }) => {
+    await open(page, "prediction");
+    await expect(page.getByRole("group", { name: "Task", exact: true })).toHaveCount(1);
+    await expect(page.getByTestId("main-result")).toHaveCount(1);
+    await expect(page.getByTestId("scored-sample")).toHaveCount(1);
+    await expect(page.locator("main article")).toHaveCount(0);
+    // Each of the three error values is written once, in the main-result table.
+    const values = await page.getByTestId("main-result").locator("tbody tr td:nth-child(2)").allInnerTexts();
+    expect(values.length).toBe(3);
+    // Ranking, uncertainty, extra metrics and ablations sit under "Explore the analysis", closed by default (Requirement 22.10).
+    await expect(page.getByRole("heading", { level: 2, name: "Explore the analysis" })).toBeVisible();
+    for (const id of ["explore-leaderboard", "uncertainty", "ranking-band", "explore-failures", "explore-checks"]) {
+      expect(await page.locator(`#${id}`).evaluate((d) => (d as HTMLDetailsElement).open), `${id} starts closed`).toBe(false);
+    }
+    // The stacked card list belongs to the tables inside the disclosures (a phone alternative to those tables), never to the main result.
+    expect(await page.locator("[data-stacked-list]").evaluateAll((els) => els.filter((e) => !e.closest("#explore-leaderboard, #uncertainty, #ranking-band")).length)).toBe(0);
+  });
 });
-
 /** Every element that scrolls sideways inside the page, apart from the tab list that is meant to. */
 async function sidewaysScrollers(page: Page): Promise<string[]> {
   return page.evaluate(() =>
@@ -202,7 +257,9 @@ test.describe("tables as stacked cards on a phone (Req 27.7)", () => {
 
   test("the leaderboard is a list of cards with every column value and no sideways scroll", async ({ page }) => {
     await open(page, "prediction");
-    const board = page.locator("#model-leaderboard");
+    // The leaderboard sits under "Explore the analysis", closed by default.
+    await page.locator("#explore-leaderboard summary").first().click();
+    const board = page.locator("#explore-leaderboard");
     const list = board.locator('[data-stacked-list][aria-label^="Leaderboard"]');
     const cards = list.locator("[data-stacked-card]");
     const n = await cards.count();
@@ -252,10 +309,11 @@ test.describe("tables as stacked cards on a phone (Req 27.7)", () => {
 test("from 768 px the leaderboard keeps its accessible table", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-1280", "desktop only");
   await open(page, "prediction");
-  const table = page.locator("#model-leaderboard table:visible").last();
+  await page.locator("#explore-leaderboard summary").first().click();
+  const table = page.locator("#explore-leaderboard table:visible").last();
   await expect(table).toBeVisible();
   await expect(table.locator("caption")).toContainText("Leaderboard");
   await expect(table.locator("thead th[scope=col]").first()).toHaveText("Rank");
   expect(await table.locator("tbody th[scope=row]").count()).toBeGreaterThan(0);
-  await expect(page.locator("#model-leaderboard [data-stacked-list]").first()).toBeHidden();
+  await expect(page.locator("#explore-leaderboard [data-stacked-list]").first()).toBeHidden();
 });

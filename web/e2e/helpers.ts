@@ -7,9 +7,9 @@ export { expect, num, fmt, distinct };
 // Four pages (Req 25.3). `label` is the text of the header link.
 export const ROUTES = [
   { id: "overview", label: "Overview" },
-  { id: "map", label: "Climate Gap Map" },
-  { id: "prediction", label: "Variety Prediction" },
-  { id: "planner", label: "Trial Planner" },
+  { id: "map", label: "Climate map" },
+  { id: "prediction", label: "Yield benchmark" },
+  { id: "planner", label: "Trial planner" },
 ] as const;
 
 /** Old five-page hashes and the hash each one must become (Req 25.3). */
@@ -39,24 +39,10 @@ export interface Problems {
  * A test that needs the basemap to fail adds `page.route(CARTO, (r) => r.abort())`, which wins over the stub.
  */
 export const TOUR_KEY = "trialshift.tour.v1";
-export const test = base.extend<{ problems: Problems; tourSeen: boolean }>({
-  /**
-   * The guided tour (task 26.4) opens on a first visit. The auto-use fixture below stores "done" under the tour key
-   * before every page load, so existing checks and visual baselines never see it. A test that needs a first visit uses
-   * `test.use({ tourSeen: false })`.
-   */
-  tourSeen: [true, { option: true }],
+export const test = base.extend<{ problems: Problems }>({
+  // The Tour never opens by itself, so the default run stores nothing under the tour key.
   problems: [
-    async ({ page, context, baseURL, tourSeen }, use) => {
-      if (tourSeen) {
-        await context.addInitScript((key) => {
-          try {
-            window.localStorage.setItem(key, "done");
-          } catch {
-            /* storage unavailable */
-          }
-        }, TOUR_KEY);
-      }
+    async ({ page, context, baseURL }, use) => {
       const p: Problems = { console: [], page: [], http: [], external: [], allowed: [], stub: { style: 0, tiles: 0 } };
       const origin = new URL(baseURL as string).origin;
       // Registered first, so it is consulted last: whatever the stub does not answer and is not local is a violation.
@@ -172,44 +158,68 @@ export async function kpiValue(scope: Page | Locator, label: RegExp | string): P
   return (await c.locator("span.tabular-nums").first().innerText()).trim();
 }
 
+/** Open the "Advanced: compare cost assumptions" disclosure (Requirement 4.8) if it is closed. */
+export async function openCostAdvanced(page: Page | Locator): Promise<void> {
+  const d = page.locator("details").filter({ hasText: "Advanced: compare cost assumptions" }).first();
+  if ((await d.getAttribute("open")) === null) await d.getByText("Advanced: compare cost assumptions").click();
+}
+/** Scenario labels of the Climate map (Requirement 21): the reader's words, never the raw codes. */
+export const SCENARIO_LABEL = {
+  observed: "Historical",
+  ssp245: "Intermediate emissions (SSP2-4.5)",
+  ssp585: "Very high emissions (SSP5-8.5)",
+} as const;
+/** Open the "Colour by" disclosure of the Climate map (it holds the Metric switch) if it is closed. */
+export async function openMetricSwitch(page: Page): Promise<void> {
+  const button = page.getByRole("button", { name: /^Colour by:/ });
+  if ((await button.getAttribute("aria-expanded")) === "false") await button.click();
+  await expect(page.getByRole("group", { name: "Metric" })).toBeVisible();
+}
 /** Choose a radio option inside a labelled group (the visible label text is clicked, as a user would). */
 export async function pick(page: Page | Locator, group: string | RegExp, option: string | RegExp): Promise<void> {
+  if (String(group).includes("Cost assumption")) await openCostAdvanced(page);
+  if (group === "Metric") await openMetricSwitch(page as Page);
   const g = page.getByRole("group", typeof group === "string" ? { name: group, exact: true } : { name: group });
   await g.getByText(option, { exact: typeof option === "string" }).first().click();
 }
-
 /** Switch the viewport for one test (the 1440 checks run inside the 1280 project). */
 export async function wide(page: Page, width = 1440, height = 900): Promise<void> {
   await page.setViewportSize({ width, height });
 }
-
-/** Trial Planner section tabs (tasks 22.1 and 22.3): the tab labels, in order. */
-export const PLANNER_TABS = ["Ranked locations", "Coverage gain", "Cost what-if", "Past seasons", "Table and download"] as const;
-/** Select a Planner tab by clicking it, as a user would, and wait for its panel. */
-export async function plannerTab(page: Page, name: (typeof PLANNER_TABS)[number]): Promise<void> {
-  await page.getByRole("tab", { name, exact: true }).click();
-  await expect(page.getByRole("tabpanel", { name })).toBeVisible();
+/**
+ * Trial Planner sections (Requirement 22). "ranked" is the plan itself; the other four are optional `<details>` sections
+ * that mount their content when opened, and `?tab=<id>` opens the matching one.
+ */
+export const PLANNER_SECTIONS = {
+  ranked: { details: null, inner: "#selected", title: "Selected counties" },
+  coverage: { details: "#opt-coverage", inner: "#coverage", title: "Alternative strategies" },
+  costs: { details: "#opt-costs", inner: "#assumptions", title: "Cost assumptions and marginal gains" },
+  past: { details: "#opt-past", inner: "#retrospective", title: "Past-season validation" },
+  table: { details: "#opt-table", inner: "#candidates", title: "All candidate counties" },
+} as const;
+export type PlannerSectionId = keyof typeof PLANNER_SECTIONS;
+/** The Planner section ids used in `?tab=`. */
+export const PLANNER_TAB_IDS = ["ranked", "coverage", "costs", "past", "table"] as const;
+/** Open a Planner section by clicking its summary, as a user would, and wait for its content. */
+export async function plannerTab(page: Page, id: PlannerSectionId): Promise<void> {
+  const s = PLANNER_SECTIONS[id];
+  if (s.details) {
+    const d = page.locator(s.details);
+    if ((await d.getAttribute("open")) === null) await d.locator("summary").first().click();
+  }
+  await expect(page.locator(s.inner).first()).toBeVisible();
   await expect(page.getByRole("status").filter({ hasText: /^Loading/ })).toHaveCount(0);
 }
-/** The Planner tab ids used in `?tab=`. */
-export const PLANNER_TAB_IDS = ["ranked", "coverage", "costs", "past", "table"] as const;
-/** The views of a route that a per-page check has to cover: one per Planner tab, a single view for the other pages. */
+/** The views of a route that a per-page check has to cover: one per Planner section, a single view for the other pages. */
 export function views(routeId: string): (string | null)[] {
   return routeId === "planner" ? [...PLANNER_TAB_IDS] : [null];
 }
-/** Open a route, on a given Planner tab through the deep link `?tab=`. */
+/** Open a route, on a given Planner section through the deep link `?tab=`. */
 export async function openView(page: Page, routeId: string, view: string | null): Promise<void> {
   await page.goto(`/#/${routeId}${view ? `?tab=${view}` : ""}`);
   await ready(page);
 }
-
-/**
- * Open the optional "What if costs differ?" view of the Trial Planner (cost multipliers and budget slider, all
- * hypothetical). It is closed by default, so tests of the old controls call this first.
- */
+/** The cost and budget controls are always shown (task 5.4), so there is nothing to open. */
 export async function openWhatIf(page: Page): Promise<void> {
-  const toggle = page.getByRole("button", { name: /^What if costs differ\?/ });
-  if ((await toggle.getAttribute("aria-expanded")) !== "true") await toggle.click();
-  await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(page.getByRole("slider", { name: /Budget/ })).toBeVisible();
 }

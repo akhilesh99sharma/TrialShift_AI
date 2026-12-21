@@ -19,8 +19,8 @@ test("map: quantile legend lists bin edges that run from the true minimum to the
 
 test("planner: the publication figure sits in a collapsed section, is full width and links to full size", async ({ page }) => {
   await open(page, "planner");
-  await plannerTab(page, "Past seasons");
-  const section = page.locator("details", { hasText: "Show the figure" });
+  await plannerTab(page, "past");
+  const section = page.locator("#opt-past details", { hasText: "Show the figure" });
   await expect(section).toHaveCount(1);
   expect(await section.evaluate((d) => (d as HTMLDetailsElement).open)).toBe(false);
   await section.locator("summary").click();
@@ -32,7 +32,10 @@ test("planner: the publication figure sits in a collapsed section, is full width
   await expect(section.locator("a[target=_blank]").first()).toHaveAttribute("rel", /noopener/);
 });
 
-test("KPI card labels fit in two lines on every page", async ({ page }) => {
+// Phase 2 removed the KPI grids from the landing, map, benchmark and the planner's primary view. KPI cards remain only inside
+// the planner's optional sections (all candidate counties, past-season validation), so the two-line label check applies
+// wherever a card is shown and requires cards in those two sections.
+test("KPI card labels fit in two lines wherever a KPI card is shown", async ({ page }) => {
   for (const [id, view] of ["overview", "map", "prediction", "planner"].flatMap((r) => views(r).map((v) => [r, v] as const))) {
     await openView(page, id, view);
     const lines = await page.locator("article h3").evaluateAll((hs) =>
@@ -43,11 +46,10 @@ test("KPI card labels fit in two lines on every page", async ({ page }) => {
           return { text: (h.querySelector("span")?.textContent ?? "").slice(0, 40), n: Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)) };
         }),
     );
-    expect(lines.length, `${id} ${view ?? ""} has KPI cards`).toBeGreaterThan(0);
+    if (id === "planner" && (view === "table" || view === "past")) expect(lines.length, `${id} ${view} has KPI cards`).toBeGreaterThan(0);
     for (const l of lines) expect(l.n, `${id} ${view ?? ""}: "${l.text}" wraps to ${l.n} lines`).toBeLessThanOrEqual(2);
   }
 });
-
 test("the evidence badge appears once on each KPI card and each How we know point", async ({ page }) => {
   for (const [id, view] of ["overview", "map", "prediction", "planner"].flatMap((r) => views(r).map((v) => [r, v] as const))) {
     await openView(page, id, view);

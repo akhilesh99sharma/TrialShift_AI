@@ -1,0 +1,3 @@
+run_id,mode,pathway,cost_assumption,budget,strategy,coverage
+golden-run,count,ssp245,unit,5,greedy,0.4
+golden-run,budget,ssp245,unit,5,random,0.2

@@ -54,11 +54,15 @@ Specification as designed. The choices that were fixed during M0 and M1 are in t
 - Sensitivity: threshold, covariate composition, weighting, climate models and scenarios; uncertainty range across scenarios.
 - PCA or clustering only as explanatory visualization.
 
+## Time horizon of the allocation
+
+**Time horizon.** The Trial Planner is a simulation of a 2041-2060 network. Each candidate county is represented by its projected mid-century climate. The result is not a recommendation for next-season field placement.
+
 ## Objective 1 covariates: monthly-approximation GDD (task 6.1, approved 2026-11-30)
 - Covariate_Set: `tmax_mean`, `tmin_mean`, `precip_total`, `gdd_monthly_approx`. Solar radiation and VPD are dropped for all groups (no LOCA2 counterpart). Extreme heat days and dry spells are out of scope (they need daily LOCA2 data, over 100 GB).
 - One function (`features.covariates.compute`) handles trial location-years, historical regions and projected regions. Input is a monthly table; daily Daymet is first aggregated to monthly (`daily_to_monthly`: mean tmax and tmin, summed precipitation), and LOCA2 monthly files are used directly, so all groups share identical logic.
 - Formula: for each month overlapping the Season_Window, `GDD_m = d_m * max(0, min(Tmean_m, 30) - 10)` with `Tmean_m = (tmax_mean_m + tmin_mean_m) / 2` (degC), `d_m` the number of window days in that month; GDD is the sum over months. Season temperatures are day-weighted means; precipitation is the monthly total prorated by covered days.
-- Limitation: the monthly mean is not clipped day by day at the 10 and 30 degC thresholds, so by Jensen's inequality this underestimates daily-method GDD. The bias is shared by all groups and is not removed.
+- Limitation: the monthly mean is not clipped day by day at the 10 and 30 degC thresholds, so by Jensen's inequality this underestimates daily-method GDD. The bias is not removed and is not shared equally by all groups: the 30 degC cap binds mainly in hot months and in hot and projected counties, so the bias can differ between trial location-years, historical counties and projected counties. Its direction is uncertain, because the floor at 10 degC (convex, biases low) and the cap (concave, biases high) act in opposite directions; it does not always underestimate.
 - Seasonal precipitation is not soil water status.
 - Daymet uses a 365-day calendar (Dec 31 is dropped in leap years); dates are rebuilt from `yday`, so late-December days fall in the correct month.
 - Windows lacking any overlapped month, or with null values, are excluded to `coverage_exclusions.csv` with a reason. No imputation.
@@ -105,6 +109,7 @@ Planned:
 - Objective: weighted Coverage_Distance reduction over targets weighted by mean 1995-2014 NASS corn production. Greedy gain per cost with lexicographic tie-break. Hypothetical costs 1, 2, 4 (state-stratum multiplier 1.5 for states with no G2F location), budgets 5, 10, 20, 40.
 - Matched baselines (same costs, pool, constraints, budget; fairness checked in 24 of 24 cells): stratified by state, random over 100 seeds (mean, 5th and 95th percentile), coverage-only (unweighted targets).
 - Retrospective validation: Selection_Panel years 2014-2021, Evaluation_Panel year 2023, 2022 unused; disjoint on genotype, site and year; `genomic_ridge` fitted on the selected site-years and scored on the Evaluation_Panel (MAE, RMSE, within-environment Spearman, climate coverage). Evidence label SIMULATED.
+- Equal-cost experiment (revision): every site has unit cost 1; each comparator (greedy, stratified, coverage-only, random) selects exactly k distinct sites, with k = 1, 2, 5, 10, 20, 40; the random comparator uses at least 100 seeded draws. Checks and results are in outputs/revision/<run_id>/allocation/equal_cost_checks.json (invariants only here; no result numbers quoted).
 - Not executed: genotype-aware extension (OPTIONAL), integer optimization.
 - Results and caveats: `docs/milestones/M3.md`.
 

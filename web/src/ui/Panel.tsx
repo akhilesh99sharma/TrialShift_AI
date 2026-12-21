@@ -10,6 +10,7 @@ import { InfoTip } from "./InfoTip";
  */
 export function Panel({
   id,
+  tour,
   title,
   term,
   icon,
@@ -22,6 +23,8 @@ export function Panel({
   children,
 }: {
   id?: string;
+  /** Value of the `data-tour` hook a Tour step can target. */
+  tour?: string;
   title: string;
   term?: GlossaryKey;
   icon?: ReactNode;
@@ -38,6 +41,7 @@ export function Panel({
   return (
     <section
       id={id}
+      data-tour={tour}
       aria-labelledby={headingId}
       className={`min-w-0 scroll-mt-20 overflow-hidden rounded-[10px] border border-border bg-surface shadow-card ${className}`}
     >

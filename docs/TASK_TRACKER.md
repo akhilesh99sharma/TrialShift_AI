@@ -155,3 +155,95 @@ None recorded. Items blocked by a pending Decision_Gate are marked "blocked (gat
 | T-910 | Update checks, visual baselines and docs, M5g (task 26.5, Req 28.13, 28.14) | OPTIONAL | M5 | done locally; full `npm run check` 439 passed, 49 skipped, 0 failed (5.3 min, SHOWCASE_PORT=4190), `pytest -q` 673 passed, eight visual baselines reviewed, regenerated and stable over two runs, Overview 3,995 px and every Planner tab at most 3,500 px at 1440 px; no flaky test seen; README, `docs/milestones/M5.md` (M5g) and `docs/showcase_methods.md` updated; Planner count-view data gaps (equal spread, coverage only, random picks) documented; no new external host, no dollar or ROI text; nothing pushed, committed or deployed |
 | T-911 | Checkpoint, M5g complete (task 27) | OPTIONAL | M5 | done locally; `npx tsc --noEmit` clean, full `npm run check` 439 passed, 49 skipped, 0 failed (9.8 min wall clock, SHOWCASE_PORT=4190), `npm run test:visual` 8 passed, `pytest -q` 673 passed, 1 warning (3.5 min); Overview 3,995 px and every Planner tab at most 3,493 px at 1440 px; guided tour closed in the default run; `web/dist` fresh; `web/public/data` holds `county_climate_profile.csv` and `county_production.csv` with manifests and no record-level G2F file; no remote, no commits, no deploy config; nothing pushed, committed or deployed |
 | T-912 | Public GitHub Pages release prepared | OPTIONAL | M5 | done locally; .gitignore excludes outputs/, docs/source/, data/; .github/workflows/deploy.yml added (Node 22, npm ci, npm run build, deploy-pages); README status updated; one local commit on main; no remote added, nothing pushed |
+
+## trialshift-revision
+
+| id | work item | classification | phase | status |
+|----|-----------|----------------|-------|--------|
+| R-001 | Backup of docs/TASK_TRACKER.md and docs/decision_log.md written to E:\TrialShift_AI_backups\revision-20261220T174534317160Z | REQUIRED | P1 | completed 2026-12-20 (task 1.1) |
+| R-002 | Task 1.1: Implement the append-only tracker and decision-log helper and take the backup | REQUIRED | P1 | completed 2026-12-20 |
+| R-003 | Task 1.2: Test the helper on temporary copies | REQUIRED | P1 | completed 2026-12-20 |
+| R-004 | Task 1.4: Implement `RevisionRun` and `OriginalsGuard` | REQUIRED | P1 | completed 2026-12-20 |
+| R-005 | Task 2.1: Implement `tourReducer` and safe storage, remove the auto-start | REQUIRED | P1 | completed 2026-12-20 |
+| R-006 | Task 3.1: Add the unit-test config and `fast-check` | REQUIRED | P1 | completed 2026-12-20 |
+| R-007 | Task 3.2: Implement `keyed.ts` | REQUIRED | P1 | completed 2026-12-20 |
+| R-008 | Task 3.4: Implement `export_contract.py` | REQUIRED | P1 | completed 2026-12-20 |
+| R-009 | Task 4.1: Add the `equal_cost` block and its validation | REQUIRED | P1 | completed 2026-12-20 |
+| R-010 | 4.8 real Equal_Cost_Experiment run 3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty | REQUIRED | P1 | completed |
+| R-011 | Task 1.3: Append the revision section, the two gates and the owner decisions | REQUIRED | P1 | completed 2026-12-20 |
+| R-012 | Task 1.5: Test the guard | REQUIRED | P1 | completed 2026-12-20 |
+| R-013 | Task 2.2: Per-route Tour steps, `data-tour` hooks and "Take a tour" entries | REQUIRED | P1 | completed 2026-12-20 |
+| R-014 | Task 2.3: Implement `placeDialog` and integrate `TourView` | REQUIRED | P1 | completed 2026-12-20 |
+| R-015 | Task 2.4: Restore hash, query, scroll and focus on close | REQUIRED | P1 | completed 2026-12-20 |
+| R-016 | Task 2.5: Tour browser specs and fixture change | REQUIRED | P1 | completed 2026-12-20 |
+| R-017 | Task 3.3: Keyed lookup fixtures and property tests | REQUIRED | P1 | completed 2026-12-20 |
+| R-018 | Task 3.5: Contract tests and shared golden fixture | REQUIRED | P1 | completed 2026-12-20 |
+| R-019 | Task 4.2: Extract `build_studies` with a parity test | REQUIRED | P1 | completed 2026-12-20 |
+| R-020 | Task 4.3: Implement `run_equal_cost` and row builders | REQUIRED | P1 | completed 2026-12-20 |
+| R-021 | Task 4.4: Implement overlap and first-pick beneficiaries | REQUIRED | P1 | completed 2026-12-20 |
+| R-022 | Task 4.5: Implement the revision runner and script | REQUIRED | P1 | completed 2026-12-20 |
+| R-023 | Task 4.6: Equal-cost invariant property tests | REQUIRED | P1 | completed 2026-12-20 |
+| R-024 | Task 4.7: Expensive-candidate fixture and unit-versus-cost parity | REQUIRED | P1 | completed 2026-12-20 |
+| R-025 | Task 4.9: Implement `build_revision_index.py` | REQUIRED | P1 | completed 2026-12-20 |
+| R-026 | Task 4.10: Revision path in `build_showcase_data.py` | REQUIRED | P1 | completed 2026-12-20 |
+| R-027 | Task 5.1: Implement `plan.ts` and `DEFAULT_PLAN` | REQUIRED | P1 | completed 2026-12-20 |
+| R-028 | Task 5.2: Extract `usePlanner` and URL state without visual change | REQUIRED | P1 | completed 2026-12-20 |
+| R-029 | Task 5.3: Plan cards and sentence with `data-plan-key` | REQUIRED | P1 | completed 2026-12-20 |
+| R-030 | Task 5.4: Bind chart, map, table and download to the plan | REQUIRED | P1 | completed 2026-12-20 |
+| R-031 | Task 5.5: Hypothetical and horizon labels, download header | REQUIRED | P1 | completed 2026-12-20 |
+| R-032 | Task 5.6: Advanced varying-costs option | REQUIRED | P1 | completed 2026-12-20 |
+| R-033 | Task 5.7: Multiplier explanation, Own_Gap and Marginal_Contribution panel with counts | REQUIRED | P1 | completed 2026-12-20 |
+| R-034 | Task 5.8: First-pick beneficiaries explanation | REQUIRED | P1 | completed 2026-12-20 |
+| R-035 | Task 5.9: Correct the `countView.ts` comment, remove `budgetCompare`, swap the Overview figure | REQUIRED | P1 | completed 2026-12-20 |
+| R-036 | Task 5.10: README, `docs/methodology.md` and stale statements | REQUIRED | P1 | completed 2026-12-20 |
+| R-037 | Task 6.1: Implement `populations.ts` | REQUIRED | P1 | completed 2026-12-20 |
+| R-038 | Task 6.2: Drive the benchmark cards by the selected task | REQUIRED | P1 | completed 2026-12-20 |
+| R-039 | Task 6.3: Implement `claims.ts` | REQUIRED | P1 | completed 2026-12-20 |
+| R-040 | Task 6.4: Model roles, same-baseline deltas, precision, lead question, navigation label | REQUIRED | P1 | completed 2026-12-20 |
+| R-041 | Task 7.1: Implement `shares.ts` and replace the share wording | REQUIRED | P1 | completed 2026-12-20 |
+| R-042 | Task 7.2: Map figures: means, historical share, ensemble note, white areas, SSP pairing | REQUIRED | P1 | completed 2026-12-20 |
+| R-043 | Task 7.3: Shared colour scale | REQUIRED | P1 | completed 2026-12-20 |
+| R-044 | Task 7.4: Footer text, stale-polygon note, remove raw file names and run IDs | REQUIRED | P1 | completed 2026-12-20 |
+| H-001 | Effort P1: Phase 1 actual hours, elapsed agent time 17:45 to about 00:45 UTC on 2026-12-20/21, tasks 1 to 8 | EFFORT | P1 | hours=7 |
+| R-045 | 15.1 landing JS budget measured 252971 bytes, threshold 278268 | REQUIRED | P2 | completed |
+| R-046 | Task 9.1: Extend `route.ts` with `NAV`, Methods anchors, `useAnchor` and aliases | REQUIRED | P2 | completed 2026-12-21 |
+| R-047 | Task 9.2: Route property tests | REQUIRED | P2 | completed 2026-12-21 |
+| R-048 | Task 9.3: Lazy routes, `manualChunks` and build manifest | REQUIRED | P2 | completed 2026-12-21 |
+| R-049 | Task 9.4: `AppHeader` with five items, menu focus and Escape, tour entry | REQUIRED | P2 | completed 2026-12-21 |
+| R-050 | Task 9.5: Short footer content | REQUIRED | P2 | completed 2026-12-21 |
+| R-051 | Task 10.1: Landing summary Vite plugin and validator | REQUIRED | P2 | completed 2026-12-21 |
+| R-052 | Task 10.2: `Landing` introduction | REQUIRED | P2 | completed 2026-12-21 |
+| R-053 | Task 10.3: `LandingSources` | REQUIRED | P2 | completed 2026-12-21 |
+| R-054 | Task 11.1: `MethodsView` core and anchors | REQUIRED | P2 | completed 2026-12-21 |
+| R-055 | Task 11.2: Source entries with link verification | REQUIRED | P2 | completed 2026-12-21 |
+| R-056 | Task 11.3: FAQ, About, credits and photo register | REQUIRED | P2 | completed 2026-12-21 |
+| R-057 | Task 11.4: Glossary, citation, export metadata, source versions, evidence register | REQUIRED | P2 | completed 2026-12-21 |
+| R-058 | Task 11.5: Document links with readable labels | REQUIRED | P2 | completed 2026-12-21 |
+| R-059 | Task 11.6: Legacy anchors, Back and focus | REQUIRED | P2 | completed 2026-12-21 |
+| R-060 | Task 12.1: `usage-check.mjs` | REQUIRED | P2 | completed 2026-12-21 |
+| R-061 | Task 12.3: Delete unused ui-kit components | REQUIRED | P2 | completed 2026-12-21 |
+| R-062 | Task 13.1: `ToolHeader` | REQUIRED | P2 | completed 2026-12-21 |
+| R-063 | Task 13.2: Map page restructure with the map before first scroll at 390 by 850 | REQUIRED | P2 | completed 2026-12-21 |
+| R-064 | Task 13.3: Map: county profile on click, extras behind actions | REQUIRED | P2 | completed 2026-12-21 |
+| R-065 | Task 13.4: Map: stable colours, excluded, close and disagreement legend | REQUIRED | P2 | completed 2026-12-21 |
+| R-066 | Task 13.5: Planner restructure | REQUIRED | P2 | completed 2026-12-21 |
+| R-067 | Task 13.6: Planner same-scale comparison | REQUIRED | P2 | completed 2026-12-21 |
+| R-068 | Task 13.7: Benchmark restructure | REQUIRED | P2 | completed 2026-12-21 |
+| R-069 | Task 13.8: Benchmark: remove the duplicate grid, keep the warning | REQUIRED | P2 | completed 2026-12-21 |
+| R-070 | Task 13.9: Tabular alternatives for maps and charts | REQUIRED | P2 | completed 2026-12-21 |
+| R-071 | Task 13.10: In-context unavailable states | REQUIRED | P2 | completed 2026-12-21 |
+| R-072 | Task 14.1: `viewState.ts` and copy link | REQUIRED | P2 | completed 2026-12-21 |
+| R-073 | Task 14.2: County to planner carry and in-plan reason | REQUIRED | P2 | completed 2026-12-21 |
+| R-074 | Task 14.3: Per-route title, description, sharing image, citation | REQUIRED | P2 | completed 2026-12-21 |
+| R-075 | Task 15.2: Viewport projects and axe | REQUIRED | P2 | completed 2026-12-21 |
+| R-076 | Task 15.3: Photo contrast check | REQUIRED | P2 | completed 2026-12-21 |
+| R-077 | Task 15.4: 200 percent text check | REQUIRED | P2 | completed 2026-12-21 |
+| R-078 | Task 15.5: Tour steps versus the new navigation test | REQUIRED | P2 | completed 2026-12-21 |
+| R-079 | Task 15.6: Update layout and content tests, log removals | REQUIRED | P2 | completed 2026-12-21 |
+| R-080 | Task 15.7: Update images, tour, pages and product tests | REQUIRED | P2 | completed 2026-12-21 |
+| R-081 | Task 15.8: Visual baselines | REQUIRED | P2 | completed 2026-12-21 |
+| R-082 | Task 16.1: Prepare the CI workflow file, not executed | REQUIRED | P2 | completed 2026-12-21 |
+| R-083 | Task 16.2: Newcomer test and coordinator pilot protocol documents | REQUIRED | P2 | completed 2026-12-21 |
+| R-084 | Visual-review fixes after redesign (D-045) | REQUIRED | P2 | completed 2026-12-21 |
+| H-002 | Effort P2: Phase 2 actual hours, elapsed agent time about 00:45 to 06:45 UTC on 2026-12-21, tasks 9 to 16 | EFFORT | P2 | hours=6 |
+| R-085 | Task 12.2: Delete Overview-only components | REQUIRED | P2 | completed 2026-12-21 |

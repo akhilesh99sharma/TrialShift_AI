@@ -24,8 +24,11 @@ from typing import Any, Dict, List, Tuple
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 from trialshift.export.manifest import load_schema, validate_manifest  # noqa: E402
+from trialshift.allocation.export_contract import ExportContractError, validate_result_table  # noqa: E402
+import check_public_data as cpd  # noqa: E402
 
 INDEX_NAME = "showcase_index.json"
 G2F_GATE_ID = "g2f-record-level-redistribution"
@@ -270,8 +273,8 @@ def _gate_approved(root: Path, gate_id: str = G2F_GATE_ID) -> bool:
     return bool(latest and latest.get("outcome") == "approved")
 
 
-def plan(root: Path) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]], List[str]]:
-    """Validate the index. Returns (cleared entries, excluded entries, violations)."""
+def _plan_originals(root: Path) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]], List[str]]:
+    """Validate exports_index.json. Returns (cleared entries, excluded entries, violations)."""
     violations: List[str] = []
     cleared: List[Dict[str, Any]] = []
     excluded: List[Dict[str, str]] = []
@@ -361,6 +364,120 @@ def _dest(out: Path, rel: str) -> Path:
     return out / (rel[len("outputs/"):] if rel.startswith("outputs/") else rel)
 
 
+# Revision exports (task 4.10, W1.25; design C14): optional, published under their stable publish_as slug.
+REVISION_INDEX = Path("outputs") / "revision" / "revision_index.json"
+REVISION_COMPARISON = "allocation/equal_cost_comparison.csv"
+REVISION_KEYS = ["pathway", "cost_assumption", "k", "strategy"]
+REVISION_COST_UNIT = "unit"
+REVISION_MODE = "count"
+def _publish_manifest_as(publish_as: str) -> str:
+    stem = publish_as.rsplit(".", 1)[0] if "." in Path(publish_as).name else publish_as
+    return stem + ".manifest.json"
+def _revision_violations(root: Path, key: str, entry: Dict[str, Any], files: List[str], manifest_rel: str,
+                         manifest: Dict[str, Any]) -> List[str]:
+    """Contract checks for one revision entry (the manifest schema check has already passed)."""
+    problems: List[str] = []
+    for f in files:
+        if f.lower().endswith(".csv"):
+            bad = sorted({c.strip().lower() for c in _csv_header(root / f)} & RECORD_LEVEL_COLUMNS)
+            if bad:
+                problems.append(f"{key}: {f}: record-level columns {bad}")
+        if entry.get("publish_as") == REVISION_COMPARISON:
+            import pandas as pd
+            pathways = {p.strip() for p in str(manifest.get("scenario") or "").split(",") if p.strip()}
+            try:
+                validate_result_table(pd.read_csv(root / f), manifest, mode=REVISION_MODE, key_cols=REVISION_KEYS,
+                                      declared_pathways=pathways, declared_costs={REVISION_COST_UNIT})
+            except ExportContractError as exc:
+                problems.append(f"{key}: {f}: {exc}")
+    sites = cpd.load_fixture_sites(root / "tests" / "fixtures" / "pilot")
+    for f in files + [manifest_rel]:
+        problems.extend(f"{key}: {v}" for v in cpd.check_file(root / f, sites, root))
+    return problems
+def _plan_revision(root: Path, schema: Dict[str, Any], taken: Dict[str, str]
+                   ) -> Tuple[List[Dict[str, Any]], List[str]]:
+    """Read the optional revision index. A missing index means no revision exports."""
+    path = root / REVISION_INDEX
+    if not path.is_file():
+        return [], []
+    try:
+        entries = json.loads(path.read_text(encoding="utf-8"))["entries"]
+    except (ValueError, KeyError) as exc:
+        return [], [f"revision_index.json unreadable: {exc}"]
+    cleared: List[Dict[str, Any]] = []
+    violations: List[str] = []
+    for entry in entries:
+        key = _rel(str(entry.get("path", "")))
+        files = [_rel(f) for f in entry.get("files", [key])] or [key]
+        manifest_rel = _rel(str(entry.get("manifest", "")))
+        publish_as = _rel(str(entry.get("publish_as", "")))
+        before = len(violations)
+        if not publish_as or ".." in publish_as.split("/") or ":" in publish_as or len(files) != 1:
+            violations.append(f"{key}: invalid publish_as {entry.get('publish_as')!r} or file list")
+            continue
+        for rel in files + [manifest_rel]:
+            why = _blocked_reason(rel) if rel else "empty path"
+            if why:
+                violations.append(f"{key}: {rel}: {why}")
+        dests = [publish_as, _publish_manifest_as(publish_as)]
+        for d in dests:
+            if d in taken:
+                violations.append(f"{key}: publish_as destination {d} collides with {taken[d]}")
+        if len(violations) > before:
+            continue
+        mpath = root / manifest_rel
+        if not mpath.is_file():
+            violations.append(f"{key}: manifest missing ({manifest_rel})")
+            continue
+        try:
+            manifest = json.loads(mpath.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            violations.append(f"{key}: manifest unreadable ({exc})")
+            continue
+        errs = validate_manifest(manifest, schema)
+        if errs:
+            violations.append(f"{key}: manifest violates schema: {'; '.join(errs)}")
+            continue
+        for field in ("run_id", "evidence_type", "status"):
+            if field in entry and entry[field] != manifest.get(field):
+                violations.append(f"{key}: index {field} {entry[field]!r} != manifest {manifest.get(field)!r}")
+        missing = [f for f in files if not (root / f).is_file()]
+        if missing:
+            violations.append(f"{key}: listed file(s) missing: {', '.join(missing)}")
+        if len(violations) > before:
+            continue
+        violations.extend(_revision_violations(root, key, {**entry, "publish_as": publish_as}, files,
+                                               manifest_rel, manifest))
+        if len(violations) > before:
+            continue
+        for d in dests:
+            taken[d] = f"revision entry {key}"
+        cleared.append({"path": key, "files": files, "manifest": manifest_rel, "publish_as": publish_as,
+                        "evidence_type": manifest["evidence_type"], "status": manifest["status"],
+                        "run_id": manifest["run_id"], "generated_at": manifest["generated_at"],
+                        "objective": entry.get("objective")})
+    return cleared, violations
+def plan(root: Path) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]], List[str]]:
+    """Validate both indexes. Returns (cleared entries, excluded entries, violations)."""
+    cleared, excluded, violations = _plan_originals(root)
+    if not (root / "outputs" / "exports_index.json").exists():
+        return cleared, excluded, violations
+    taken = {_dest(Path(), r).as_posix(): f"original export {e['path']}"
+             for e in cleared for r in e["files"] + [e["manifest"]]}
+    schema = load_schema(root / "configs" / "schema" / "manifest_schema.json")
+    rev, rev_violations = _plan_revision(root, schema, taken)
+    return cleared + rev, excluded, violations + rev_violations
+def _published(e: Dict[str, Any]) -> Tuple[List[str], str]:
+    """Destination paths (relative to the data folder) of an entry's files and manifest."""
+    if e.get("publish_as"):
+        return [e["publish_as"]], _publish_manifest_as(e["publish_as"])
+    return [_dest(Path(), f).as_posix() for f in e["files"]], _dest(Path(), e["manifest"]).as_posix()
+def _copy_pairs(e: Dict[str, Any], out: Path) -> List[Tuple[str, Path]]:
+    files, manifest = _published(e)
+    return list(zip(e["files"], [out / f for f in files])) + [(e["manifest"], out / manifest)]
+def _index_entry(e: Dict[str, Any]) -> Dict[str, Any]:
+    files, manifest = _published(e)
+    return {**e, "files": files, "manifest": manifest}
 def build(root: Path, out: Path) -> int:
     cleared, excluded, violations = plan(root)
     if violations:
@@ -381,13 +498,11 @@ def build(root: Path, out: Path) -> int:
     out.mkdir(parents=True, exist_ok=True)
     n_files = 0
     for e in cleared:
-        for rel in e["files"] + [e["manifest"]]:
-            dst = _dest(out, rel)
+        for rel, dst in _copy_pairs(e, out):
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(root / rel, dst)
             n_files += 1
-    index = {"entries": [{**e, "files": [_dest(Path(), f).as_posix() for f in e["files"]],
-                          "manifest": _dest(Path(), e["manifest"]).as_posix()} for e in cleared],
+    index = {"entries": [_index_entry(e) for e in cleared],
              "excluded": excluded}
     (out / INDEX_NAME).write_text(json.dumps(index, indent=2) + "\n", encoding="utf-8")
     county_bytes = sum((root / f).stat().st_size for e in cleared for f in e["files"] if _is_county_export(f))

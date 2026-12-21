@@ -18,6 +18,8 @@ export interface SplitMeta {
   split_id: string;
   group_key: string;
   partitions: Record<string, PartitionMeta>;
+  /** Tasks the pipeline did not run, each with the exported reason (for example the unseen-hybrid minimum). */
+  skipped_tasks?: { task: string; partition: string; reason: string; status?: string }[];
 }
 
 const calibrationContract = csvContract([
@@ -41,11 +43,11 @@ export function usePredictionData() {
 }
 
 export type Role = "baseline" | "ml" | "ablation";
-export const ROLE_NAME: Record<string, string> = { baseline: "Baseline", ml: "Model", ablation: "Ablation" };
+export const ROLE_NAME: Record<string, string> = { baseline: "Baseline", ml: "Full model", ablation: "Ablation" };
 export const ROLE_LONG: Record<string, string> = {
   baseline: "Baseline",
-  ml: "Machine-learning model",
-  ablation: "Ablation (one input removed)",
+  ml: "Full genotype-plus-environment model",
+  ablation: "Ablation (one input set removed)",
 };
 /** Bar fill and a label colour that keeps 4.5:1 contrast on that fill. */
 export const ROLE_FILL: Record<string, { fill: string; text: string }> = {

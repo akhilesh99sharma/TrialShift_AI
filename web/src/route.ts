@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 export const ROUTES = [
   { id: "overview", label: "Overview" },
   { id: "map", label: "Climate Gap Map" },
-  { id: "prediction", label: "Variety Prediction" },
+  { id: "prediction", label: "Yield benchmark" },
   { id: "planner", label: "Trial Planner" },
 ] as const;
 
@@ -18,6 +18,19 @@ export const REDIRECTS: Record<string, string> = {
   methods: "overview",
 };
 
+/** Five header/footer items. Methods is an anchor on Overview, not a route. */
+export const NAV = [
+  { id: "overview", label: "Overview", href: "#/overview" },
+  { id: "map", label: "Climate map", href: "#/map" },
+  { id: "planner", label: "Trial planner", href: "#/planner" },
+  { id: "prediction", label: "Yield benchmark", href: "#/prediction" },
+  { id: "methods", label: "Methods", href: "#/overview#data-and-methods" },
+] as const;
+/** Fixed Methods anchors; `source-{id}` anchors are open-ended, see isMethodsAnchor. */
+export const METHODS_ANCHORS = ["data-and-methods", "faq", "about", "credits", "glossary", "sources"] as const;
+export function isMethodsAnchor(a: string): boolean {
+  return (METHODS_ANCHORS as readonly string[]).includes(a) || /^source-.+/.test(a);
+}
 /** Footer anchor that the old Methods route now points to. */
 export const METHODS_ANCHOR = "data-and-methods";
 
@@ -41,7 +54,8 @@ export function redirectTarget(hash: string): string | null {
   if (hash === "" || hash === "#" || hash === "#/") return null;
   const { id, query, anchor } = parseHash(hash);
   if (ROUTES.some((r) => r.id === id)) return null;
-  const to = REDIRECTS[id] ?? "overview";
+  // Own-property lookup: ids such as "valueOf" or "__proto__" must not resolve through Object.prototype.
+  const to = Object.hasOwn(REDIRECTS, id) ? REDIRECTS[id] : "overview";
   const finalAnchor = id === "methods" ? anchor || METHODS_ANCHOR : "";
   return `#/${to}${query}${finalAnchor ? `#${finalAnchor}` : ""}`;
 }
@@ -67,4 +81,13 @@ export function useRoute(): RouteId {
 /** The in-page anchor of the current hash (for example `data-and-methods`), or "" when there is none. */
 export function currentAnchor(): string {
   return parseHash(window.location.hash).anchor;
+}
+export function useAnchor(): string {
+  const [anchor, setAnchor] = useState<string>(currentAnchor);
+  useEffect(() => {
+    const onHash = () => setAnchor(currentAnchor());
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  return anchor;
 }

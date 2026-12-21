@@ -16,6 +16,7 @@ import {
   type CountyRow,
   type CountyTables,
 } from "./countyData";
+import { formatViewState } from "../../data/viewState";
 import { buildCountyReport, downloadText, metricUnit, printHtml, type ReportScenario } from "./countyReport";
 
 /** What the map panel tells a page about the county in its profile. */
@@ -65,7 +66,6 @@ function ev(label: string | undefined, kind: string): ReactNode {
   );
 }
 
-const shortRun = (m: Manifest | null) => (m ? m.run_id.slice(0, 8) : "unknown");
 
 function SourceLine({ items }: { items: { exportId: string; manifest: Manifest | null }[] }) {
   return (
@@ -74,7 +74,7 @@ function SourceLine({ items }: { items: { exportId: string; manifest: Manifest |
       {items.map((x, i) => (
         <span key={x.exportId}>
           {i > 0 ? "; " : ""}
-          <code>{x.exportId.split("/").pop()}</code>, run {shortRun(x.manifest)}
+          {x.exportId.includes("production") ? "county production export" : "county climate profile export"}
         </span>
       ))}
     </p>
@@ -293,12 +293,12 @@ function CompareBlock(ctx: CountyExtrasProps) {
         compare.armed ? (
           <div className="grid gap-2">
             <ComparePicker list={tables.countyList} exclude={info.fips} onPick={(f) => compare.setFips(f)} />
-            <button type="button" onClick={() => compare.setArmed(false)} className={btn}>
+            <button type="button" aria-expanded={true} onClick={() => compare.setArmed(false)} className={btn}>
               Cancel
             </button>
           </div>
         ) : (
-          <button type="button" onClick={() => compare.setArmed(true)} className={btn} data-compare-start>
+          <button type="button" aria-expanded={false} onClick={() => compare.setArmed(true)} className={btn} data-compare-start>
             Compare with another county
           </button>
         )
@@ -395,6 +395,20 @@ function ReportBlock({ info, tables, scenarios }: CountyExtrasProps) {
   );
 }
 
+/** "See in the trial planner": carries the scenario and county. Historical has no planner pathway, so it opens with SSP2-4.5. */
+function PlannerLink({ fips, scenario }: { fips: string; scenario: string }) {
+  const historical = scenario !== "ssp245" && scenario !== "ssp585";
+  const href = formatViewState("planner", { scenario: historical ? "ssp245" : scenario, county: fips });
+  return (
+    <section aria-label="Trial planner" data-planner-link className="grid gap-1">
+      <a className={btn} href={href} data-testid="see-in-planner">
+        See in the trial planner
+      </a>
+      {historical ? <p className={small}>The planner has no Historical pathway, so it opens with Intermediate emissions (SSP2-4.5).</p> : null}
+    </section>
+  );
+}
+
 /** Everything the county panel adds below the standard profile. */
 export function CountyExtras(ctx: CountyExtrasProps) {
   const { info, tables } = ctx;
@@ -414,6 +428,7 @@ export function CountyExtras(ctx: CountyExtrasProps) {
             </>
           )}
           <CompareBlock {...ctx} />
+          <PlannerLink fips={info.fips} scenario={ctx.activeScenario} />
         </>
       ) : null}
       <ReportBlock {...ctx} />
