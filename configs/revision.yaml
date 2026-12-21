@@ -1,0 +1,24 @@
+# Phase 3 compute gate (Requirement 32.5). The ledger default of 4.0 applies when this file is absent.
+# Raised by the Project_Owner on 2026-12-21; only the limit changes, no analysis design changes.
+phase3_compute_limit: 13.0
+effective_date: 2026-12-21
+decision_id: D-049
+
+# Phase 3 research parameters moved out of code (task 19.31 lint fix). Values are unchanged.
+phase3:
+  recent_window_starts: [2004, 2014]       # horizon table: candidate recent baseline start years
+  recent_window_end: 2023
+  n_projected_counties: 997
+  horizon_overhead_seconds: 300.0
+  hybrid_overhead_seconds: 300.0
+  equivalent_window_overhead_seconds: 900.0
+  equivalent_window: [1995, 2014]
+  random_plan_percentiles: [5, 95]
+  budget10_cell: ["low", 10.0]
+  hybrid_coverage_tolerance_pp: 5
+  transitions:
+    n_flag_columns: 4                       # 2 models x 2 pathways
+    consistent_total: 78
+    consistent_within_cutoff: 53
+    consistent_already_outside: 25
+    flagged_any: 201

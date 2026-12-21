@@ -3,7 +3,10 @@ from trialshift.revision.layout import (
     OriginalsChanged,
     OriginalsGuard,
     OriginalWriteRefused,
+    PlanRefused,
     RevisionRun,
+    plan_date,
 )
 
-__all__ = ["OriginalsChanged", "OriginalsGuard", "OriginalWriteRefused", "RevisionRun"]
+__all__ = ["OriginalsChanged", "OriginalsGuard", "OriginalWriteRefused", "PlanRefused", "RevisionRun",
+           "plan_date"]

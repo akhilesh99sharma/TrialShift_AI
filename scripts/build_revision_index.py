@@ -3,7 +3,7 @@
 Scans ``outputs/revision/*/`` for completed runs: Run_Record status "completed" and
 ``originals_guard.json`` verdict "ok". Each published file gets one entry with a stable
 ``publish_as`` slug. When several runs qualify, the latest by manifest ``generated_at``
-(ties broken by run_id) is used, and the choice is recorded under ``selection``.
+(ties broken by run_id) is used for EACH published file, so files from different runs can be indexed together;\nthe choice is recorded under ``selection``.
 Reads only the run folders. Writes only the index.
 
 Usage: python scripts/build_revision_index.py [--root DIR]
@@ -23,6 +23,9 @@ PUBLISHED = (
     "allocation/equal_cost_comparison.csv",
     "allocation/equal_cost_selection.csv",
     "allocation/first_pick_beneficiaries.csv",
+    # Phase 3 validation aggregates (owner decision 2026-12-21): model-level only, no environment or location rows.
+    "validation_model_summary.csv",
+    "paired_uncertainty_site_clustered.csv",
 )
 
 
@@ -39,7 +42,9 @@ def _manifest_path(data: Path) -> Path:
 
 
 def inspect_run(run_dir: Path, rev: Path) -> Tuple[Optional[dict], str]:
-    """Return (run info, "") for a completed, guard-ok run with all files; else (None, reason)."""
+    """Return (run info, "") for a completed, guard-ok run with at least one published file; else (None, reason).
+
+    ``entries`` holds one entry per published slug the run has (file and manifest both readable)."""
     run_id = run_dir.name
     rec = _load(run_dir / "run_records" / f"{run_id}.json")
     if rec is None:
@@ -57,7 +62,7 @@ def inspect_run(run_dir: Path, rev: Path) -> Tuple[Optional[dict], str]:
         man = _manifest_path(data)
         m = _load(man)
         if not data.is_file() or m is None:
-            return None, f"missing file or manifest for {slug}"
+            continue
         entries.append({
             "path": data.relative_to(rev.parent.parent).as_posix(),
             "files": [data.relative_to(rev.parent.parent).as_posix()],
@@ -68,6 +73,8 @@ def inspect_run(run_dir: Path, rev: Path) -> Tuple[Optional[dict], str]:
             "run_id": m.get("run_id", run_id),
             "generated_at": m.get("generated_at"),
         })
+    if not entries:
+        return None, "no published file with a manifest"
     stamps = [str(e["generated_at"]) for e in entries if e["generated_at"]]
     return {"run_id": run_id, "generated_at": max(stamps) if stamps else "", "entries": entries}, ""
 
@@ -84,17 +91,23 @@ def build_index(root: Path) -> dict:
             else:
                 good.append(info)
     good.sort(key=lambda r: (r["generated_at"], r["run_id"]))
-    chosen = good[-1] if good else None
+    entries: List[Dict[str, Any]] = []
+    for slug in PUBLISHED:
+        cands = [(str(e["generated_at"] or ""), r["run_id"], e)
+                 for r in good for e in r["entries"] if e["publish_as"] == slug]
+        if cands:
+            entries.append(max(cands, key=lambda c: (c[0], c[1]))[2])
+    latest = max(((str(e["generated_at"] or ""), e["run_id"]) for e in entries), default=None)
     return {
-        "entries": chosen["entries"] if chosen else [],
+        "entries": entries,
         "selection": {
-            "rule": "latest generated_at among completed runs with guard verdict ok; ties by run_id",
-            "chosen_run_id": chosen["run_id"] if chosen else None,
+            "rule": "per published file: latest generated_at among completed runs with guard verdict ok; ties by run_id",
+            "chosen_run_id": latest[1] if latest else None,
+            "chosen_by_file": {e["publish_as"]: e["run_id"] for e in entries},
             "candidates": [{"run_id": r["run_id"], "generated_at": r["generated_at"]} for r in good],
             "skipped": dict(sorted(skipped.items())),
         },
     }
-
 
 def write_index(root: Path) -> Path:
     index = build_index(root)

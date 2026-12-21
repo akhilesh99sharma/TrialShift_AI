@@ -1,0 +1,15 @@
+{
+  "assumptions": "Fixed hyperparameters of the original run, nothing tuned. Every split passed the leakage checks. Out-of-fold predictions were kept in memory and are not exported. Derived by scripts/build_validation_summary.py from this run's repeated_cv_metrics, rolling_year_metrics, leave_location_out_metrics and validation_decision_rule. One row per design and model; no environment or location rows. The original grouped split is not part of this table.",
+  "data_version": "Daymet V4 R1 monthly (1995-2023, single pixel); LOCA2 monthly, GFDL-ESM4 and ACCESS-CM2 r1i1p1f1, historical 1995-2014 and ssp245/ssp585 2041-2060; USDA NASS Quick Stats qs.crops_20261201 (corn for grain, county); G2F 2024 competition environments (DOI 10.25739/78mn-4394), aggregated to location level",
+  "evidence_type": "PREDICTED",
+  "generated_at": "2026-12-21T08:32:06Z",
+  "limitations": "Retrospective validation; 2024 labels excluded. Plot-weighted and equal-environment results are shown side by side.",
+  "period": "2014-2023 location-years",
+  "run_id": "6fa8ee86-d49d-491b-be3a-61af81809a03-61f2e9e-dirty",
+  "sample_size": 17,
+  "scenario": null,
+  "source": "TrialShift AI Phase 3 revision analysis (aggregates only)",
+  "split": "repeated grouped splits (10), rolling years (3), leave-location-out (34 sites)",
+  "status": "computed",
+  "units": "Mg/ha"
+}

@@ -648,6 +648,32 @@
       "run_id": "3d2025e4-6e09-4f30-876e-cd5abc53e063-2cfa3df-dirty",
       "generated_at": "2026-12-20T19:27:33Z",
       "objective": null
+    },
+    {
+      "path": "outputs/revision/6fa8ee86-d49d-491b-be3a-61af81809a03-61f2e9e-dirty/validation_model_summary.csv",
+      "files": [
+        "validation_model_summary.csv"
+      ],
+      "manifest": "validation_model_summary.manifest.json",
+      "publish_as": "validation_model_summary.csv",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "6fa8ee86-d49d-491b-be3a-61af81809a03-61f2e9e-dirty",
+      "generated_at": "2026-12-21T08:32:06Z",
+      "objective": null
+    },
+    {
+      "path": "outputs/revision/658f98f3-aa92-41b0-920f-8d022bf86446-61f2e9e-dirty/paired_uncertainty_site_clustered.csv",
+      "files": [
+        "paired_uncertainty_site_clustered.csv"
+      ],
+      "manifest": "paired_uncertainty_site_clustered.manifest.json",
+      "publish_as": "paired_uncertainty_site_clustered.csv",
+      "evidence_type": "PREDICTED",
+      "status": "computed",
+      "run_id": "658f98f3-aa92-41b0-920f-8d022bf86446-61f2e9e-dirty",
+      "generated_at": "2026-12-21T07:00:58Z",
+      "objective": null
     }
   ],
   "excluded": [

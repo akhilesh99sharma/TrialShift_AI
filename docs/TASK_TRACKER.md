@@ -247,3 +247,38 @@ None recorded. Items blocked by a pending Decision_Gate are marked "blocked (gat
 | R-084 | Visual-review fixes after redesign (D-045) | REQUIRED | P2 | completed 2026-12-21 |
 | H-002 | Effort P2: Phase 2 actual hours, elapsed agent time about 00:45 to 06:45 UTC on 2026-12-21, tasks 9 to 16 | EFFORT | P2 | hours=6 |
 | R-085 | Task 12.2: Delete Overview-only components | REQUIRED | P2 | completed 2026-12-21 |
+| R-086 | Task 19.1: Phase 3 analysis plan, run a9c487da-eb8a-49a5-8004-2b5c7b4d2306-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-087 | Task 19.2: Compute ledger and the 4 times gate (compute_ledger.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-088 | Task 19.3: Shared Phase 3 run harness (phase3_common.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-089 | 19.4 Gap transitions module gap/transitions.py and 5x2 test | REQUIRED | P3 | completed 2026-12-21 |
+| R-090 | 19.5 Gap transitions run 94747760-8baf-4bd2-b9e1-8be0d23565ed-61f2e9e-dirty (verdict mostly new) | REQUIRED | P3 | completed 2026-12-21 |
+| R-091 | Task 19.6: Transfer matrix core (allocation/transfer.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-092 | Task 19.7: Jaccard, region overlap and climate similarity columns (allocation/transfer.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-093 | Task 19.28 horizon table (8 rows) and planner separation, run 7643fc0b-9322-4549-a34c-500287bd9e0c-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-094 | 19.13 equivalent-window scoring (gap/equivalent_window.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-095 | 19.14 fixed-calendar shift 7.56 to 9.41 and GDD/precip decomposition | REQUIRED | P3 | completed 2026-12-21 |
+| R-096 | 19.24 hybrid-level ranking (prediction/hybrid_ranking.py): 24,042 and 11,538 pairs, rho 0.3982 and 0.3333 | REQUIRED | P3 | completed 2026-12-21 |
+| R-097 | 19.25 hybrid ranking chance precision, baseline, top-k, coverage; A7 run for original split (run 24b871e3-a4fe-418b-ab34-8c443f1f5bde-61f2e9e-dirty) | REQUIRED | P3 | completed 2026-12-21 |
+| R-098 | 19.15 cutoff sweep 90th to 99th percentile with change from corresponding historical share (gap/equivalent_window.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-099 | 19.16 influential-site removal and two distance definitions (gap/equivalent_window.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-100 | 19.17 equivalent-window run a557ad53-ac3e-4f05-a0ad-23f1235f3b96-61f2e9e-dirty, verdict window-dependent, GDD bias note | REQUIRED | P3 | completed 2026-12-21 |
+| R-101 | Task 19.8: Fixed robust plan and omitted-model stress test (allocation/transfer.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-102 | Task 19.9: Transfer and stability analysis run c9bc92d2-7ca1-4560-bb17-a37315a65b67-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-103 | 19.18 climate distance vs error, training-only scaling (prediction/climate_distance_error.py), run 658f98f3-aa92-41b0-920f-8d022bf86446-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-104 | 19.19 site-clustered bootstrap and env-only vs ridge paired difference (2.386193 vs 2.391982), run 658f98f3-aa92-41b0-920f-8d022bf86446-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-105 | 19.10 retrospective stop reason no_affordable_gain, 28 selections, spend and counts (allocation/retro_matched.py), run 0bf6807e-2b8c-47e2-8a72-68bbbce6e9f2-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-106 | 19.11 matched-28 comparison at budget 40, random 100 seeds and stratified, run 0bf6807e-2b8c-47e2-8a72-68bbbce6e9f2-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-107 | 19.12 budget-10 MAE spike decomposition and retrospective run 0bf6807e-2b8c-47e2-8a72-68bbbce6e9f2-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-108 | Phase 3 compute limit 13x recorded as D-049 (configs/revision.yaml, compute ledger reads it) | REQUIRED | P3 | completed 2026-12-21 |
+| R-109 | 19.22 Rolling years 2021-2023 module (rolling_years.py) and DEMO unit test | REQUIRED | P3 | completed 2026-12-21 |
+| R-110 | 19.20 repeated grouped folds, seeds 301-310, leakage check on every split (prediction/repeated_cv.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-111 | 19.21 leave-location-out with stable physical site ID, 45 raw codes to 34 sites, leakage check on every fold (prediction/leave_location_out.py) | REQUIRED | P3 | completed 2026-12-21 |
+| R-112 | 19.23 Plot-weighted vs equal-environment comparison and selector separation (validation_analyses.py; selector comparison not executed, no prior-climate selector defined), run 6fa8ee86-d49d-491b-be3a-61af81809a03-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-113 | 19.27 Rolling (21 fits), repeated (70 fits) and leave-location-out (102 fits) validation with hybrid ranking on out-of-fold predictions, measured total 8.85x of baseline, run 6fa8ee86-d49d-491b-be3a-61af81809a03-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| R-114 | 19.26 Climate distance vs error on repeated-fold and leave-location-out out-of-fold environments, run 6fa8ee86-d49d-491b-be3a-61af81809a03-61f2e9e-dirty | REQUIRED | P3 | completed 2026-12-21 |
+| H-003 | Effort P3: Phase 3 actual hours, elapsed agent time about 07:30 to 12:00 UTC on 2026-12-21, tasks 19.1 to 19.31 | EFFORT | P3 | hours=4.5 |
+| R-115 | 19.29 Phase 3 report docs/revision_phase3_report.md, every analysis A1 to A10 with run_id, evidence label and not-executed items | REQUIRED | P3 | completed 2026-12-21 |
+| R-116 | 19.30 Publication decision: no publication needed, no change to web/public/data (reason in the report) | REQUIRED | P3 | completed 2026-12-21 |
+| R-117 | 19.31 Phase 3 checkpoint: pytest 1150 passed, tsc and web unit tests pass, originals sha256 unchanged, effort recorded | REQUIRED | P3 | completed 2026-12-21 |
+| R-118 | Phase 3 owner decisions applied (2026-12-21): benchmark exports published, selector deferred to Phase 5, reporting checks appended to the Phase 3 report | REQUIRED | P3 | completed 2026-12-21 |
+| R-119 | Website split-dependent wording: validation summary and paired site-clustered exports, generated sentence in claims.ts, unit tests updated | REQUIRED | P3 | completed 2026-12-21 |

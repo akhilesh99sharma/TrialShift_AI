@@ -1,0 +1,15 @@
+{
+  "assumptions": "Original split only; stored predictions, no new fits. Standardization uses training environments only. Bootstrap resamples sites.",
+  "data_version": "Daymet V4 R1 monthly (1995-2023, single pixel); LOCA2 monthly, GFDL-ESM4 and ACCESS-CM2 r1i1p1f1, historical 1995-2014 and ssp245/ssp585 2041-2060; USDA NASS Quick Stats qs.crops_20261201 (corn for grain, county); G2F 2024 competition environments (DOI 10.25739/78mn-4394), aggregated to location level",
+  "evidence_type": "PREDICTED",
+  "generated_at": "2026-12-21T07:00:58Z",
+  "limitations": "Environment-level association across few sites; a weak association is reported as weak. Realized-season weather covariates. No sentence here says greater climate distance causes worse prediction.",
+  "period": "2014-2023 location-years",
+  "run_id": "658f98f3-aa92-41b0-920f-8d022bf86446-61f2e9e-dirty",
+  "sample_size": 16,
+  "scenario": null,
+  "source": "TrialShift AI Phase 3 revision analysis (aggregates only)",
+  "split": "split-20261205T155001.8849-s101",
+  "status": "computed",
+  "units": "Mg/ha"
+}

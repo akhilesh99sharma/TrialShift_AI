@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Union
@@ -23,6 +24,33 @@ DECISION_LOG = "decision_log.jsonl"
 
 class OriginalWriteRefused(PermissionError):
     """A write targeted an original file. The message names the file."""
+
+
+class PlanRefused(ValueError):
+    """``RevisionRun.start(plan=...)`` was given a missing or undated analysis plan."""
+
+
+# A plan is dated when one of its first lines reads like "Date: 2026-12-21" (Markdown emphasis allowed).
+_PLAN_DATE = re.compile(r"^\W*date\W*:?\W*(\d{4}-\d{2}-\d{2})\b", re.IGNORECASE)
+_PLAN_HEADER_LINES = 20
+
+
+def plan_date(path: PathLike) -> str:
+    """Return the ISO date in the plan header, or raise PlanRefused (missing file or no valid date)."""
+    from datetime import datetime
+    p = Path(path)
+    if not p.is_file():
+        raise PlanRefused(f"analysis plan not found: {p}")
+    with p.open("r", encoding="utf-8") as fh:
+        for _, line in zip(range(_PLAN_HEADER_LINES), fh):
+            m = _PLAN_DATE.match(line.strip())
+            if m:
+                try:
+                    datetime.strptime(m.group(1), "%Y-%m-%d")
+                except ValueError:
+                    break
+                return m.group(1)
+    raise PlanRefused(f"analysis plan has no ISO date in its first {_PLAN_HEADER_LINES} lines: {p}")
 
 
 class OriginalsChanged(RuntimeError):
@@ -143,10 +171,17 @@ class RevisionRun:
     guard: OriginalsGuard
 
     @classmethod
-    def start(cls, root: PathLike, task: str) -> "RevisionRun":
+    def start(cls, root: PathLike, task: str, plan: Optional[PathLike] = None) -> "RevisionRun":
+        """Start a run. When ``plan`` is given it must exist and carry an ISO date in its header
+        (PlanRefused otherwise); its path, date and sha256 go into the run config and inputs."""
         root = Path(root)
+        plan_info = None
+        if plan is not None:
+            plan_info = {"path": str(plan), "date": plan_date(plan), "sha256": sha256_file(plan)}
         guard = OriginalsGuard.snapshot(root)
-        rec = RunRecord(config={"task": task})
+        rec = RunRecord(config={"task": task} if plan_info is None else {"task": task, "plan": plan_info})
+        if plan_info is not None:
+            rec.add_input(plan)
         rec.output_dir = str(root / "outputs" / REVISION_DIR / rec.run_id)
         rec.log_path = str(Path(rec.output_dir) / "logs" / f"{rec.run_id}.log")
         run = cls(root=root, record=rec, guard=guard)

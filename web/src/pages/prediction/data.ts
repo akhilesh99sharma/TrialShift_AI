@@ -6,6 +6,8 @@ import { csvContract, jsonContract, stringListContract, useSlice } from "../../d
 
 export const METRICS_SLUG = "prediction/metrics.csv";
 export const SPLIT_SLUG = "prediction/split_metadata.json";
+export const VALIDATION_SLUG = "validation_model_summary.csv";
+export const PAIRED_SLUG = "paired_uncertainty_site_clustered.csv";
 
 export interface PartitionMeta {
   n_groups: Record<string, number>;
@@ -33,13 +35,18 @@ const calibrationContract = csvContract([
 ]);
 const metricsContract = csvContract(["partition", "model", "spearman_within_env_mean", "topk_precision_mean", "leakage_checks_passed"]);
 
+const validationContract = csvContract(["design", "model", "n_units", "mean_mae_plot_weighted", "units_lowest_mae_of_main_models"]);
+const pairedContract = csvContract(["partition", "model", "reference", "weighting", "mean_difference", "ci_low", "ci_high"]);
+
 export function usePredictionData() {
   const models = useModelComparison();
   const calib = useSlice(SLUG.calibration, calibrationContract);
   const metrics = useSlice(METRICS_SLUG, metricsContract);
   const split = useSlice(SPLIT_SLUG, jsonContract<SplitMeta>(["split_id", "partitions"]));
   const limits = useSlice(SLUG.limitations, stringListContract);
-  return { models, calib, metrics, split, limits };
+  const validation = useSlice(VALIDATION_SLUG, validationContract);
+  const paired = useSlice(PAIRED_SLUG, pairedContract);
+  return { models, calib, metrics, split, limits, validation, paired };
 }
 
 export type Role = "baseline" | "ml" | "ablation";

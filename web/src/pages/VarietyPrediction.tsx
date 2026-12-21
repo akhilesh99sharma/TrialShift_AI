@@ -14,7 +14,7 @@ import { ToolHeader } from "../ui/ToolHeader";
 import { Calibration, Leaderboard, Ranking, type PartitionSummary, type RankRow } from "./prediction/sections";
 import { METRICS_SLUG, SPLIT_SLUG, distinct, calRowsOf, modelName, modelRowsOf, partitionLabelOf, usePredictionData } from "./prediction/data";
 import { populations } from "./prediction/populations";
-import { benchmarkClaims, mae3, type ModelMetric } from "./prediction/claims";
+import { benchmarkClaims, mae3, type Evidence, type ModelMetric } from "./prediction/claims";
 import type { Option } from "./select/parts";
 import { Segmented } from "./select/parts";
 
@@ -27,10 +27,13 @@ const TASKS: Option[] = [
 const count = (n: number) => n.toLocaleString("en-US");
 /** The three main models shown in the main result. */
 const MAIN_MODELS = ["ridge", "genomic_ridge", "hgb"];
+/** Replaces the exported "no repeated folds" limitation once the repeated, rolling-year and leave-location-out summaries are loaded (no numbers). */
+const SPLIT_LIMIT =
+  "The original grouped split and the most-recent-year holdout are the primary results. Repeated grouped splits, rolling years and leave-location-out are summarised in the statements above. The repeated splits share test records, so differences between models can still be smaller than their uncertainty suggests.";
 const ROLE_WORD: Record<string, string> = { baseline: "baseline", ml: "full model", ablation: "ablation" };
 /** Claims that describe each task (Requirement 9.4 to 9.6); the primary view also carries the 2023 result beside it. */
 const CLAIMS_FOR: Record<string, string[]> = {
-  primary: ["full_vs_ridge", "env_only_vs_ridge", "holdout_2023"],
+  primary: ["full_vs_ridge", "split_dependence", "env_only_vs_ridge", "holdout_2023"],
   future_like: ["holdout_2023"],
 };
 
@@ -46,7 +49,7 @@ function Explore({ id, title, children, tour }: { id: string; title: string; chi
 }
 
 export function VarietyPrediction() {
-  const { models, calib, metrics, split, limits } = usePredictionData();
+  const { models, calib, metrics, split, limits, validation, paired } = usePredictionData();
   // Deep links: #/prediction?task=future_like (or ?partition=future_like) opens that task.
   const [partition, setPartition] = useState(() => readHashParam("task") ?? readHashParam("partition") ?? "");
   const [metric, setMetric] = useState<"mae" | "rmse">("mae");
@@ -99,8 +102,29 @@ export function VarietyPrediction() {
     (parts.find((x) => x.partition === p)?.rows ?? [])
       .filter((r) => r.mae !== null && (r.role === "baseline" || r.role === "ml" || r.role === "ablation"))
       .map((r) => ({ key: r.key, role: r.role as ModelMetric["role"], mae: r.mae as number }));
+  const evidence: Evidence | null =
+    validation.status === "ready" && paired.status === "ready"
+      ? {
+          validation: validation.data.rows.map((r) => ({
+            design: r.design,
+            model: r.model,
+            n_units: Number(r.n_units),
+            mean_mae_plot_weighted: Number(r.mean_mae_plot_weighted),
+            units_lowest_mae_of_main_models: num(r.units_lowest_mae_of_main_models),
+          })),
+          paired: paired.data.rows.map((r) => ({
+            partition: r.partition,
+            model: r.model,
+            reference: r.reference,
+            weighting: r.weighting,
+            mean_difference: Number(r.mean_difference),
+            ci_low: Number(r.ci_low),
+            ci_high: Number(r.ci_high),
+          })),
+        }
+      : null;
   const allClaims = partitions.includes("primary")
-    ? benchmarkClaims(metricsOf("primary"), partitions.includes("future_like") ? metricsOf("future_like") : null)
+    ? benchmarkClaims(metricsOf("primary"), partitions.includes("future_like") ? metricsOf("future_like") : null, "ridge", evidence)
     : [];
   const claims = allClaims.filter((c) => (CLAIMS_FOR[active] ?? CLAIMS_FOR.primary).includes(c.id));
 
@@ -256,7 +280,7 @@ export function VarietyPrediction() {
               {limits.status === "ready" ? (
                 <ul className="m-0 grid gap-2 pl-5 leading-relaxed">
                   {limits.data.map((l) => (
-                    <li key={l}>{l}</li>
+                    <li key={l}>{evidence && /No repeated folds are used/.test(l) ? SPLIT_LIMIT : l}</li>
                   ))}
                 </ul>
               ) : limits.status === "loading" ? (

@@ -56,11 +56,20 @@ def test_guard_not_ok_skipped(tmp_path):
     assert "g" in idx["selection"]["skipped"]
 
 
-def test_missing_file_skipped(tmp_path):
+def test_missing_file_is_left_out_not_the_whole_run(tmp_path):
     make_run(tmp_path, "m", "2026-01-01T00:00:00Z", skip_file=bri.PUBLISHED[1])
     idx = bri.build_index(tmp_path)
-    assert idx["entries"] == [] and "m" in idx["selection"]["skipped"]
+    assert [e["publish_as"] for e in idx["entries"]] == [s for s in bri.PUBLISHED if s != bri.PUBLISHED[1]]
+    assert "m" not in idx["selection"]["skipped"]
 
+
+def test_each_file_comes_from_its_own_latest_run(tmp_path):
+    make_run(tmp_path, "old", "2026-01-01T00:00:00Z")
+    make_run(tmp_path, "new", "2026-02-01T00:00:00Z", skip_file=bri.PUBLISHED[0])
+    idx = bri.build_index(tmp_path)
+    by = {e["publish_as"]: e["run_id"] for e in idx["entries"]}
+    assert by[bri.PUBLISHED[0]] == "old" and by[bri.PUBLISHED[1]] == "new"
+    assert idx["selection"]["chosen_by_file"] == by
 
 def test_latest_run_chosen_and_recorded(tmp_path):
     make_run(tmp_path, "a", "2026-01-01T00:00:00Z")
@@ -87,7 +96,7 @@ def test_stable_schema_and_bytes(tmp_path):
     assert bri.write_index(tmp_path).read_bytes() == first
     d = json.loads(first)
     assert set(d) == {"entries", "selection"}
-    assert set(d["selection"]) == {"rule", "chosen_run_id", "candidates", "skipped"}
+    assert set(d["selection"]) == {"rule", "chosen_run_id", "chosen_by_file", "candidates", "skipped"}
 
 
 def test_no_revision_dir(tmp_path):

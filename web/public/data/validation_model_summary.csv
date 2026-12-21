@@ -1,0 +1,18 @@
+design,unit_kind,model,role,n_units,mean_mae_plot_weighted,mean_mae_equal_environment,units_lower_mae_than_ridge,units_lowest_mae_of_main_models,mean_diff_vs_ridge_plot_weighted,ci_low_plot_weighted,ci_high_plot_weighted,decision_verdict_plot_weighted,mean_env_wins_vs_ridge
+repeated_grouped_splits,repetition,ridge,baseline,10,2.365101,2.399829,,0.0,,,,,
+repeated_grouped_splits,repetition,genomic_ridge,ml,10,2.261995,2.299426,10.0,4.0,-0.103106,-0.154875,-0.051336,beats ridge,0.597043
+repeated_grouped_splits,repetition,genomic_ridge_env_only,ablation,10,2.366996,2.40291,3.0,,0.001896,-0.006084,0.009876,no consistent difference,0.515712
+repeated_grouped_splits,repetition,genomic_ridge_genotype_only,ablation,10,2.406731,2.449275,4.0,,0.04163,-0.032934,0.116194,no consistent difference,0.463956
+repeated_grouped_splits,repetition,hgb,ml,10,2.273209,2.323541,8.0,6.0,-0.091892,-0.183039,-0.000746,beats ridge,0.595194
+repeated_grouped_splits,repetition,hgb_env_only,ablation,10,2.44614,2.482869,0.0,,0.08104,0.028577,0.133503,no consistent difference,0.45841
+repeated_grouped_splits,repetition,hgb_genotype_only,ablation,10,2.355367,2.402055,6.0,,-0.009734,-0.093875,0.074407,no consistent difference,0.51756
+rolling_years,year,ridge,baseline,3,2.390658,2.494637,,3.0,,,,,
+rolling_years,year,genomic_ridge,ml,3,2.479942,2.576391,0.0,0.0,,,,,0.353659
+rolling_years,year,genomic_ridge_env_only,ablation,3,2.395561,2.499707,0.0,,,,,,0.45122
+rolling_years,year,genomic_ridge_genotype_only,ablation,3,2.750598,2.837711,0.0,,,,,,0.268293
+rolling_years,year,hgb,ml,3,2.513254,2.596116,0.0,0.0,,,,,0.47561
+rolling_years,year,hgb_env_only,ablation,3,2.508221,2.583883,1.0,,,,,,0.45122
+rolling_years,year,hgb_genotype_only,ablation,3,2.778078,2.872544,0.0,,,,,,0.256098
+leave_location_out,held-out location,ridge,baseline,34,2.571213,2.598817,,7.0,,,,,
+leave_location_out,held-out location,genomic_ridge,ml,34,2.477321,2.504483,23.0,16.0,-0.093892,-0.191497,0.003714,no consistent difference,0.628676
+leave_location_out,held-out location,hgb,ml,34,2.53508,2.590201,19.0,11.0,-0.036133,-0.21422,0.141954,no consistent difference,0.547794
