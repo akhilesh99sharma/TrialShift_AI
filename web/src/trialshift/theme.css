@@ -38,7 +38,7 @@ body{font-family:var(--font-body)}
   .ts-baseline,.ts-baseline dl,.ts-credit{display:flex;align-items:center;justify-content:space-between}
   .ts-baseline{padding:1.35rem 0 1.7rem;border-top:1px solid #ffffff60;gap:1.5rem}
   .ts-baseline dl{gap:4vw}
-  .ts-baseline dl div{display:flex;flex-direction:column-reverse}
+  .ts-baseline dl div{display:flex;flex-direction:column-reverse;max-width:16rem}
   .ts-baseline dd{font-size:clamp(1.6rem,2.35vw,3rem);letter-spacing:-.04em;font-weight:500;line-height:1.25}
   .ts-baseline dt,.ts-credit small{color:#edf6ee;font-size:.9rem}
   .ts-credit{gap:.75rem}
@@ -66,12 +66,14 @@ body{font-family:var(--font-body)}
     .ts-media .scrim{background:linear-gradient(#031710cc,#02180fb8 42%,#00170df2)}
     .ts-actions{gap:.55rem}
     .ts-actions a{padding:0 .64rem;min-height:2.95rem;font-size:.84rem}
-    .ts-baseline{flex-direction:column;gap:1.35rem;align-items:stretch}
+    .ts-baseline{flex-direction:column;gap:.8rem;align-items:stretch;padding:1rem 0 1.1rem}
     .ts-credit{flex-direction:row;align-items:center;justify-content:flex-start}
-    .ts-credit small,.ts-baseline dt{font-size:.8rem}
+    .ts-credit small{font-size:.8rem}
+    .ts-baseline dt{font-size:.76rem;line-height:1.25}
     .ts-play{font-size:.81rem;flex-shrink:0;padding:0 .75rem}
-    .ts-baseline dl{gap:.5rem}
-    .ts-baseline dd{font-size:clamp(1rem,4.6vw,1.7rem)}
+    .ts-baseline dl{display:grid;grid-template-columns:1fr 1fr;gap:.6rem .9rem}
+    .ts-baseline dl div{max-width:none}
+    .ts-baseline dd{font-size:clamp(1rem,4.4vw,1.45rem);line-height:1.15}
     .ts-banner:after{background:#031810c2}
     .ts-methods{padding:1.5rem}
   }

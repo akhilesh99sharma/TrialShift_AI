@@ -23,6 +23,14 @@ export function landingSummaryPlugin(root = process.cwd()) {
       nCounties: summary?.observed_baseline?.n_regions,
       projectedPeriod: manifest?.period,
       baselineYears: method?.baseline?.years,
+      usableLocations: summary?.trial?.usable_locations,
+      usableLocationYears: summary?.trial?.usable_location_years,
+      // Ensemble means per pathway, production weights fixed (summary_metrics.scenario_ensembles).
+      shareAboveWeighted: {
+        observed: summary?.observed_baseline?.share_above_weighted,
+        ssp245: summary?.scenario_ensembles?.ssp245?.share_above_weighted,
+        ssp585: summary?.scenario_ensembles?.ssp585?.share_above_weighted,
+      },
     });
     if (!result.ok) throw new Error("landing summary invalid: " + result.errors.join("; "));
     cached = result.value;

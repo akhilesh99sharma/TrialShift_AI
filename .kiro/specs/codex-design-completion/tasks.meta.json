@@ -1,0 +1,60 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Reproduce and measure the overflow (~15 min)": [
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797972556573
+      },
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797972654307
+      }
+    ],
+    "1.2 Fix the overflow by layout and spacing only (~45 min)": [
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797972657040
+      },
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797973117734
+      }
+    ],
+    "1.3 Run unit tests, build and bundle check (~10 min)": [
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797973120309
+      },
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797973164121
+      }
+    ],
+    "1.4 Run the full Playwright and viewport suites (~25 min)": [
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797973167120
+      },
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797975368715
+      }
+    ],
+    "1.5 Commit Requirement 1 alone on `design/codex-revision` (~10 min)": [
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797975372201
+      }
+    ]
+  }
+}

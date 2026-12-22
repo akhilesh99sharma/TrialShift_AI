@@ -8,6 +8,8 @@ const FOCUS = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visi
 const SERIF = "ts-display";
 
 const VIDEO = `${import.meta.env.BASE_URL}video/drone-corn-plots-900`;
+/** Same format as the Climate map sentence, so the two pages always agree. */
+const pct = (x: number) => `${(x * 100).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
 
 
 function useHeroVideo() {
@@ -62,7 +64,8 @@ function useHeroVideo() {
 }
 
 export function Landing() {
-  const { nCounties, projectedPeriod, baselineYears } = landingSummary;
+  const { nCounties, projectedPeriod, baselineYears, usableLocations, usableLocationYears, shareAboveWeighted: share } = landingSummary;
+  const period = projectedPeriod.replace("-", "\u2013");
   const { videoNode, button } = useHeroVideo();
   return (
     <div className="flex flex-col">
@@ -88,10 +91,17 @@ export function Landing() {
           </p>
         </div>
         <div className="ts-baseline">
-          <dl>
+          <dl aria-label="Study summary">
             <div><dt>U.S. counties</dt><dd>{nCounties.toLocaleString("en-US")}</dd></div>
-            <div><dt>Historical</dt><dd>{baselineYears.join("–")}</dd></div>
-            <div><dt>Projected</dt><dd>{projectedPeriod.replace("-", "–")}</dd></div>
+            <div>
+              <dt>Trial locations ({usableLocationYears.toLocaleString("en-US")} location-years)</dt>
+              <dd>{usableLocations.toLocaleString("en-US")}</dd>
+            </div>
+            <div><dt>Production beyond the trial climate cutoff, {baselineYears.join("\u2013")}</dt><dd>{pct(share.observed)}</dd></div>
+            <div>
+              <dt>Same cutoff, {period} (SSP2-4.5 / SSP5-8.5)</dt>
+              <dd>{pct(share.ssp245)} / {pct(share.ssp585)}</dd>
+            </div>
           </dl>
           <div className="ts-credit">{button}<small>Drone footage by {imageCredit("drone-corn-plots")}</small></div>
         </div>
