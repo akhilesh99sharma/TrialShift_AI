@@ -15,6 +15,10 @@ Status values: `verified` (existence, access path and the listed facts read from
 | 5. Soil (G2F first, gSSURGO fallback) | verified (G2F files) | no | no | 0.0001 GB |
 | 6. U.S. Census Gazetteer (county centroids) | verified | no | no | 141,614 bytes, acquired |
 | 7. U.S. Census cartographic boundary file (county shapes, Showcase maps) | verified (HTTP 200, size read; terms text not read) | no | no | 914,474 bytes, acquired 2026-12-08 |
+| 9. USDA NASS Cropland Data Layer, NY 2022 and 2023 (Phase 5) | verified | no | no | 0.753 GB, acquired 2026-12-21 |
+| 10. USDA NASS Crop Sequence Boundaries 2016-2023 (Phase 5) | verified (licence text not found) | no | no | 3.505 GB, acquired 2026-12-21 |
+| 11. NRCS SSURGO, 15 NY survey areas (Phase 5) | verified (NRCS page blocked, file metadata read) | no | no | 0.586 GB, acquired 2026-12-21 |
+| 12. Census Places Gazetteer 2026 and 1:500,000 boundaries, NY (Phase 5) | verified (terms text not located) | no | no | 0.0126 GB, acquired 2026-12-21 |
 
 ## 1. G2F training data (Genomes to Fields)
 - Status: verified. License: not yet verified.
@@ -117,6 +121,27 @@ Status values: `verified` (existence, access path and the listed facts read from
 - `outputs/climate_gap/county_production.csv` (997 rows, about 55 KB): `production_bu_mean_annual` (bushels per year, the 1995-2014 mean of the NASS county corn-for-grain production over the years with a published value, from `data/processed/nass_county_corn.parquet`), `n_years_published`, and `production_weight_normalized` (copied unchanged from `coverage_observed.csv`; sums to 1). A county without a published value would stay empty, not zero (none is empty in this run). No monetary value is computed or exported.
 - Evidence: the production export is OBSERVED; the profile export carries PROJECTED as its manifest label because it holds both groups, with the per-row `evidence_observed` and `evidence_change` columns naming each group. Both are aggregate county values; no G2F record-level field is read or written. Licence and redistribution status follow the source rows above (NASS Terms of Service text not read; Daymet and LOCA2 as listed in `docs/IP_REGISTER.md`).
 
+## 9. USDA NASS Cropland Data Layer, New York 2022 and 2023 (Phase 5 pilot)
+- Status: verified 2026-12-21 (Requirement 42). Download within the 5 GB gate (D-053). Full evaluation: `docs/phase5_data_evaluation.md` section 1; registry key `cdl_ny`.
+- Source: https://www.nass.usda.gov/Research_and_Science/Cropland/Release/index.php ; state files from the CropScape service `GetCDLFile?year=<Y>&fips=36` (`https://nassgeodata.gmu.edu/webservice/nass_data_cache/byfips/CDL_<Y>_36.tif`). Releases 2008 to 2025 exist; 2022 and 2023 fetched.
+- Licence: NASS 2023 NY metadata, `Use_Constraints`: "considered public domain and free to redistribute"; "The USDA NASS does not warrant any conclusions drawn from these data."
+- Grid: 30 m, Albers Conical Equal Area on NAD83; both years 22,229 x 16,925 cells, tie point (1324215, 2658585), so they combine cell by cell. The 2024 and 2025 grids were not checked.
+- Size: 376,363,658 B per year (2 files, 0.753 GB), sha256 in `outputs/raw_checksums.json`, files under `data/raw/nass_cdl/`.
+- Known limitations: NY 2023 accuracy for FSA crops 74.6 percent, kappa 0.678; 30 m classification, not a field survey.
+## 10. USDA NASS Crop Sequence Boundaries 2016-2023 (Phase 5 pilot)
+- Status: verified 2026-12-21; licence text not found. Registry key `csb`; evaluation section 2.
+- Source: https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php ; file `NationalCSB_2016-2023_rev23.zip`, 3,505,346,935 B, national only (5.58 GB unpacked). The 2018-2025 window (3,758,023,527 B) would have taken the total above 5 GB.
+- Content: file geodatabase `CSB1623.gdb`, feature class `national1623`: `CSBID`, `CSBACRES`, `CDL2016` to `CDL2023`, `STATEFIPS`, `CNTYFIPS`, `INSIDE_X`, `INSIDE_Y`, `Shape_Area`.
+- Known limitations: estimated field boundaries from imagery; not ownership, tax parcels or permission; derived from the CDL. Files under `data/raw/nass_csb/`.
+## 11. NRCS SSURGO, 15 New York survey areas (Phase 5 pilot)
+- Status: verified 2026-12-21 from the download service and the file metadata; the nrcs.usda.gov pages returned HTTP 403. Registry key `ssurgo_ny`; evaluation section 3.
+- Source: Web Soil Survey export zips `wss_SSA_<area>_[<date>].zip` for NY011, NY037, NY045, NY051, NY053, NY055, NY065, NY067, NY069, NY073, NY099, NY101, NY117, NY121 and NY664 (Niagara); dates 2026-08-31 to 2026-09-03. Total 585,572,172 B, files under `data/raw/ssurgo/`.
+- Licence: file metadata `Use_Constraints`: acknowledge USDA NRCS as the source; not a primary regulatory tool; "This is public information".
+- Known limitations: map units mix components; aggregated fields summarise them; water and urban units have no rating; survey scale and age differ by county.
+## 12. U.S. Census Places Gazetteer 2026 and 1:500,000 boundaries, New York (Phase 5 pilot)
+- Status: verified 2026-12-21; terms text not located (federal work, public domain by the federal-work rule). Registry key `census_places_ny`; evaluation section 4.
+- Files under `data/raw/census/`: `2026_gaz_place_36.txt` (134,191 B), `cb_2021_us_county_500k.zip` (11,838,247 B), `cb_2021_36_place_500k.zip` (617,346 B). The 500k county file replaces the 1:20,000,000 file for the pilot clip.
+- Known limitations: the Gazetteer point is a representative point, not a town centre; 500k boundaries are generalised.
 ## Acquisition summary and checksum references (task 12.2, 2026-12-06)
 Counted from `outputs/raw_checksums.json` (schema 1, 1,262 entries, each with `sha256`, `size_bytes`, `mtime_ns`):
 

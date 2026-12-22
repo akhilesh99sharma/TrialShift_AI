@@ -384,6 +384,184 @@ sources:
     unverified:
       - item: "Terms text on the Census Gazetteer web page"
         reason: "Not read. Public-domain status rests on the federal-government-work rule."
+  # Phase 5 pilot sources (2026-12-21, Requirement 42; evaluation in docs/phase5_data_evaluation.md)
+  cdl_ny:
+    name: "USDA NASS Cropland Data Layer, New York state files, 2022 and 2023 (Phase 5 pilot)"
+    role: "pilot_crop_history_raster"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_ny23.htm"
+    verification_date: "2026-12-21"
+    release: "CDL 2008-2025 listed on the NASS release page (last modified 2026-06-12); 2022 and 2023 fetched"
+    version: "2022 and 2023 (30 m); 2024 and 2025 are 10 m generation per the release page"
+    doi: "none"
+    access_method: "CropScape service GetCDLFile?year=<Y>&fips=36 returns https://nassgeodata.gmu.edu/webservice/nass_data_cache/byfips/CDL_<Y>_36.tif (anonymous HTTPS, supports Range; the server closed one stream at 310 MB so the fetch resumes)."
+    license: "Public domain. NASS metadata Use_Constraints: The USDA NASS Cropland Data Layer is provided to the public as is and is considered public domain and free to redistribute. The USDA NASS does not warrant any conclusions drawn from these data."
+    requires_registration: false
+    requires_api_key: false
+    download_size_gb: 0.7527
+    on_disk_size_gb: 1.0
+    cpu_hours: 0.5
+    peak_ram_gb: 8
+    size_basis: "MEASURED: Content-Length 376,363,658 B per year, two years. National zips are about 2 GB per year and were not fetched."
+    objectives: [WHERE, WHAT_NEXT]
+    variables:
+      - "crop class code per 30 m pixel (corn 1, soybeans 5, and the NASS code list)"
+    missing:
+      - "2024 and 2025 grid for the CropScape files not verified (not downloaded)"
+      - "Confidence layer not fetched (national only, 6.2 GB)"
+    units:
+      cell: "30 m x 30 m"
+      crs: "Albers Conical Equal Area, standard parallels 29.5 and 45.5, central meridian -96, origin 23 N, NAD83; 2022 and 2023 files are 22,229 x 16,925 cells with tie point (1324215, 2658585)"
+    coverage:
+      years: "2022, 2023 fetched"
+      geography: "New York state bounding box"
+    limitations:
+      - "Statewide 2023 NY accuracy for FSA crops 74.6 percent correct, kappa 0.678 (NASS metadata). Producer accuracy generally 85 to 95 percent for major crops."
+      - "A classified 30 m pixel is not a field survey; non-agricultural classes depend on NLCD."
+      - "Annual crop maps do not show ownership, permission or management."
+    verified_facts:
+      - fact: "Release page lists CDL 2008 to 2025; 2023 national zip 2,059,094,665 B (HEAD)"
+        url: "https://www.nass.usda.gov/Research_and_Science/Cropland/Release/index.php"
+      - fact: "NY 2023 metadata: public domain statement, 30 m Albers grid, accuracy report"
+        url: "https://www.nass.usda.gov/Research_and_Science/Cropland/metadata/metadata_ny23.htm"
+    unverified:
+      - item: "Grid of 2024 and 2025 CropScape files"
+        reason: "Not downloaded; same byte size as earlier years suggests the same grid, which is an inference."
+  csb:
+    name: "USDA NASS Crop Sequence Boundaries 2016-2023 (national file; New York clip in Phase 5)"
+    role: "pilot_field_boundary_estimates"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php"
+    verification_date: "2026-12-21"
+    release: "Eight-year windows 2008-2015 to 2018-2025; page says 2018-2025 released 2026-03-27, current version v2024; fetched the 2016-2023 window (rev23)"
+    version: "NationalCSB_2016-2023_rev23"
+    doi: "none"
+    access_method: "Anonymous HTTPS from https://www.nass.usda.gov/sites/default/files/Research_and_Science/Crop-Sequence-Boundaries/datasets/NationalCSB_2016-2023_rev23.zip ; national files only, no state subset."
+    license: "NOT CONFIRMED. The NASS page says the product is open source and the data are a USDA federal work, but no licence or use-constraint text was found on the page or the metadata page, and the GitHub licence endpoint returned 404."
+    requires_registration: false
+    requires_api_key: false
+    download_size_gb: 3.5053
+    on_disk_size_gb: 5.6
+    cpu_hours: 0.5
+    peak_ram_gb: 8
+    size_basis: "MEASURED: Content-Length 3,505,346,935 B; unpacked 5.58 GB (zip listing). The 2018-2025 file is 3,758,023,527 B and would pass the 5 GB gate."
+    objectives: [WHERE, WHAT_NEXT]
+    variables:
+      - "CSBID, CSBACRES, CDL2016 to CDL2023 (majority CDL class per polygon and year), STATEFIPS, STATEASD, ASD, CNTY, CNTYFIPS, INSIDE_X, INSIDE_Y, Shape_Length (m), Shape_Area (m2)"
+    missing:
+      - "CRS of the geodatabase not stated on the metadata page; read when opened"
+      - "Licence text"
+    units:
+      area: "CSBACRES acres; Shape_Area square metres"
+      geometry: "polygons in a file geodatabase (CSB1623.gdb, feature class national1623)"
+    coverage:
+      years: "2016 to 2023 crop sequence"
+      geography: "contiguous United States; New York clipped after download"
+    limitations:
+      - "Estimated crop-field boundaries from satellite imagery and public data. They are not ownership boundaries or tax parcels, and do not come from producers or FSA."
+      - "Derived from the CDL, so CDL classification errors carry into every polygon."
+      - "A field boundary cannot make Daymet (1 km) or LOCA2 (about 6 km) projections field-specific."
+    verified_facts:
+      - fact: "Page text on estimated boundaries, not ownership; release dates; file list"
+        url: "https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/index.php"
+      - fact: "Metadata field list and CDL code table"
+        url: "https://www.nass.usda.gov/research-and-science/crop-sequence-boundaries/metadata-crop-sequence-boundaries-2025"
+    unverified:
+      - item: "Licence text"
+        reason: "No explicit text found; federal-work status assumed. Ask NASS before redistribution."
+      - item: "CRS and pixel-to-polygon scale"
+        reason: "Not opened yet (needs a GDAL reader)."
+  ssurgo_ny:
+    name: "NRCS SSURGO, 15 New York survey areas (Web Soil Survey export; Phase 5 pilot)"
+    role: "pilot_soil_properties"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://websoilsurvey.sc.egov.usda.gov/"
+    verification_date: "2026-12-21"
+    release: "Survey-area save dates 2026-08-31 to 2026-09-03 (Soil Data Access sacatalog.saverest); NY011 metadata publication date 20250902"
+    version: "per survey area; Niagara is NY664"
+    doi: "none"
+    access_method: "Anonymous GET https://websoilsurvey.sc.egov.usda.gov/DSD/Download/Cache/SSA/wss_SSA_<area>_[<date>].zip (HEAD returns 405). Area list and dates from POST https://sdmdataaccess.sc.egov.usda.gov/Tabular/post.rest. The nrcs.usda.gov pages returned HTTP 403 and were not read."
+    license: "Use_Constraints in the file metadata: the USDA NRCS should be acknowledged as the data source in products derived from these data; not designed for use as a primary regulatory tool; this is public information."
+    requires_registration: false
+    requires_api_key: false
+    download_size_gb: 0.5856
+    on_disk_size_gb: 1.5
+    cpu_hours: 0.5
+    peak_ram_gb: 8
+    size_basis: "MEASURED: Content-Length of the 15 zips, 585,572,172 B total (19,972,457 to 67,567,237 B each)."
+    objectives: [WHERE, WHAT_NEXT]
+    variables:
+      - "mapunit.muacres"
+      - "muaggatt.aws0150wta (available water storage 0-150 cm, cm), drclassdcd (dominant drainage class), flodfreqdcd (dominant flooding frequency)"
+      - "soilmu_a_<area> polygons (shapefile)"
+    missing:
+      - "Non-soil map units (water, urban) have no rating"
+      - "Statewide gSSURGO not fetched; its size was not readable (NRCS site blocked the client)"
+    units:
+      coordinates: "decimal degrees, WGS84 (metadata)"
+      aws0150wta: "cm of water in the top 150 cm"
+      area: "acres"
+    coverage:
+      geography: "15 NY counties, survey area per county"
+      scale: "survey-specific; NY011 cites a 1:15,840 source atlas, others not read"
+    limitations:
+      - "A map unit contains several components; aggregated fields summarise them and are not point values."
+      - "Soil rating is not drainage works, irrigation, access or management."
+      - "Survey ages differ by county."
+    verified_facts:
+      - fact: "Use constraints, publication date and source scale read from soil_metadata_ny011.txt inside the NY011 zip"
+        url: "https://websoilsurvey.sc.egov.usda.gov/"
+      - fact: "Survey areas and save dates from sacatalog"
+        url: "https://sdmdataaccess.sc.egov.usda.gov/"
+    unverified:
+      - item: "Terms text on the NRCS SSURGO page"
+        reason: "nrcs.usda.gov returned HTTP 403 to this client."
+      - item: "Source scale for the other 14 areas"
+        reason: "Not read."
+  census_places_ny:
+    name: "U.S. Census Bureau 2026 Gazetteer, places, New York, and 1:500,000 cartographic boundaries (Phase 5 pilot)"
+    role: "pilot_place_reference_points_and_county_boundaries"
+    status: verified
+    full_archive_override: false
+    verification_url: "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+    verification_date: "2026-12-21"
+    release: "Gazetteer 2026 vintage (file dated 2026-09-08); cartographic boundaries GENZ2021 (dated 2022-04-25)"
+    version: "2026_gaz_place_36.txt; cb_2021_us_county_500k.zip; cb_2021_36_place_500k.zip"
+    doi: "none"
+    access_method: "Anonymous HTTPS from https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_gaz_place_36.txt and https://www2.census.gov/geo/tiger/GENZ2021/shp/ ."
+    license: "Census data are a federal government work, public domain in the United States (17 U.S.C. 105). A search of the Gazetteer and API terms pages found no explicit public-domain sentence; the status rests on the federal-work rule."
+    requires_registration: false
+    requires_api_key: false
+    download_size_gb: 0.0125
+    on_disk_size_gb: 0.05
+    cpu_hours: 0.5
+    peak_ram_gb: 8
+    size_basis: "MEASURED: 134,191 B Gazetteer; 11,838,247 B county 500k; 617,346 B NY places 500k. National Places zip 1,214,650 B (not fetched)."
+    objectives: [WHERE, WHAT_NEXT]
+    variables:
+      - "GEOID, name, land and water area, INTPTLAT, INTPTLONG (representative point)"
+      - "place and county polygons (shapefile)"
+    missing:
+      - "Terms text not located"
+    units:
+      coordinates: "decimal degrees; boundaries NAD83 geographic"
+      scale: "1:500,000 generalised boundaries"
+    coverage:
+      geography: "New York places; all US counties in the 500k file"
+    limitations:
+      - "The Gazetteer point is a Census representative point, not a town centre. No pin is placed at a town centre."
+      - "1:500,000 boundaries serve clipping and rough distance, not surveying."
+    verified_facts:
+      - fact: "Gazetteer page lists vintages 1990 to 2026 and the places file"
+        url: "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+      - fact: "2026 NY places file HTTP 200, Last-Modified 2026-09-08"
+        url: "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_gaz_place_36.txt"
+    unverified:
+      - item: "Terms text on the Census pages"
+        reason: "No public-domain sentence found on the pages searched."
 # ---------------------------------------------------------------------------
 # Ingest subset settings (task 4.3). Read by trialshift.ingest.* adapters. Values are the planned
 # regional and temporal SUBSET; file names and column names marked "unverified" must be confirmed

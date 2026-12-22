@@ -22,3 +22,29 @@ phase3:
     consistent_within_cutoff: 53
     consistent_already_outside: 25
     flagged_any: 201
+# Phase 5 site-selection parameters (task 21; D-052 to D-056). Research choices, not tuned on results.
+phase5:
+  pilot_fips: ["36011", "36037", "36045", "36051", "36053", "36055", "36063", "36065", "36067", "36069", "36073", "36099", "36101", "36117", "36121"]
+  crs: "EPSG:5070"                         # area-preserving CONUS Albers for all land calculations
+  zones:
+    min_corn_years: 4                      # CSB field kept when corn is the majority crop in >= 4 of 8 years (2016-2023)
+    adjacency_gap_m: 100                   # fields closer than this are treated as adjoining
+    min_zone_area_ha: 40                   # minimum contiguous usable area of a zone
+    climate_tolerance_sd: 0.5              # county climates closer than this (standardized distance) share a climate class
+    aws_bins_cm: [0, 15, 22, 1000]         # SSURGO aws0150wta bins (cm): low, medium, high
+    drainage_groups:
+      well: ["Excessively drained", "Somewhat excessively drained", "Well drained", "Moderately well drained"]
+      poor: ["Somewhat poorly drained", "Poorly drained", "Very poorly drained"]
+    excluded_soil_names: ["water", "urban land", "pits", "dumps", "made land", "quarr"]
+  labels:
+    max_label_km: 15                       # beyond this the zone gets "no useful nearby place"
+    reference: "boundary"                  # distance to the Census place boundary (cb_2021_36_place_500k)
+  portfolio:
+    random_draws: 200
+    seed: 303
+  selector:
+    prior_window_years: 10                 # seasons Y-10 .. Y-1 describe candidates and targets
+    held_out_seasons: [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023]
+    random_draws: 200
+    seed: 303
+    min_wins: 7                            # decision rule: wins needed out of 10 seasons

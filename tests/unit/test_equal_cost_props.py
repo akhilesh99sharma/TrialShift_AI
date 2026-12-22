@@ -87,16 +87,21 @@ def _check_p6(pw, ks):
 def _check_p7(pw, ks):
     cells = fw.run_equal_cost(pw, ks, SEEDS)
     ks = sorted(cells)
+    # Hypothesis generates distances up to ~9e15 (> 2**52) where one float64 ulp is >= 0.5, so a fixed
+    # 1e-12 absolute slack is below rounding noise (the mean of draws can land 1 ulp outside p5/p95).
+    # Scale-aware tolerance: 1e-12 relative to the largest distance (min 1.0). Allocation code unchanged.
+    scale = max(1.0, float(np.max(pw.problem.cand_distance)), float(np.max(pw.problem.base_distance)))
+    tol = 1e-12 * scale
     for c in cells.values():
         gains = [s.gain for s in c.greedy.trace]
-        assert all(x >= y - 1e-12 for x, y in zip(gains, gains[1:]))
+        assert all(x >= y - tol for x, y in zip(gains, gains[1:]))
         r = c.by_name["random"]
         assert r["n_seeds"] >= 100
-        assert r["coverage_p5"] <= r["coverage_mean"] + 1e-12 <= r["coverage_p95"] + 2e-12
+        assert r["coverage_p5"] <= r["coverage_mean"] + tol <= r["coverage_p95"] + 2 * tol
     for a, b in zip(ks, ks[1:]):
         sa, sb = cells[a].greedy.selected, cells[b].greedy.selected
         assert sb[:len(sa)] == sa
-        assert cells[a].greedy.coverage <= cells[b].greedy.coverage + 1e-12
+        assert cells[a].greedy.coverage <= cells[b].greedy.coverage + tol
 
 
 @SET

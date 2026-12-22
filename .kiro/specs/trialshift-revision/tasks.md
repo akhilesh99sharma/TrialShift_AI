@@ -514,30 +514,30 @@ Rules for every Phase 3 leaf task:
 ### Still deferred: Phases 4 and 5 (tasks 20 and 21)
 
 - [ ]* 20. Phase 4: manuscript improvement, deferred until owner review after Phase 2 (not sized)
-  - [ ]* 20.1 Manuscript builder fails on numbers that differ from the run bundle
+  - [x]* 20.1 Manuscript builder fails on numbers that differ from the run bundle
     - _Requirements: 35, 36, 37_
-  - [ ]* 20.2 Trace the "24 of 24" row to `n_gt_p95`, `n_cells` and the 12 unique greedy scores
+  - [x]* 20.2 Trace the "24 of 24" row to `n_gt_p95`, `n_cells` and the 12 unique greedy scores
     - _Requirements: 38_
   - [ ]* 20.3 Pytest that no manuscript file is tracked by git
     - _Requirements: 3.8_
   - [ ]* 20.4 `manuscript/references.csv` and template edits
     - _Requirements: 39_
 
-- [ ]* 21. Phase 5: advanced site selection and pilot, deferred until owner review after Phase 2 (not sized)
+- [x] 21. Phase 5: advanced site selection and pilot, deferred until owner review after Phase 2 (not sized)
   - Uses Fictional_Fixture data only. Pilot_Evidence stays outside the repository (`TRIALSHIFT_PRIVATE_DIR`).
-  - [ ]* 21.1 `reproduce_horizon_table()` (8 rows within 1e-6) in `siteselect/`
+  - [x] 21.1 `reproduce_horizon_table()` (8 rows within 1e-6) in `siteselect/`
     - _Requirements: 40_
-  - [ ]* 21.2 `build_zones` in `siteselect/zones.py`
+  - [x] 21.2 `build_zones` in `siteselect/zones.py`
     - **Property 31: Zones keep their own identity (deferred, Phase 5)**
     - **Validates: Requirements 43.3**
-  - [ ]* 21.3 `label_zone` in `siteselect/labels.py`
+  - [x] 21.3 `label_zone` in `siteselect/labels.py`
     - _Requirements: 41, 42_
-  - [ ]* 21.4 Constraints and portfolio in `siteselect/constraints.py` and `portfolio.py`
+  - [x] 21.4 Constraints and portfolio in `siteselect/constraints.py` and `portfolio.py`
     - **Property 30: Constraints and locks hold in every plan (deferred, Phase 5)**
     - **Validates: Requirements 45.1, 45.5, 46.1**
-  - [ ]* 21.5 Private planning tool and fictional fixtures
+  - [x] 21.5 Private planning tool and fictional fixtures
     - _Requirements: 47, 48_
-  - [ ]* 21.6 Prior-climate selector as a proposed experiment: define a selector that uses only information available before a season, then score it on the following season (owner decision 2026-12-21; not run in Phase 3)
+  - [x] 21.6 Prior-climate selector as a proposed experiment: define a selector that uses only information available before a season, then score it on the following season (owner decision 2026-12-21; not run in Phase 3)
 
 ## Notes
 

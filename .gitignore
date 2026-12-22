@@ -40,3 +40,5 @@ logs/
 *.log
 
 manuscript/
+# 2026 G2F competition archive: kept separate from the original study (owner decision 2026-12-21)
+/2026_G2F_GxE_Prediction_Competition_Data*.zip

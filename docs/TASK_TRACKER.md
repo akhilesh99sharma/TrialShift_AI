@@ -282,3 +282,19 @@ None recorded. Items blocked by a pending Decision_Gate are marked "blocked (gat
 | R-117 | 19.31 Phase 3 checkpoint: pytest 1150 passed, tsc and web unit tests pass, originals sha256 unchanged, effort recorded | REQUIRED | P3 | completed 2026-12-21 |
 | R-118 | Phase 3 owner decisions applied (2026-12-21): benchmark exports published, selector deferred to Phase 5, reporting checks appended to the Phase 3 report | REQUIRED | P3 | completed 2026-12-21 |
 | R-119 | Website split-dependent wording: validation summary and paired site-clustered exports, generated sentence in claims.ts, unit tests updated | REQUIRED | P3 | completed 2026-12-21 |
+| R-120 | Phase 4: revised manuscript (manuscript/revised/manuscript_revised.md, .docx, .html, .pdf) built from existing outputs only; build fails on untraced or differing numbers (traceability.csv, 925 rows, 0 failures) | OPTIONAL | P4 | completed 2026-12-21 |
+| R-121 | Phase 4: revised figures (4 main, 3 supplementary; vector PDF and 300-dpi PNG) and tables, plotted from existing CSVs | OPTIONAL | P4 | completed 2026-12-21 |
+| R-122 | Phase 4: references_revised.bib and .ris (original DOI-verified list plus 5 entries verified against Crossref, arXiv and the JMLR page) | OPTIONAL | P4 | completed 2026-12-21 |
+| R-123 | Phase 4: supplementary.md, .docx, .pdf, REVISION_NOTES.md and title_alternatives.md | OPTIONAL | P4 | completed 2026-12-21 |
+| H-004 | Effort P4: Phase 4 revised manuscript, figures, references, supplement and notes; no refit or rerun | EFFORT | P4 | hours=1.1 |
+| R-124 | Phase 5 job A: evaluate and download NY public layers (CDL 2022-2023, CSB 2016-2023, SSURGO 15 areas, Census Places 2026); docs/phase5_data_evaluation.md; 4.856 GB of 5 GB gate; SSURGO county summary | REQUIRED | P5 | completed 2026-12-21 |
+| R-125 | Phase 5 job A: pilot clip of CDL, CSB, SSURGO and Places to the 15 NY counties (needs geopandas, rasterio, pyogrio, approx. 64 MB wheels) | REQUIRED | P5 | authorized, execution deferred until owner review after Phase 2; blocked: library install needs owner approval |
+| R-126 | P5 job B: install geopandas/rasterio/pyogrio/shapely/pyproj (D-055) and pilot extract (CDL, CSB, places) for 15 NY counties | REQUIRED | P5 | completed 2026-12-21 |
+| R-127 | P5 task 21.1: reproduce_horizon_table() entry point in siteselect (8 rows within 1e-6) | REQUIRED | P5 | completed 2026-12-21 |
+| R-128 | P5 tasks 21.2-21.3: build_zones and label_zone, NY pilot zones run ceacbaca (Property 31) | REQUIRED | P5 | completed 2026-12-21 |
+| R-129 | P5 task 21.4: constraints and portfolio on Fictional_Fixture, demo run a31f5b44 (Property 30) | REQUIRED | P5 | completed 2026-12-21 |
+| R-130 | P5 task 21.6: prior-climate selector A11 pre-registered (D-056) and run d3ae6417 | REQUIRED | P5 | completed 2026-12-21 |
+| R-131 | P5 task 21.5: offline private planning tool (scripts/plan_trials.py, siteselect/private_tool.py), CSV template and FICTIONAL example, 14 tests; property-7 test tolerance fix (test only) | REQUIRED | P5 | authorized, execution deferred until owner review after Phase 2; completed 2026-12-21 |
+| R-132 | P5 task 21 and checkpoint: docs/revision_phase5_report.md, pytest, tsc, web unit tests, check_public_data, originals guard (no original changed) | REQUIRED | P5 | authorized, execution deferred until owner review after Phase 2; completed 2026-12-21 |
+| H-005 | Effort P5: Phase 5 actual hours: jobs A and B 4.5 h plus job C 1.0 h | EFFORT | P5 | hours=5.5 |
+| R-133 | Phase 5 closeout: A11 weight discrepancy documented, regression test, archive ignore rule, weather feasibility, interview plan | REQUIRED | P5 | completed 2026-12-21 |
