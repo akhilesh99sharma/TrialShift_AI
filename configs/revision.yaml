@@ -48,3 +48,20 @@ phase5:
     random_draws: 200
     seed: 303
     min_wins: 7                            # decision rule: wins needed out of 10 seasons
+  weather_pilot:                           # A12: cell-level weather pilot (Cayuga 36011, Steuben 36101), fixed 2026-12-21
+    fips: ["36011", "36101"]
+    expected_zones: 243
+    max_cells_per_zone: 4                  # flag a zone whose fields fall in more than this many Daymet cells
+    max_extent_km: 5.0                     # ... or whose fields are farther apart than this
+    rep_field_min_share: 0.5               # representative field: area >= this share of the zone's largest field
+    grid_offset_m: [250, 500]              # Daymet cell edges: x = 250 + 1000 i, y = 500 + 1000 j (checked on 1,216 cached files)
+    daymet_lcc: "+proj=lcc +lat_1=25 +lat_2=60 +lat_0=42.5 +lon_0=-100 +ellps=WGS84 +units=m +no_defs"
+    max_download_bytes: 100000000
+    est_bytes_per_file: 269620
+    request_delay_s: 1.0
+    topk: [10, 20]
+    select_k: [5, 10]
+    spearman_min: 0.9                      # decision rule: finer weather matters below this ...
+    top10_overlap_max: 7                   # ... or when the top-10 overlap is at most this ...
+    select10_overlap_max: 7                # ... or when the k = 10 selection overlap is at most this
+    baseline_years: [1995, 2014]

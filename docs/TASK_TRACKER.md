@@ -298,3 +298,5 @@ None recorded. Items blocked by a pending Decision_Gate are marked "blocked (gat
 | R-132 | P5 task 21 and checkpoint: docs/revision_phase5_report.md, pytest, tsc, web unit tests, check_public_data, originals guard (no original changed) | REQUIRED | P5 | authorized, execution deferred until owner review after Phase 2; completed 2026-12-21 |
 | H-005 | Effort P5: Phase 5 actual hours: jobs A and B 4.5 h plus job C 1.0 h | EFFORT | P5 | hours=5.5 |
 | R-133 | Phase 5 closeout: A11 weight discrepancy documented, regression test, archive ignore rule, weather feasibility, interview plan | REQUIRED | P5 | completed 2026-12-21 |
+| R-134 | Supplement S11 prior-climate selector (A11) with weight sensitivity; main-text pointer; v1 preserved | REQUIRED | P4 | completed 2026-12-21 |
+| R-135 | Task 2: limited historical weather pilot, Cayuga and Steuben (A12, D-058): 243 zones, 240 Daymet cells, 64.5 MB downloaded, run f2c775e3 | REQUIRED | P5 | completed 2026-12-21 |
