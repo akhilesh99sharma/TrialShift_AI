@@ -86,6 +86,16 @@
       "licence": "Public domain (work of the U.S. federal government)",
       "licence_url": "https://www.usa.gov/government-works",
       "source_url": "https://commons.wikimedia.org/wiki/File:NRCSIL00018_-_Illinois_(4143)(NRCS_Photo_Gallery).jpg"
+    },
+    {
+      "id": "drone-corn-plots",
+      "original": "drone-corn-plots.jpg",
+      "role": "hero",
+      "alt": "Drone view flying low over green maize trial plots under a cloudy summer sky",
+      "author": "Akhilesh Sharma",
+      "licence": "All rights reserved, original footage by the project author",
+      "licence_url": "https://github.com/akhilesh99sharma/TrialShift_AI",
+      "source_url": "https://github.com/akhilesh99sharma/TrialShift_AI"
     }
   ]
 }

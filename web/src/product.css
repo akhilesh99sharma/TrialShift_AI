@@ -171,3 +171,43 @@
     transition: transform 0.15s ease;
   }
 }
+
+/* ---------- Landing hero scrim ---------- */
+/* Phones and tablets: a light fade under the header and solid white where the headline overlaps the photo. */
+.landing-scrim {
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0.8) 0%, rgb(255 255 255 / 0) 16%, rgb(255 255 255 / 0) 48%, rgb(255 255 255 / 0.85) 68%, #fff 78%, #fff 100%);
+}
+/* From 1024 px: solid white under the headline (aligned with the 90rem shell), then a long soft fade into the photo. */
+@media (min-width: 64rem) {
+  .landing-scrim {
+    --text-edge: calc(max(0px, (100% - 90rem) / 2) + 26rem);
+    background:
+      linear-gradient(to right, #fff 0, #fff var(--text-edge), rgb(255 255 255 / 0.9) calc(var(--text-edge) + 8rem), rgb(255 255 255 / 0.45) calc(var(--text-edge) + 8rem + 12%), rgb(255 255 255 / 0) calc(var(--text-edge) + 8rem + 30%)),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.9) 0, rgb(255 255 255 / 0) 14%, rgb(255 255 255 / 0) 86%, rgb(255 255 255 / 0.9) 100%),
+      radial-gradient(110% 95% at 100% 45%, rgb(7 29 21 / 0) 55%, rgb(7 29 21 / 0.32) 100%);
+  }
+}
+/* Film-like grade: slightly deeper contrast, calmer greens. */
+.landing-photo {
+  filter: saturate(0.9) contrast(1.07) brightness(0.97);
+}
+/* One slow push-in and a fade from white on load, done inside the image box (object-view-box) so the element never
+   grows past the page. Browsers without object-view-box show the still photo after the fade. None with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ts-push-in {
+    from {
+      opacity: 0;
+      object-view-box: inset(4% 3% 4% 5%);
+    }
+    8% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      object-view-box: inset(0 0 0 0);
+    }
+  }
+  .landing-photo {
+    animation: ts-push-in 18s cubic-bezier(0.15, 0.6, 0.25, 1) both;
+  }
+}

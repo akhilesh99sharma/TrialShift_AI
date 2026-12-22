@@ -95,23 +95,21 @@ export const IconAlert = (p: P) => (
 );
 
 /**
- * TrialShift AI mark: a square forest tile with a field-plot grid. Three plots stay put, one larger gold plot
- * shifts up and right. Decorative: aria-hidden. Original to this project.
+ * TrialShift AI mark: a dark forest seal with a white leaf whose veins bend like contour strips. Decorative:
+ * aria-hidden. Original to this project.
  */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <rect width="32" height="32" rx="6" fill="#17543f" />
-      <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="5.25" fill="none" stroke="#c9a227" strokeOpacity="0.55" strokeWidth="1.5" />
-      <g fill="#ffffff">
-        <rect x="7" y="7" width="6" height="6" rx="1.2" opacity="0.55" />
-        <rect x="7" y="19" width="6" height="6" rx="1.2" opacity="0.55" />
-        <rect x="19" y="19" width="6" height="6" rx="1.2" opacity="0.55" />
-      </g>
-      <rect x="16.5" y="5.5" width="10" height="10" rx="1.6" fill="#c9a227" />
+      <circle cx="16" cy="16" r="16" fill="#0f3d2e" />
+      <circle cx="16" cy="16" r="15.25" fill="none" stroke="#ffffff" strokeOpacity="0.28" strokeWidth="1.5" />
+      <path d="M16 25.5C9.6 22.9 7.6 16.6 9.2 8.4c5.3.9 9.6 3.6 11.2 8.1 1.2 3.4.2 6.6-4.4 9Z" fill="#ffffff" />
+      <path d="M16 25.5c-.6-5.2-2.6-10.2-6.4-15.4M13.9 19.6c2-.9 3.7-2.4 4.9-4.5M12 15.1c1.6-.4 2.9-1.3 3.9-2.7" fill="none" stroke="#0f3d2e" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M17.6 25.2c3.8-1.6 6.3-4.7 6.9-9.4-1.6.2-3 .7-4.2 1.4" fill="none" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" opacity="0.75" />
     </svg>
   );
-}export const IconSprout = (p: P) => (
+}
+export const IconSprout = (p: P) => (
   <Svg {...p}>
     <path d="M12 21v-9" />
     <path d="M12 12C12 8 9 6 5 6c0 4 2 6 7 6Z" />

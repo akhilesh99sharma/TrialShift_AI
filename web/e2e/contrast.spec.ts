@@ -7,24 +7,43 @@ const lum = (r: number, g: number, b: number) => 0.2126 * lin(r) + 0.7152 * lin(
 const ratio = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 const rgb = (css: string) => (css.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number) as [number, number, number];
 const needed = (px: number, weight: number) => (px >= 24 || (px >= 18.66 && weight >= 700) ? 3 : 4.5);
-test("no text sits over the landing photo", async ({ page }) => {
+test("landing hero text reaches AA against the lightest and darkest pixel of the photo and scrim behind it", async ({ page }) => {
+  // The landing photo is full-bleed and fades to white under the text column, so text may overlap the photo box.
+  // Each text element is checked against the rendered pixels behind it, with its own text made transparent.
   await open(page, "overview");
-  const photo = page.locator("main figure img").first();
-  await expect(photo).toBeVisible();
-  const hits = await page.evaluate(() => {
-    const img = document.querySelector("main figure img")!.getBoundingClientRect();
-    const out: string[] = [];
-    document.querySelectorAll("main *").forEach((e) => {
-      if (e.closest("figure") && !e.closest("figcaption")) return;
-      if (e.closest("figcaption") || ![...e.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? "").trim())) return;
-      const b = e.getBoundingClientRect();
-      if (Math.min(b.right, img.right) - Math.max(b.left, img.left) > 1 && Math.min(b.bottom, img.bottom) - Math.max(b.top, img.top) > 1)
-        out.push(`${e.tagName.toLowerCase()} "${(e.textContent ?? "").trim().slice(0, 24)}"`);
-    });
-    return out;
-  });
-  // The landing photo is a separate figure, so its text sits on the page background and the axe colour check covers it.
-  expect(hits, "text boxes that overlap the photo").toEqual([]);
+  const hero = page.locator("main section[aria-labelledby=page-title]");
+  await expect(hero.locator("img").first()).toBeVisible();
+  await expect.poll(() => hero.locator("img").first().evaluate((i) => (i as HTMLImageElement).complete && (i as HTMLImageElement).naturalWidth > 0)).toBe(true);
+  await expect(hero.locator(".scrim")).toHaveCount(1);
+  const meta = await hero.evaluate((root) =>
+    [...root.querySelectorAll("h1, p, a, span")]
+      .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && (n.textContent ?? "").trim()) && !e.closest("[aria-hidden=true]"))
+      .map((e, i) => {
+        const s = getComputedStyle(e);
+        e.setAttribute("data-hc", String(i));
+        // An element with its own opaque background (the primary button) is measured inside its padding box, so the
+        // anti-aliased rounded corners, which show the page behind, do not count as the text background.
+        const bg = (s.backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
+        const inset = bg.length >= 3 && (bg.length === 3 || bg[3] > 0.99) ? 4 : 0;
+        return { i, inset, fg: s.color, px: parseFloat(s.fontSize), w: Number(s.fontWeight), label: (e.textContent ?? "").trim().slice(0, 30) };
+      }),
+  );
+  expect(meta.length, "hero text elements measured").toBeGreaterThanOrEqual(6);
+  await page.addStyleTag({ content: "[data-hc]{color:transparent!important;-webkit-text-fill-color:transparent!important;text-decoration-color:transparent!important;text-shadow:none!important}" });
+  const found: string[] = [];
+  for (const m of meta) {
+    const box = page.locator(`[data-hc="${m.i}"]`).first();
+    if (!(await box.isVisible())) continue;
+    await box.scrollIntoViewIfNeeded();
+    const b = (await box.boundingBox())!;
+    const clip = { x: b.x + m.inset, y: b.y + m.inset, width: b.width - 2 * m.inset, height: b.height - 2 * m.inset };
+    const { data, info } = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const fg = lum(...rgb(m.fg));
+    let worst = Infinity;
+    for (let p = 0; p < info.width * info.height; p++) worst = Math.min(worst, ratio(fg, lum(data[p * 3], data[p * 3 + 1], data[p * 3 + 2])));
+    if (worst < needed(m.px, m.w)) found.push(`${m.label}: ${worst.toFixed(2)} < ${needed(m.px, m.w)}`);
+  }
+  expect(found).toEqual([]);
 });
 test("text over any photo banner reaches AA against the lightest pixel behind it", async ({ page }) => {
   const found: string[] = [];

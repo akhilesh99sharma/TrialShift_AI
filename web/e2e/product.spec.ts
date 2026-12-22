@@ -173,7 +173,7 @@ test.describe("print stylesheet", () => {
       await expect(page.locator("main")).toBeVisible();
       await expect(page.locator("#page-title")).toBeVisible();
       // The tools carry evidence labels; the landing is plain text with the limitations sentence instead (Requirement 14).
-      if (r.id === "overview") await expect(page.locator("main").getByText("Research project, U.S. maize case study")).toBeVisible();
+      if (r.id === "overview") await expect(page.locator("main").getByText("Research prototype, U.S. maize case study")).toBeVisible();
       else await expect(page.locator("main").getByText(/evidence/i).first()).toBeVisible();
       const colours = await page.evaluate(() => ({
         text: getComputedStyle(document.body).color,
@@ -199,7 +199,7 @@ test.describe("print stylesheet", () => {
     await page.goto("/#/overview");
     await ready(page);
     await page.emulateMedia({ media: "print" });
-    const sentence = page.locator("main").getByText("Research project, U.S. maize case study");
+    const sentence = page.locator("main").getByText("Research prototype, U.S. maize case study");
     await expect(sentence).toBeVisible();
     await expect(sentence.getByRole("link", { name: "Read the limitations" })).toBeVisible();
   });

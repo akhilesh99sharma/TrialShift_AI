@@ -187,7 +187,7 @@ test.describe("old routes redirect", () => {
 test("landing question, call to action and limitations link are visible without scrolling at 1280 x 720", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-1280", "desktop viewport only");
   await open(page, "overview");
-  await expect(page.getByText("U.S. agriculture / Research project")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByText("TrialShift AI \u00b7 U.S. maize research prototype")).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("heading", { level: 1 })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole("link", { name: /^Explore the climate map/ })).toBeInViewport({ ratio: 1 });
   const limits = page.getByRole("link", { name: "Read the limitations" });
@@ -196,7 +196,7 @@ test("landing question, call to action and limitations link are visible without 
 });
 test("landing states the question, names the five sources, and offers keyboard-operable calls to action", async ({ page }) => {
   await open(page, "overview");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Will today\u2019s corn trials reflect tomorrow\u2019s climate?");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Field trials for a changing climate.");
   const sources = page.getByRole("heading", { level: 2, name: "Where the data come from" });
   await expect(sources).toBeVisible();
   for (const name of ["Genomes to Fields", "Daymet", "LOCA2", "USDA NASS", "U.S. Census Bureau"]) {
@@ -213,6 +213,33 @@ test("landing states the question, names the five sources, and offers keyboard-o
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#\/overview#data-and-methods$/);
   await expect(page.locator("#methods-title")).toBeVisible();
+  await page.goto("/#/overview");
+  const planner = page.locator("main").getByRole("link", { name: "Open trial planner" });
+  await expect(planner).toHaveAttribute("href", "#/planner");
+  await planner.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#\/planner$/);
+});
+test("landing hero video: loads after the page on wide screens, can be paused and played, and is absent with reduced motion", async ({ page, browser, baseURL }, info) => {
+  test.skip(info.project.name !== "desktop-1280", "wide screens only");
+  await open(page, "overview");
+  const video = page.locator("main section[aria-labelledby=page-title] video");
+  await expect(video).toHaveAttribute("aria-hidden", "true");
+  const pause = page.getByRole("button", { name: "Pause video" });
+  await expect(pause).toBeVisible({ timeout: 15000 });
+  await pause.click();
+  await expect(page.getByRole("button", { name: "Play video" })).toBeVisible();
+  expect(await video.evaluate((v) => (v as HTMLVideoElement).paused)).toBe(true);
+  await page.getByRole("button", { name: "Play video" }).click();
+  await expect(page.getByRole("button", { name: "Pause video" })).toBeVisible();
+  const calm = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  const p2 = await calm.newPage();
+  await p2.goto(`${baseURL}/#/overview`);
+  await p2.waitForLoadState("load");
+  await p2.waitForTimeout(1500);
+  await expect(p2.locator("main video")).toHaveCount(0);
+  await expect(p2.locator("main section[aria-labelledby=page-title] img").first()).toBeVisible();
+  await calm.close();
 });
 test("at 1440 px the header spans the viewport and the content is centred in a wide grid", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop-1280", "the 1440 check runs once, inside the desktop project");

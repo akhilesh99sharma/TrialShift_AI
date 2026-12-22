@@ -7,8 +7,8 @@ function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
       <LogoMark className="size-9 shrink-0" />
-      <span className="text-xl font-bold tracking-tight text-forest">
-        TrialShift <span className="text-teal-text">AI</span>
+      <span className="text-[0.95rem] font-semibold uppercase tracking-[0.06em] text-charcoal sm:text-[1.05rem] sm:tracking-[0.14em]">
+        TrialShift <span className="font-normal text-forest-600">AI</span>
       </span>
     </span>
   );
@@ -24,9 +24,9 @@ export function isNavActive(id: string, route: RouteId, anchor: string): boolean
 
 /**
  * Usage (AppShell): `<AppHeader route={route} />`
- * Ivory bar with the logo mark and wordmark and the five text items (Overview, Climate map, Trial planner,
+ * White bar with the logo mark and wordmark and the five text items (Overview, Climate map, Trial planner,
  * Yield benchmark, Methods). The active item is underlined and carries aria-current="page". Below 768 px a menu
- * button (aria-expanded, aria-controls) opens the list: focus moves to the first item, Escape closes it and
+ * button (aria-expanded, aria-controls) opens the list. From 640 px a charcoal "Open planner" link sits at the right: focus moves to the first item, Escape closes it and
  * returns focus to the button, and leaving the header closes it. "Take a tour" sits in the phone menu.
  */
 export function AppHeader({ route }: { route: RouteId }) {
@@ -59,10 +59,10 @@ export function AppHeader({ route }: { route: RouteId }) {
   };
 
   const link =
-    "relative inline-flex min-h-11 items-center border-b-2 px-0.5 text-[15px] font-semibold no-underline transition-colors focus-visible:outline-3 focus-visible:outline-gold-600";
+    "relative inline-flex min-h-11 items-center border-b-2 px-0.5 text-[14.5px] font-medium no-underline transition-colors focus-visible:outline-3 focus-visible:outline-gold-600";
   return (
     <header
-      className="sticky top-0 z-30 w-full border-b border-border bg-ivory text-forest"
+      className="sticky top-0 z-30 w-full border-b border-border-soft bg-white text-forest"
       onBlur={onBlur}
     >
       <div className="shell flex min-h-16 items-center justify-between gap-4">
@@ -73,7 +73,7 @@ export function AppHeader({ route }: { route: RouteId }) {
         >
           <Wordmark />
         </a>
-        <nav aria-label="Sections" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Sections" className="hidden flex-1 items-center justify-center gap-6 md:flex lg:gap-8">
           {NAV.map((r) => {
             const active = isNavActive(r.id, route, anchor);
             return (
@@ -91,6 +91,12 @@ export function AppHeader({ route }: { route: RouteId }) {
             );
           })}
         </nav>
+        <a
+          href="#/planner"
+          className="hidden min-h-11 shrink-0 items-center rounded-[3px] bg-charcoal px-4 text-sm font-semibold text-white no-underline hover:bg-forest focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold-600 sm:inline-flex"
+        >
+          Open planner
+        </a>
         <button
           ref={buttonRef}
           type="button"

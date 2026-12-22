@@ -40,7 +40,11 @@ for (const viewport of VIEWPORTS) {
       expect(urls.filter((u) => CARTO.test(u.hostname) || TILE_PATH.test(u.pathname)).map(String)).toEqual([]);
 
       const images = requests.filter((r) => r.resourceType() === "image").map((r) => new URL(r.url()).pathname);
-      expect(images.filter((p) => !/\/field-plots-\d+\.\w+$/.test(p))).toEqual([]);
+      expect(images.filter((p) => !/\/drone-corn-plots-\d+\.\w+$/.test(p))).toEqual([]);
+      // The hero video is requested only after load and only from 1024 px; phones never request it.
+      const media = requests.filter((r) => r.resourceType() === "media").map((r) => new URL(r.url()).pathname);
+      if (viewport.width < 1024) expect(media).toEqual([]);
+      else expect(media.filter((p) => !/\/video\/drone-corn-plots-900\.(webm|mp4)$/.test(p))).toEqual([]);
 
       const js = Object.keys(jsBytes);
       expect(js.filter((p) => !ALLOWED_JS.test(p))).toEqual([]);

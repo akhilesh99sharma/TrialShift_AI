@@ -37,7 +37,8 @@ export type ImageId =
   | 'storm-farmland'
   | 'aerial-contour-farms'
   | 'aerial-patchwork-fields'
-  | 'midwest-waterway';
+  | 'midwest-waterway'
+  | 'drone-corn-plots';
 
 export const IMAGE_IDS: readonly ImageId[] = IMAGES.map((i) => i.id as ImageId);
 

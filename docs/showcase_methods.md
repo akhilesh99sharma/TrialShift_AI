@@ -274,7 +274,7 @@ Files deliberately not exported (restricted or not cleared):
 
 ## Photo credits
 
-Every photograph on the site is stored locally and was published under a public-domain or free licence. This table lists every entry of `web/public/img/credits.json` (mirrored in `web/src/ui/credits.json`). Diagrams and the logo are original to this project; no asset or code from another project was used.
+Every photograph on the site is stored locally. All were published under a public-domain or free licence, except the landing drone photo and video (`drone-corn-plots`), which are the project author's own footage (2023) and are not openly licensed. This table lists every entry of `web/public/img/credits.json` (mirrored in `web/src/ui/credits.json`). Diagrams and the logo are original to this project; no asset or code from another project was used.
 
 | Image | Author | Licence | Source page | Retrieved |
 |---|---|---|---|---|
@@ -287,5 +287,6 @@ Every photograph on the site is stored locally and was published under a public-
 | aerial-contour-farms | Erwin Cole, USDA Natural Resources Conservation Service | [Public domain (work of the U.S. federal government)](https://www.usa.gov/government-works) | [Original page](https://commons.wikimedia.org/wiki/File:NRCSIA99360_-_Iowa_(3413)(NRCS_Photo_Gallery).jpg) | 2026-12-09 |
 | aerial-patchwork-fields | Jesse Allen, NASA Earth Observatory | [Public domain (work of the U.S. federal government)](https://www.nasa.gov/nasa-brand-center/images-and-media/) | [Original page](https://commons.wikimedia.org/wiki/File:Precision_Farming_in_Minnesota_-_Natural_Colour.jpg) | 2026-12-09 |
 | midwest-waterway | Bob Nichols, USDA Natural Resources Conservation Service | [Public domain (work of the U.S. federal government)](https://www.usa.gov/government-works) | [Original page](https://commons.wikimedia.org/wiki/File:NRCSIL00018_-_Illinois_(4143)(NRCS_Photo_Gallery).jpg) | 2026-12-09 |
+| drone-corn-plots | Akhilesh Sharma | [All rights reserved, original footage by the project author](https://github.com/akhilesh99sharma/TrialShift_AI) | [Original page](https://github.com/akhilesh99sharma/TrialShift_AI) | 2026-12-22 |
 
 Maps use the CARTO basemap with OpenStreetMap data, credited on each map. County boundaries: U.S. Census Bureau, cb_2021_us_county_20m.
