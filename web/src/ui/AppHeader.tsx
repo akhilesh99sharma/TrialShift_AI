@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { NAV, isMethodsAnchor, useAnchor, type RouteId } from "../route";
-import { IconClose, IconMenu, LogoMark } from "./icons";
+import { IconClose, IconMenu } from "./icons";
 import { startTour } from "./tour/tourState";
 
 function Wordmark() {
   return (
     <span className="flex items-center gap-2.5">
-      <LogoMark className="size-9 shrink-0" />
-      <span className="text-[0.95rem] font-semibold uppercase tracking-[0.06em] text-charcoal sm:text-[1.05rem] sm:tracking-[0.14em]">
+      <svg width="40" height="40" aria-hidden="true" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="ts-mark"><circle cx="22" cy="22" r="21"/></clipPath></defs><g clipPath="url(#ts-mark)" fill="none" stroke="#ffda70" strokeWidth="3.2"><path d="M-2 21Q18 20 33 47M-2 28Q16 27 24 46M-2 35Q12 34 15 46M15 25Q26 11 47 11M21 30Q32 17 47 18M26 36Q36 25 47 25M31 42Q39 33 48 32"/><circle fill="#ffda70" stroke="none" cx="14" cy="10" r="7"/></g></svg>
+      <span className="ts-wordmark">
         TrialShift <span className="font-normal text-forest-600">AI</span>
       </span>
     </span>
@@ -24,7 +24,7 @@ export function isNavActive(id: string, route: RouteId, anchor: string): boolean
 
 /**
  * Usage (AppShell): `<AppHeader route={route} />`
- * White bar with the logo mark and wordmark and the five text items (Overview, Climate map, Trial planner,
+ * Site navigation with the logo mark and wordmark and the five text items (Overview, Climate map, Trial planner,
  * Yield benchmark, Methods). The active item is underlined and carries aria-current="page". Below 768 px a menu
  * button (aria-expanded, aria-controls) opens the list. From 640 px a charcoal "Open planner" link sits at the right: focus moves to the first item, Escape closes it and
  * returns focus to the button, and leaving the header closes it. "Take a tour" sits in the phone menu.
@@ -62,6 +62,7 @@ export function AppHeader({ route }: { route: RouteId }) {
     "relative inline-flex min-h-11 items-center border-b-2 px-0.5 text-[14.5px] font-medium no-underline transition-colors focus-visible:outline-3 focus-visible:outline-gold-600";
   return (
     <header
+      data-ts-page={route === "overview" && isMethodsAnchor(anchor) ? "methods" : route}
       className="sticky top-0 z-30 w-full border-b border-border-soft bg-white text-forest"
       onBlur={onBlur}
     >

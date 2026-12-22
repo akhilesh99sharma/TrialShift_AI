@@ -25,7 +25,8 @@ async function overlaps(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const els = [...document.querySelectorAll("header a, header button, nav a, main h1, main h2, main button, main a, main select")]
       .map((e) => e as HTMLElement)
-      .filter((e) => e.offsetParent !== null && (e.textContent ?? "").trim() && !e.closest("[aria-hidden=true]"));
+      // Content of a closed <details> is not rendered for the visitor, so it cannot overlap anything they see.
+      .filter((e) => e.offsetParent !== null && (e.textContent ?? "").trim() && !e.closest("[aria-hidden=true]") && !e.closest("details:not([open]) > :not(summary)"));
     const out: string[] = [];
     const boxes = els.map((e) => e.getBoundingClientRect());
     for (let i = 0; i < els.length; i++)

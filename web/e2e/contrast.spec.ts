@@ -24,7 +24,10 @@ test("landing hero text reaches AA against the lightest and darkest pixel of the
         // An element with its own opaque background (the primary button) is measured inside its padding box, so the
         // anti-aliased rounded corners, which show the page behind, do not count as the text background.
         const bg = (s.backgroundColor.match(/[\d.]+/g) ?? []).map(Number);
-        const inset = bg.length >= 3 && (bg.length === 3 || bg[3] > 0.99) ? 4 : 0;
+        const boxed = (bg.length >= 3 && (bg.length === 3 || bg[3] > 0.01)) || parseFloat(s.borderTopWidth) > 0;
+        const h = e.getBoundingClientRect().height;
+        // A control with its own fill or border is measured inside the border and the rounded ends (pill buttons).
+        const inset = boxed ? { x: Math.max(4, Math.min(parseFloat(s.borderTopLeftRadius) || 0, h / 2)), y: 4 } : { x: 0, y: 0 };
         return { i, inset, fg: s.color, px: parseFloat(s.fontSize), w: Number(s.fontWeight), label: (e.textContent ?? "").trim().slice(0, 30) };
       }),
   );
@@ -36,7 +39,7 @@ test("landing hero text reaches AA against the lightest and darkest pixel of the
     if (!(await box.isVisible())) continue;
     await box.scrollIntoViewIfNeeded();
     const b = (await box.boundingBox())!;
-    const clip = { x: b.x + m.inset, y: b.y + m.inset, width: b.width - 2 * m.inset, height: b.height - 2 * m.inset };
+    const clip = { x: b.x + m.inset.x, y: b.y + m.inset.y, width: b.width - 2 * m.inset.x, height: b.height - 2 * m.inset.y };
     const { data, info } = await sharp(await page.screenshot({ clip })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     const fg = lum(...rgb(m.fg));
     let worst = Infinity;

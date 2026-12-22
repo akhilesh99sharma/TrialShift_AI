@@ -299,6 +299,7 @@ export function WhatToTestNext() {
   return (
     <>
       <ToolHeader
+        image="aerial-patchwork-fields"
         copyLink
         question="Where could new trials help?"
         instruction="Pick a climate pathway and a budget. The page shows which counties would add the most new climate coverage."

@@ -138,8 +138,8 @@ export function Leaderboard({
       actions={<ProvenancePopover manifest={manifest} exportId={SLUG.modelCmp} />}
       footer="Error is in Mg per hectare (megagrams per hectare of grain). Lower is better. The axis starts at zero, so small gaps stay small."
     >
-      <div className="grid gap-4">
-        <div className="flex flex-wrap items-start gap-x-10 gap-y-3 rounded-lg border border-border-soft bg-ivory p-3">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+        <div className="flex min-w-0 flex-wrap items-start gap-x-10 gap-y-3 rounded-lg border border-border-soft bg-ivory p-3">
           {partitionOptions && onPartition ? (
           <Segmented
             legend="Test set"

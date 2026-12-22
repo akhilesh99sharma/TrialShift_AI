@@ -155,6 +155,7 @@ export function VarietyPrediction() {
   return (
     <>
       <ToolHeader
+        image="corn-ears"
         copyLink
         question="How close were the yield estimates?"
         instruction="Held-out trials are location-years the models never saw in training. We hide them, predict their yield, then compare with the measured yield."
@@ -189,6 +190,7 @@ export function VarietyPrediction() {
                 Average absolute error (<Term k="mae">MAE</Term>) on {TASKS.find((t) => t.value === active)?.label ?? labelOf(active)},
                 in t/ha (tonnes per hectare, the same as Mg/ha). <strong>Lower is better.</strong>
               </p>
+              <div className="min-w-0 overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm" data-testid="main-result">
                 <caption className="sr-only">Average absolute error by model, t/ha, lower is better</caption>
                 <thead>
@@ -212,6 +214,7 @@ export function VarietyPrediction() {
                   ))}
                 </tbody>
               </table>
+              </div>
               <p className="m-0 text-sm text-ink-700" data-testid="scored-sample">
                 {pop
                   ? `Scored on ${count(pop.evaluated.plots)} plots of ${count(pop.evaluated.hybrids)} previously observed hybrids in ${count(pop.evaluated.envs)} test environments. Full holdout: ${count(pop.full.plots)} plots, ${count(pop.full.hybrids)} hybrids, ${count(pop.full.envs)} environments.`

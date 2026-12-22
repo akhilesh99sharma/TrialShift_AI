@@ -1,5 +1,6 @@
 // Methods view (task 11.1, Req 19). Rendered alone by Overview when the anchor is a Methods anchor.
 // Every number is read from summary_metrics through shares.ts; prose carries none.
+import { Picture } from "../../ui/Picture";
 import { useEffect } from "react";
 import { useSummary } from "../../data/exports";
 import { useAnchor } from "../../route";
@@ -41,7 +42,9 @@ export function MethodsView() {
 
   return (
     <div className="shell flex flex-col gap-8 pb-10 pt-6 sm:pt-10">
-      <header>
+      <header className="ts-banner ts-methods">
+        <Picture id="hero-maize-sunset" sizes="100vw" alt="" priority className="absolute" />
+        <div>
         <h1 id="methods-title" tabIndex={-1} className="m-0 text-3xl font-normal text-forest outline-none [font-family:Georgia,serif]">
           Methods
         </h1>
@@ -49,6 +52,7 @@ export function MethodsView() {
           How the comparisons were made, what the results do and do not show, and where the data come from.{" "}
           <a href="#/overview" className={LINK}>Back to the overview</a>
         </p>
+        </div>
       </header>
 
       <section aria-labelledby="m-compare-title" className="min-w-0">

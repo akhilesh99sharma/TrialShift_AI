@@ -4,7 +4,7 @@ import { test, expect, type Request } from "@playwright/test";
 const CARTO = /(^|\.)cartocdn\.com$/;
 const TILE_PATH = /\/(tiles?|basemaps?)\/|\/\d+\/\d+\/\d+(@2x)?\.(png|pbf|mvt|webp|jpg)$/i;
 /** Chunks the Landing route may load at start: core index, the Overview/Landing page, and the shared image table. */
-const ALLOWED_JS = /\/assets\/(index|Overview|Landing|images)-[\w-]+\.js$/;
+const ALLOWED_JS = /\/assets\/(index|Overview|Landing|images|Picture)-[\w-]+\.js$/;
 /**
  * Initial JavaScript budget in bytes: measured 252971 bytes (index + Overview + images, uncompressed) plus 10 percent.
  * Also recorded in the revision tracker (item 15.1).

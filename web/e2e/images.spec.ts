@@ -204,7 +204,7 @@ test.describe("text over photographs meets WCAG AA", () => {
     test(`${route.id}: hero and banner text against the lightest and darkest pixel behind it`, async ({ page }) => {
       await open(page, route.id);
       await page.waitForTimeout(300);
-      const contexts = page.locator("main section:has(img[class*='absolute'])");
+      const contexts = page.locator("main :is(section, header):has(img[class*='absolute'])");
       const n = await contexts.count();
       if (n === 0) {
         // Phase 2 removed the photo banners and heroes (Requirements 14 and 22): the landing shows its photograph beside the text
@@ -289,8 +289,9 @@ test.describe("text over photographs meets WCAG AA", () => {
         });
         // Hide the foreground (text fill, icons) and capture what the foreground sits on: photo, scrim, glass chips.
         const style = await page.addStyleTag({
-          content: `main section:has(img[class*='absolute']) * { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }
-                    main section:has(img[class*='absolute']) svg { visibility: hidden !important; }`,
+          content: `main :is(section, header):has(img[class*='absolute']) * { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }
+                    main :is(section, header):has(img[class*='absolute']) svg { visibility: hidden !important; }
+                    body header:not(main header) { visibility: hidden !important; }`,
         });
         const buf = await ctx.screenshot({ animations: "disabled" });
         await style.evaluate((el) => el.remove());

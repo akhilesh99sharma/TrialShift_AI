@@ -222,6 +222,7 @@ export function WhereToTest() {
   return (
     <>
       <ToolHeader
+        image="storm-farmland"
         copyLink
         question="Which counties have gaps in testing?"
         instruction="A county can have a climate gap even if a trial is geographically close: what counts is whether any trial site has a similar climate. Pick a scenario, then select a county on the map."

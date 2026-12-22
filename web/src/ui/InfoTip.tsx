@@ -23,8 +23,9 @@ export function InfoTip({ term }: { term: GlossaryKey }) {
  */
 export function Term({ k, children }: { k: GlossaryKey; children?: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-0.5">
-      <span>{children ?? GLOSSARY[k].term}</span>
+    // Inline (not inline-flex) so a long term can wrap at 200% text size; the button keeps its own alignment.
+    <span>
+      <span>{children ?? GLOSSARY[k].term}</span>{"\u2009"}
       <InfoTip term={k} />
     </span>
   );

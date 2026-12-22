@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Picture } from "./Picture";
+import type { ImageId } from "./images";
 import { CopyLinkButton } from "./CopyLinkButton";
 
 /**
@@ -13,7 +15,7 @@ import { CopyLinkButton } from "./CopyLinkButton";
  * ```
  * Compact header for the three tool pages: one question as the page's one `<h1 id="page-title" tabIndex={-1}>`
  * (AppShell and the tour focus it), one short instruction, optional evidence and horizon chips, and a slot for
- * the controls. Georgia is a system font stack, so no font file is added.
+ * the controls. A decorative local image sits behind the title and instruction.
  */
 export interface ToolChip {
   label: string;
@@ -22,6 +24,7 @@ export interface ToolChip {
 }
 
 export function ToolHeader({
+  image,
   question,
   instruction,
   chips = [],
@@ -29,6 +32,7 @@ export function ToolHeader({
   className = "",
   copyLink = false,
 }: {
+  image?: ImageId;
   question: string;
   instruction: ReactNode;
   chips?: ToolChip[];
@@ -39,7 +43,10 @@ export function ToolHeader({
   copyLink?: boolean;
 }) {
   return (
-    <header className={`shell pb-3 pt-5 ${className}`}>
+    <header className={`pb-3 ${className}`}>
+      <div className="ts-banner">
+        {image && <Picture id={image} alt="" priority sizes="100vw" className="absolute" />}
+        <div className="shell">
       <h1
         id="page-title"
         data-tour="question"
@@ -49,6 +56,9 @@ export function ToolHeader({
         {question}
       </h1>
       <p className="m-0 mt-2 max-w-[70ch] text-base text-[var(--color-charcoal-muted)]">{instruction}</p>
+        </div>
+      </div>
+      <div className="shell">
       {chips.length > 0 ? (
         <ul aria-label="About this data" className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
           {chips.map((c) => (
@@ -64,6 +74,7 @@ export function ToolHeader({
       ) : null}
       {copyLink ? <CopyLinkButton className="mt-3" /> : null}
       {children ? <div className="mt-4 flex flex-wrap items-end gap-3 print:hidden">{children}</div> : null}
+      </div>
     </header>
   );
 }

@@ -196,7 +196,7 @@ test("landing question, call to action and limitations link are visible without 
 });
 test("landing states the question, names the five sources, and offers keyboard-operable calls to action", async ({ page }) => {
   await open(page, "overview");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Field trials for a changing climate.");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Where should we test maize next?");
   const sources = page.getByRole("heading", { level: 2, name: "Where the data come from" });
   await expect(sources).toBeVisible();
   for (const name of ["Genomes to Fields", "Daymet", "LOCA2", "USDA NASS", "U.S. Census Bureau"]) {

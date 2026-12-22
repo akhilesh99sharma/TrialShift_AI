@@ -30,7 +30,7 @@ export function DocLink({ doc }: { doc: ProjectDoc }) {
     );
   }
   return (
-    <a href={REPO_BLOB + doc.path} target="_blank" rel="noopener noreferrer" className={LINK}>
+    <a href={REPO_BLOB + doc.path} target="_blank" rel="noopener noreferrer" className={`${LINK} sm:whitespace-nowrap`}>
       {doc.label} <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
