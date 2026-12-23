@@ -113,12 +113,12 @@ Language: TypeScript. Property tests use `fast-check` with at least 100 runs and
     - Run `npm run build`, `npm run test:unit` and the Methods Playwright specs
     - _Requirements: 5.4, 5.7, 5.10, 5.11, 5.15, 6.1, 6.2, 6.3_
 
-- [ ] 6. Full checkpoint and commit of Requirements 2 to 5 (~35 min)
+- [x] 6. Full checkpoint and commit of Requirements 2 to 5 (~35 min)
   - [x] 6.1 Run all Test_Suites and refresh visual baselines for touched pages (~25 min)
     - `npm run build`, `npm run check:bundle`, `npm run test:unit`, `npx playwright test`, `npx playwright test -c playwright.viewports.config.ts` (including viewport config and visual baselines)
     - View each changed screenshot first, then run `npm run test:visual:update` for touched pages only; list changes in the delivery notes; confirm no Export, manuscript or scientific code file changed and no download other than the Comparison_CSV was added
     - _Requirements: 6.2, 6.3, 8.1, 8.5, 8.6_
-  - [-] 6.2 Commit Requirements 2 to 5 (~10 min)
+  - [x] 6.2 Commit Requirements 2 to 5 (~10 min)
     - Confirm the branch with `git branch --show-current`; stage files by name; one commit separate from Requirement 1; do not push
     - _Requirements: 8.7_
 
