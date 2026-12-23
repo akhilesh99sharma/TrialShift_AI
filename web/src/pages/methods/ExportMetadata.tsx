@@ -76,7 +76,7 @@ export function ExportMetadata() {
   return (
     <>
       <section id="export-metadata" aria-labelledby="export-metadata-title" className="min-w-0 scroll-mt-20">
-        <h2 id="export-metadata-title" className={H2}>Export metadata</h2>
+        <h3 id="export-metadata-title" className={H2}>Export metadata</h3>
         <p className="m-0 mt-2 max-w-[70ch] leading-relaxed text-ink-700">
           Every figure comes from a precomputed export with a manifest. These are the runs behind the exports on this site.
         </p>
@@ -115,7 +115,7 @@ export function ExportMetadata() {
         )}
       </section>
       <section id="source-versions" aria-labelledby="source-versions-title" className="min-w-0 scroll-mt-20">
-        <h2 id="source-versions-title" className={H2}>Source versions</h2>
+        <h3 id="source-versions-title" className={H2}>Source versions</h3>
         <p className="m-0 mt-2 max-w-[70ch] leading-relaxed text-ink-700">
           Data versions recorded in the export manifests: {SOURCES.map((s) => s.name).join(", ")}.
         </p>
@@ -138,7 +138,7 @@ export function ExportMetadata() {
         )}
       </section>
       <section id="evidence-register" aria-labelledby="evidence-register-title" className="min-w-0 scroll-mt-20">
-        <h2 id="evidence-register-title" className={H2}>Evidence register</h2>
+        <h3 id="evidence-register-title" className={H2}>Evidence register</h3>
         <p className="m-0 mt-2 max-w-[70ch] leading-relaxed text-ink-700">
           Each &quot;How we know&quot; point on a page carries one of these labels. The (i) beside a point opens its
           manifest, with the run ID and limits.

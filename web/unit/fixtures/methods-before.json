@@ -1,0 +1,243 @@
+{
+  "commit": "3169a36",
+  "route": "#/overview#data-and-methods",
+  "note": "Captured from a production build of the unchanged Methods page (headless msedge, 1440 px). Scope: the .shell element that holds #methods-title.",
+  "headings": [
+    {
+      "level": 1,
+      "id": "methods-title",
+      "text": "Methods"
+    },
+    {
+      "level": 2,
+      "id": "m-compare-title",
+      "text": "How sites and counties were compared"
+    },
+    {
+      "level": 2,
+      "id": "m-gap-title",
+      "text": "What counts as a gap"
+    },
+    {
+      "level": 2,
+      "id": "m-weights-title",
+      "text": "How production weights work"
+    },
+    {
+      "level": 2,
+      "id": "m-limits-title",
+      "text": "Which limitations matter"
+    },
+    {
+      "level": 2,
+      "id": "data-and-methods-title",
+      "text": "Data and methods"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "Project documents"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "Research disclaimer"
+    },
+    {
+      "level": 2,
+      "id": "sources-title",
+      "text": "Data sources"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "Genomes to Fields"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "Daymet"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "LOCA2"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "USDA NASS"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "U.S. Census Bureau"
+    },
+    {
+      "level": 2,
+      "id": "glossary-title",
+      "text": "Glossary"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "Where to test"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "What to select"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "What to test next"
+    },
+    {
+      "level": 3,
+      "id": null,
+      "text": "Evidence and data"
+    },
+    {
+      "level": 2,
+      "id": "export-metadata-title",
+      "text": "Export metadata"
+    },
+    {
+      "level": 2,
+      "id": "source-versions-title",
+      "text": "Source versions"
+    },
+    {
+      "level": 2,
+      "id": "evidence-register-title",
+      "text": "Evidence register"
+    },
+    {
+      "level": 2,
+      "id": "faq-title",
+      "text": "Frequently asked questions"
+    },
+    {
+      "level": 2,
+      "id": "about-title",
+      "text": "About this project"
+    },
+    {
+      "level": 2,
+      "id": "how-to-cite-title",
+      "text": "How to cite this project"
+    },
+    {
+      "level": 2,
+      "id": "credits-title",
+      "text": "Photo credits"
+    }
+  ],
+  "links": [
+    {
+      "href": "#/overview",
+      "text": "Back to the overview"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/showcase_methods.md",
+      "text": "Showcase methods (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/methodology.md",
+      "text": "Methodology (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/data_catalog.md",
+      "text": "Data catalog (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/limitations.md",
+      "text": "Limitations (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/decision_log.md",
+      "text": "Decision log (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/IP_REGISTER.md",
+      "text": "Licence and redistribution register (opens in a new tab)"
+    },
+    {
+      "href": "https://doi.org/10.25739/78mn-4394",
+      "text": "Open Genomes to Fields (opens in a new tab)"
+    },
+    {
+      "href": "https://doi.org/10.3334/ORNLDAAC/2129",
+      "text": "Open Daymet (opens in a new tab)"
+    },
+    {
+      "href": "https://cirrus.ucsd.edu/~pierce/LOCA2/NAmer/",
+      "text": "Open LOCA2 (opens in a new tab)"
+    },
+    {
+      "href": "https://quickstats.nass.usda.gov/",
+      "text": "Open USDA NASS (opens in a new tab)"
+    },
+    {
+      "href": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html",
+      "text": "Open U.S. Census Bureau (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/showcase_methods.md",
+      "text": "Showcase methods (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/limitations.md",
+      "text": "Limitations (opens in a new tab)"
+    },
+    {
+      "href": "https://akhilesh99sharma.github.io/TrialShift_AI/",
+      "text": "https://akhilesh99sharma.github.io/TrialShift_AI/ (opens in a new tab)"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI/blob/main/docs/showcase_methods.md",
+      "text": "Showcase methods (opens in a new tab)"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:Sunset_over_Maize_Fields_in_Rural_Uganda.jpg",
+      "text": "hero maize sunset"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:NRCSIA99045_-_Iowa_(2795)(NRCS_Photo_Gallery).jpg",
+      "text": "field plots"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:NRCSIA99104_-_Iowa_(2907)(NRCS_Photo_Gallery).jpg",
+      "text": "corn ears"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:NRCSAR83002_-_Arkansas_(267)(NRCS_Photo_Gallery).jpg",
+      "text": "drought cracked field"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:Polygonal_cracks_in_drought-dried_soil_near_La_Guardia,_Margarita_Island,_Venezuela.jpg",
+      "text": "drought soil closeup"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:SUN_RAYS_THROUGH_STORM_CLOUDS_OVER_GRAFTON,_IN_THE_FARMLANDS_WEST_OF_LINCOLN_-_NARA_-_547356.jpg",
+      "text": "storm farmland"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:NRCSIA99360_-_Iowa_(3413)(NRCS_Photo_Gallery).jpg",
+      "text": "aerial contour farms"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:Precision_Farming_in_Minnesota_-_Natural_Colour.jpg",
+      "text": "aerial patchwork fields"
+    },
+    {
+      "href": "https://commons.wikimedia.org/wiki/File:NRCSIL00018_-_Illinois_(4143)(NRCS_Photo_Gallery).jpg",
+      "text": "midwest waterway"
+    },
+    {
+      "href": "https://github.com/akhilesh99sharma/TrialShift_AI",
+      "text": "drone corn plots"
+    }
+  ]
+}

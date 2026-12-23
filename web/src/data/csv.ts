@@ -4,7 +4,8 @@ export interface Table {
   rows: Record<string, string>[];
 }
 
-export function parseCsv(text: string): Table {
+/** Parses CSV text into records (arrays of fields). Blank lines are skipped. */
+export function parseRecords(text: string): string[][] {
   const records: string[][] = [];
   let field = "";
   let record: string[] = [];
@@ -41,6 +42,10 @@ export function parseCsv(text: string): Table {
     record.push(field);
     if (record.length > 1 || record[0] !== "") records.push(record);
   }
+  return records;
+}
+export function parseCsv(text: string): Table {
+  const records = parseRecords(text);
   const columns = records.length > 0 ? records[0] : [];
   const rows = records.slice(1).map((r) => {
     const o: Record<string, string> = {};
@@ -52,6 +57,14 @@ export function parseCsv(text: string): Table {
   return { columns, rows };
 }
 
+/**
+ * RFC 4180 writer: comma separator, CRLF between records (no trailing line break).
+ * A field is quoted when it contains a comma, quote, CR or LF; quotes inside it are doubled.
+ */
+export function toCsv(records: readonly (readonly string[])[]): string {
+  const field = (f: string) => (/[,"\r\n]/.test(f) ? `"${f.replace(/"/g, '""')}"` : f);
+  return records.map((r) => r.map(field).join(",")).join("\r\n");
+}
 /** Number from a CSV cell; empty and "nan" give null. */
 export function num(v: string | undefined): number | null {
   if (v === undefined || v === "" || v.toLowerCase() === "nan") return null;

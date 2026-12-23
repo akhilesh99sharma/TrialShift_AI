@@ -40,7 +40,7 @@ const FAQ: { q: string; a: string }[] = [
 export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-title" className="min-w-0 scroll-mt-20">
-      <h2 id="faq-title" className="m-0 text-lg font-bold text-forest">Frequently asked questions</h2>
+      <h3 id="faq-title" className="m-0 text-lg font-bold text-forest">Frequently asked questions</h3>
       <dl className="m-0 mt-3 grid gap-3">
         {FAQ.map((f) => (
           <div key={f.q} className="min-w-0">

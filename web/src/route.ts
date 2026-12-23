@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { METHODS_SECTIONS } from "./pages/methods/sections";
 
 // Exactly four pages (Req 25.3). Hash routes need no server rewrite rules.
 export const ROUTES = [
@@ -27,9 +28,11 @@ export const NAV = [
   { id: "methods", label: "Methods", href: "#/overview#data-and-methods" },
 ] as const;
 /** Fixed Methods anchors; `source-{id}` anchors are open-ended, see isMethodsAnchor. */
-export const METHODS_ANCHORS = ["data-and-methods", "faq", "about", "credits", "glossary", "sources"] as const;
+const BLOCK_ANCHORS = ["data-and-methods", "faq", "about", "credits", "glossary", "sources"] as const;
+/** Block anchors above plus the eight section ids of `METHODS_SECTIONS` (task 5.2). */
+export const METHODS_ANCHORS: readonly string[] = [...BLOCK_ANCHORS, ...METHODS_SECTIONS.map((s) => s.id)];
 export function isMethodsAnchor(a: string): boolean {
-  return (METHODS_ANCHORS as readonly string[]).includes(a) || /^source-.+/.test(a);
+  return METHODS_ANCHORS.includes(a) || /^source-.+/.test(a);
 }
 /** Footer anchor that the old Methods route now points to. */
 export const METHODS_ANCHOR = "data-and-methods";

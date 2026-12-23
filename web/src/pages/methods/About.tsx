@@ -16,7 +16,7 @@ const ABOUT: { k: string; v: string }[] = [
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="min-w-0 scroll-mt-20">
-      <h2 id="about-title" className="m-0 text-lg font-bold text-forest">About this project</h2>
+      <h3 id="about-title" className="m-0 text-lg font-bold text-forest">About this project</h3>
       <dl className="m-0 mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-[9rem_1fr]">
         {ABOUT.map((a) => (
           <div key={a.k} className="contents">

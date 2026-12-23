@@ -1,5 +1,5 @@
 import { STEP_RAMP_COLOURS } from "../ui/map/colours";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { EChartsCoreOption } from "echarts/core";
 import { distinct, fmt, num } from "../data/csv";
 import { SLUG, useCovBudget } from "../data/exports";
@@ -40,6 +40,9 @@ import {
   styleOf,
 } from "./next/data";
 import { countyContract, DetailRow, esc, HypotheticalBadge, scrollIntoViewSoft, withPlotValue } from "./select/parts";
+
+// Loaded when the comparison section is first opened.
+const PairedComparison = lazy(() => import("./next/PairedComparison"));
 
 /** `?tab=` values. "ranked" is the plan itself; the others open the matching optional section below it. */
 const TAB_IDS = ["ranked", "coverage", "costs", "past", "table"] as const;
@@ -718,6 +721,14 @@ export function WhatToTestNext() {
           </Optional>
           <Optional id="opt-past" title="Past-season validation" hint="Would this rule have worked in earlier seasons?" forced={tab === "past"}>
             <Retrospective />
+          </Optional>
+
+        </div>
+        <div className="mt-3">
+          <Optional id="opt-compare" title="Compare two scenarios (exploratory)" hint="Shared counties and nearest-county distances" forced={false}>
+            <Suspense fallback={<div className="p-4"><Skeleton label="scenario comparison" height="8rem" /></div>}>
+              <PairedComparison />
+            </Suspense>
           </Optional>
         </div>
       </Band>

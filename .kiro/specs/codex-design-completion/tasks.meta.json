@@ -54,6 +54,347 @@
         "executionId": "03696c21-9804-403c-9d63-456e0834d637",
         "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
         "timestamp": 1797975372201
+      },
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797975396216
+      }
+    ],
+    "1. Finish Requirement 1: landing statistics within the phone height budget (~105 min)": [
+      {
+        "executionId": "03696c21-9804-403c-9d63-456e0834d637",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797975396280
+      }
+    ],
+    "2.1 Create agreement core, validator and the shared minimal validation plugin (~35 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926314
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980929857
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797981303730
+      }
+    ],
+    "2.2 Add the agreement view to the Climate_Map (~45 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926360
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797981307008
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797986206588
+      }
+    ],
+    "2.3 Write `unit/agreement.unit.ts` with the property tests (~20 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926400
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797981307563
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797986206970
+      }
+    ],
+    "2.4 Write the e2e spec and run the item quick check (~20 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926538
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797986210129
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797987649991
+      }
+    ],
+    "3.1 Add CSV helpers, pairing logic and allocation validator (~35 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926677
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797987654307
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797988077465
+      }
+    ],
+    "3.2 Build `PairedComparison.tsx`, mount it in the Planner and add the CSV export (~45 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926740
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797988080987
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989161287
+      }
+    ],
+    "3.3 Write `unit/pairedComparison.unit.ts` with the property tests (~30 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926788
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797988081586
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989161367
+      }
+    ],
+    "3.4 Write the e2e spec and run the item quick check (~25 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926823
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989165100
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989741990
+      }
+    ],
+    "4.1 Create `ridgeDiff.ts`, validator and contract (~25 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926860
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989742710
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989838250
+      }
+    ],
+    "4.2 Build `RidgeDifference.tsx` on the Yield_Benchmark (~35 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926892
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989841441
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797990616047
+      }
+    ],
+    "4.3 Write `unit/ridgeDifference.unit.ts` with the property tests (~20 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926927
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989842057
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797990616367
+      }
+    ],
+    "4.4 Write the e2e spec and run the item quick check (~20 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980926964
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797990619913
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992106607
+      }
+    ],
+    "5.1 Inventory anchors and regroup `MethodsView.tsx` (~35 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980927005
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992107109
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992560969
+      }
+    ],
+    "5.2 Add the on-page navigation and register new anchors (~20 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980927046
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992561466
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992738869
+      }
+    ],
+    "5.3 Write `unit/methodsContent.unit.ts` (~20 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980927091
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992562212
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992739276
+      }
+    ],
+    "5.4 Update the e2e spec and run the item quick check (~20 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980927189
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992742421
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797993140179
+      }
+    ],
+    "6.1 Run all Test_Suites and refresh visual baselines for touched pages (~25 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980927278
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797993140607
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797994975712
+      }
+    ],
+    "6.2 Commit Requirements 2 to 5 (~10 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797980927313
+      },
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797994978458
+      }
+    ],
+    "2. Requirement 2: exploratory model-agreement view (~120 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797987650040
+      }
+    ],
+    "3. Requirement 3: exploratory paired-scenario comparison (~135 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797989742050
+      }
+    ],
+    "4. Requirement 4: difference from the ridge baseline (~100 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797992106765
+      }
+    ],
+    "5. Requirement 5: regrouped Methods page (~95 min)": [
+      {
+        "executionId": "e6899f68-64f3-4e64-a2ad-9717af62925f",
+        "chatSessionId": "sess_0388da65-71c4-4332-9ed1-a964a07205f4",
+        "timestamp": 1797993140279
       }
     ]
   }

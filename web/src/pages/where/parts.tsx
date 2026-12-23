@@ -47,6 +47,53 @@ export function MetricSwitch({
   );
 }
 
+export type MapView = "metric" | "agreement";
+
+/**
+ * The "Colour view" radio group: the metric views or the exploratory model-agreement view. Built like `MetricSwitch`
+ * (one fieldset, native radios, arrow keys move the choice, Tab leaves the group). Agreement needs a projected pathway.
+ */
+export function ViewSwitch({
+  value,
+  onChange,
+  agreementAvailable,
+  hintId,
+}: {
+  value: MapView;
+  onChange: (v: MapView) => void;
+  agreementAvailable: boolean;
+  hintId: string;
+}) {
+  const items: { id: MapView; label: string; disabled: boolean }[] = [
+    { id: "metric", label: "Metric values", disabled: false },
+    { id: "agreement", label: "Model agreement (exploratory)", disabled: !agreementAvailable },
+  ];
+  return (
+    <fieldset aria-label="Map view" data-tour="view" className="m-0 flex min-w-0 max-w-full flex-wrap items-center gap-2 border-0 p-0">
+      <span className="flex items-center text-xs font-bold uppercase tracking-[0.08em] text-ink-500">Map view</span>
+      <div className="inline-flex max-w-full flex-wrap rounded-md border border-border bg-surface p-0.5">
+        {items.map((m) => (
+          <label key={m.id} className={m.disabled ? "cursor-not-allowed" : "cursor-pointer"}>
+            <input
+              type="radio"
+              name="where-view"
+              value={m.id}
+              checked={value === m.id}
+              disabled={m.disabled}
+              aria-describedby={m.id === "agreement" && m.disabled ? hintId : undefined}
+              onChange={() => onChange(m.id)}
+              className="peer sr-only"
+            />
+            <span className="block rounded px-3 py-1.5 text-sm font-semibold text-ink-700 transition-colors peer-not-checked:hover:bg-forest-100 peer-checked:bg-forest peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-gold-600 peer-disabled:text-ink-500 max-sm:py-3">
+              {m.label}
+            </span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
 export interface TopRow {
   fips: string;
   name: string;

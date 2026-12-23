@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { fmt } from "../data/csv";
 import { SLUG, useSummary, type Summary } from "../data/exports";
-import { geoContract, useSlice, type Slice } from "../data/useSlice";
+import { csvContract, geoContract, useSlice, type Slice } from "../data/useSlice";
 import type { Manifest } from "../data/loadExport";
 import {
   Band,
@@ -27,7 +27,33 @@ import { Disclosure } from "./where/Disclosure";
 import { CountyExtras, type ScenarioData } from "./where/CountyExtras";
 import { PRODUCTION_KEY, fmtBushels, hashWithParam, productionUnit, useCountyTables, withProduction } from "./where/countyData";
 import { metricUnit } from "./where/countyReport";
-import { Limitations, MetricSwitch, TopTable, type MetricDef } from "./where/parts";
+import { Limitations, MetricSwitch, TopTable, ViewSwitch, type MapView, type MetricDef } from "./where/parts";
+import { AgreementDetail } from "./where/AgreementDetail";
+import { AGREEMENT_KEY, agreementCategories } from "./where/agreementView";
+import {
+  CLIMATE_MODELS,
+  agreementCounts,
+  buildAgreement,
+  buildAgreementDetail,
+  validateAgreementInputs,
+  type AgreementClass,
+  type AgreementInputs,
+  type Pathway,
+} from "../data/agreement";
+
+/** Per-model coverage rows. Loaded only when the agreement view is first chosen. */
+const COVERAGE_SLUG = "climate_gap/coverage_projected.csv";
+const COVERAGE_COLUMNS = ["region_id", "pathway", "model", "coverage_distance", "above_threshold", "threshold"];
+const NO_SLICE_REASON = "no export for this slice";
+const intOrNull = (v: unknown): number | null => (typeof v === "number" && Number.isInteger(v) ? v : null);
+const AGREEMENT_NOTE = (
+  <>
+    <p className="m-0">
+      <strong>Exploratory.</strong> Only two climate models ({CLIMATE_MODELS.join(" and ")}) exist for each pathway, so this view is coarse.
+    </p>
+    <p className="m-0 mt-1">Agreement between two models is not a probability and not a forecast. It shows whether both models fall on the same side of the coverage threshold.</p>
+  </>
+);
 
 type ScenarioId = "observed" | "ssp245" | "ssp585";
 
@@ -92,6 +118,10 @@ export function WhereToTest() {
   const [scenario, setScenario] = useState<ScenarioId>(initial.scenario);
   const [compareId, setCompareId] = useState<ScenarioId>("ssp585");
   const [metricId, setMetricId] = useState(initial.metric);
+  const [view, setView] = useState<MapView>("metric");
+  // The per-model CSV is requested the first time the agreement view is chosen, and never before.
+  const [agreementWanted, setAgreementWanted] = useState(false);
+  const viewHintId = useId();
   const [fips, setFips] = useState<string | null>(initial.county);
   const [compareFips, setCompareFips] = useState<string | null>(initial.compare);
   const [compareArmed, setCompareArmed] = useState(false);
@@ -109,6 +139,54 @@ export function WhereToTest() {
   const mapManifest = manifestOf(slice);
   const projected = scenario !== "observed";
   const active = SCENARIOS.find((s) => s.id === scenario) ?? SCENARIOS[0];
+
+  // Exploratory model agreement. The class of a county comes from the per-model rows for the selected pathway.
+  const geosReady = obs.status === "ready" && s245.status === "ready" && s585.status === "ready";
+  const parseCoverage = (raw: unknown): AgreementInputs => {
+    const table = csvContract(COVERAGE_COLUMNS)(raw);
+    const analysisIds = new Set<string>();
+    const countyCounts: AgreementInputs["countyCounts"] = [];
+    if (obs.status === "ready") for (const f of obs.data.features) analysisIds.add(String(f.properties?.region_id));
+    for (const [src, s] of [["county_gap_ssp245.geojson", s245], ["county_gap_ssp585.geojson", s585]] as const) {
+      if (s.status !== "ready") continue;
+      for (const f of s.data.features) {
+        const p = f.properties ?? {};
+        countyCounts.push({ id: String(p.region_id), source: src, nModels: intOrNull(p.n_models), nModelsAbove: intOrNull(p.n_models_above) });
+      }
+    }
+    // The aggregate row (`ensemble_mean`) is not a climate model; every other row must name a known model.
+    const coverageRows = table.rows.filter((r) => r.model !== "ensemble_mean");
+    const res = validateAgreementInputs({ coverageRows, countyCounts, analysisIds });
+    if (!res.ok) throw new Error(res.errors.slice(0, 3).join("; "));
+    return res.value;
+  };
+  const coverage = useSlice(agreementWanted && geosReady ? COVERAGE_SLUG : null, parseCoverage);
+  const agreementAvailable = projected;
+  const agreementOn = view === "agreement" && agreementAvailable;
+  const agreementFailed = coverage.status === "unavailable" && coverage.reason !== NO_SLICE_REASON;
+  const agreementActive = agreementOn && coverage.status === "ready";
+  const pathway = scenario as Pathway;
+  const agreementDetail = useMemo(
+    () => (agreementActive && coverage.status === "ready" ? buildAgreementDetail(coverage.data.coverageRows, pathway) : null),
+    [agreementActive, coverage, pathway],
+  );
+  const agreementShapes = useMemo<Shapes | null>(() => {
+    if (!agreementActive || !shapes || !agreementDetail || coverage.status !== "ready") return null;
+    const ids = shapes.features.map((f) => String(f.properties?.region_id));
+    const classes = buildAgreement(coverage.data.coverageRows, pathway, ids);
+    return {
+      ...shapes,
+      features: shapes.features.map((f) => ({ ...f, properties: { ...f.properties, [AGREEMENT_KEY]: classes.get(String(f.properties?.region_id)) } })),
+    } as Shapes;
+  }, [agreementActive, shapes, agreementDetail, coverage, pathway]);
+  const agreementCats = useMemo(() => {
+    if (!agreementShapes) return undefined;
+    const m = new Map<string, AgreementClass>();
+    for (const f of agreementShapes.features) m.set(String(f.properties?.region_id), f.properties?.[AGREEMENT_KEY] as AgreementClass);
+    return { key: AGREEMENT_KEY, items: agreementCategories(agreementCounts(m)), note: AGREEMENT_NOTE };
+  }, [agreementShapes]);
+  const mapShapes = agreementCats && agreementShapes ? agreementShapes : shapes;
+  const viewStatus = agreementOn && !agreementActive ? (agreementFailed ? "Model agreement is not available: the per-model data could not be loaded or did not pass its checks. Showing the metric view." : "Loading the per-model data for the agreement view.") : null;
 
   const cmpScenarioId: ScenarioId = compareId !== scenario ? compareId : (SCENARIOS.find((s) => s.id !== scenario)?.id ?? "ssp245");
   const cmpSlice = slices[cmpScenarioId];
@@ -269,15 +347,16 @@ export function WhereToTest() {
           ) : (
             <>
               <MapPanel
-                label={`County ${metric.label.toLowerCase()}, ${active.label}`}
-                shapes={shapes}
-                valueKey={metric.id}
-                valueLabel={metric.label}
-                valueTerm={metric.term}
+                label={agreementCats ? `County model agreement (exploratory), ${active.label}` : `County ${metric.label.toLowerCase()}, ${active.label}`}
+                shapes={mapShapes}
+                valueKey={agreementCats ? AGREEMENT_KEY : metric.id}
+                valueLabel={agreementCats ? "Model agreement (exploratory)" : metric.label}
+                valueTerm={agreementCats ? undefined : metric.term}
                 scale={metric.id === "above_threshold" ? "linear" : "quantile"}
-                scaleValues={scaleValues}
-                thresholdLegend={metric.id === "above_threshold"}
-                unit={metric.unit}
+                scaleValues={agreementCats ? undefined : scaleValues}
+                thresholdLegend={!agreementCats && metric.id === "above_threshold"}
+                categories={agreementCats}
+                unit={agreementCats ? "class per county, by pathway" : metric.unit}
                 evidence={isProduction && prodManifest ? prodManifest.evidence_type : slice.manifest.evidence_type}
                 fipsKey="region_id"
                 nameKey="region_name"
@@ -288,6 +367,24 @@ export function WhereToTest() {
                 controlsBelowMapOnMobile
                 toolbarExtra={
                   <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+                    <ViewSwitch
+                      value={agreementOn ? "agreement" : "metric"}
+                      onChange={(v) => {
+                        setView(v);
+                        if (v === "agreement") setAgreementWanted(true);
+                      }}
+                      agreementAvailable={agreementAvailable}
+                      hintId={viewHintId}
+                    />
+                    <p id={viewHintId} className="m-0 text-xs text-ink-700" hidden={agreementAvailable}>
+                      Model agreement needs a projected scenario (SSP2-4.5 or SSP5-8.5).
+                    </p>
+                    {viewStatus ? (
+                      <p role="status" className="m-0 w-full text-xs text-ink-900" data-agreement-status>
+                        {viewStatus}
+                      </p>
+                    ) : null}
+                    {agreementCats ? null : (
                     <button
                       type="button"
                       aria-expanded={metricOpen}
@@ -298,22 +395,27 @@ export function WhereToTest() {
                     >
                       Colour by: {metric.label} {metricOpen ? "(hide options)" : "(change)"}
                     </button>
-                    {metricOpen ? (
+                    )}
+                    {metricOpen && !agreementCats ? (
                       <div id="metric-switch">
                         <MetricSwitch metrics={metrics} value={metric.id} onChange={setMetricId} />
                       </div>
                     ) : null}
                   </div>
                 }
-                controlsNote={gapNote}
-                zeroNote={metric.id === "gap_weighted" ? GAP_ZERO_NOTE : undefined}
+                controlsNote={agreementCats ? null : gapNote}
+                zeroNote={!agreementCats && metric.id === "gap_weighted" ? GAP_ZERO_NOTE : undefined}
                 mobileHeightClass="max-sm:h-[max(420px,60svh)]"
-                compareWith={{
-                  shapes: cmpShapes,
-                  scenario: cmpScenarioId,
-                  scenarios: SCENARIOS.filter((s) => s.id !== scenario).map(({ id, label }) => ({ id, label })),
-                  onScenarioChange: (id) => setCompareId(id as ScenarioId),
-                }}
+                compareWith={
+                  agreementCats
+                    ? undefined
+                    : {
+                        shapes: cmpShapes,
+                        scenario: cmpScenarioId,
+                        scenarios: SCENARIOS.filter((s) => s.id !== scenario).map(({ id, label }) => ({ id, label })),
+                        onScenarioChange: (id) => setCompareId(id as ScenarioId),
+                      }
+                }
                 points={points}
                 pointsLabel="G2F trial locations"
                 selectedFips={fips}
@@ -331,17 +433,20 @@ export function WhereToTest() {
                   return true;
                 }}
                 profileExtras={(info) => (
-                  <CountyExtras
-                    info={info}
-                    tables={tables}
-                    scenarios={scenarioData}
-                    activeScenario={scenario}
-                    compare={{ fips: compareFips, armed: compareArmed, setArmed: setCompareArmed, setFips: setCompareFips }}
-                  />
+                  <>
+                    {agreementCats && info.inAnalysis ? <AgreementDetail entry={agreementDetail?.get(info.fips)} pathwayLabel={active.label} /> : null}
+                    <CountyExtras
+                      info={info}
+                      tables={tables}
+                      scenarios={scenarioData}
+                      activeScenario={scenario}
+                      compare={{ fips: compareFips, armed: compareArmed, setArmed: setCompareArmed, setFips: setCompareFips }}
+                    />
+                  </>
                 )}
                 tooltipNote={metric.tooltipNote}
                 propLabels={{ region_name: "County", gap_weighted: "Gap score", gap_unweighted: "Gap score (unweighted)" }}
-                hideProps={["region_name", PRODUCTION_KEY]}
+                hideProps={["region_name", PRODUCTION_KEY, AGREEMENT_KEY]}
                 formatValue={metric.format ?? fmt}
                 ramp={DEFAULT_RAMP}
                 boundarySource="US Census Bureau, cartographic boundary file cb_2021_us_county_20m"

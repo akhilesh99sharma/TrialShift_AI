@@ -35,7 +35,29 @@ export interface MapCompare {
   onScenarioChange: (id: string) => void;
 }
 
+/** One class of a categorical map view: a colour plus a pattern, so colour is never the only channel. */
+export interface MapCategory {
+  id: string;
+  label: string;
+  definition: string;
+  color: string;
+  pattern: "solid" | "hatch" | "dots";
+  /** Plain-words name of the pattern, shown in the legend. */
+  patternName: string;
+  /** Counties in this class, counted by the page from the exports. */
+  count: number;
+}
+/** Categorical view: counties are coloured by the class id held in `key`, instead of a numeric ramp. */
+export interface MapCategories {
+  key: string;
+  items: MapCategory[];
+  /** Visible notes under the class list (limits of the view). */
+  note: ReactNode;
+}
+
 export interface MapPanelProps {
+  /** Categorical view (for example model agreement). Replaces the numeric legend, fill and table value column. */
+  categories?: MapCategories;
   /** Accessible name of the map, for example "County gap score, observed baseline". */
   label: string;
   /** County shapes with values in properties. `null` or `undefined` renders "Not evaluated yet". */
@@ -137,6 +159,22 @@ export interface MapPanelProps {
 export const MODEL_DISAGREE = 0.5;
 const NEVER_FILTER = ["==", ["get", "__never__"], "__never__"];
 const HATCH_INK = "#14201b";
+
+/** CSS background for a legend swatch or table chip of a category (same pattern as the map layers). */
+export function categoryBackground(c: Pick<MapCategory, "color" | "pattern">): string {
+  if (c.pattern === "hatch") return `repeating-linear-gradient(45deg, ${HATCH_INK} 0 1.5px, ${c.color} 1.5px 4px)`;
+  if (c.pattern === "dots") return `radial-gradient(circle at center, ${HATCH_INK} 0.9px, transparent 1.2px) 0 0 / 4px 4px, ${c.color}`;
+  return c.color;
+}
+/** MapLibre `fill-color` expression for a categorical view. */
+function categoryFill(cat: MapCategories): unknown {
+  return ["match", ["get", cat.key], ...cat.items.flatMap((c) => [c.id, c.color]), NO_VALUE];
+}
+/** MapLibre filter that is true for counties of the classes drawn with `pattern`. */
+function categoryFilter(cat: MapCategories | undefined, pattern: "hatch" | "dots"): unknown {
+  const ids = (cat?.items ?? []).filter((c) => c.pattern === pattern).map((c) => c.id);
+  return ids.length > 0 ? ["match", ["get", cat!.key], ids, true, false] : NEVER_FILTER;
+}
 
 /** Approved basemap: CARTO Positron, no API key (Decision_Log, Req 23.13). */
 const POSITRON_STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
@@ -263,10 +301,12 @@ function SvgShapes({
   fipsKey,
   selected,
   hatch,
+  categories,
   onPick,
   onHover,
 }: {
   hatch: boolean;
+  categories?: MapCategories;
   shapes: Shapes;
   valueKey: string;
   min: number;
@@ -306,6 +346,9 @@ function SvgShapes({
         <pattern id="svg-hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="1.2" stroke={HATCH_INK} strokeWidth="0.22" />
         </pattern>
+        <pattern id="svg-dots" width="1.2" height="1.2" patternUnits="userSpaceOnUse">
+          <circle cx="0.6" cy="0.6" r="0.2" fill={HATCH_INK} />
+        </pattern>
       </defs>
       {paths.items.map((it, i) => {
         const v = numberOf(it.props[valueKey]);
@@ -314,7 +357,15 @@ function SvgShapes({
           <path
             key={fips}
             d={it.d}
-            fill={v === null ? NO_VALUE : quantile ? quantileColor(v, quantile) : colorAt(v, min, max, ramp)}
+            fill={
+              categories
+                ? (categories.items.find((c) => c.id === it.props[categories.key])?.color ?? NO_VALUE)
+                : v === null
+                  ? NO_VALUE
+                  : quantile
+                    ? quantileColor(v, quantile)
+                    : colorAt(v, min, max, ramp)
+            }
             stroke={selected === fips ? "#0f3d2e" : "#6f8077"}
             strokeWidth={selected === fips ? 2.5 : 0.5}
             vectorEffect="non-scaling-stroke"
@@ -323,13 +374,20 @@ function SvgShapes({
           />
         );
       })}
-      {hatch
-        ? paths.items.map((it, i) =>
-            numberOf(it.props[valueKey]) === MODEL_DISAGREE ? (
-              <path key={`h${i}`} d={it.d} fill="url(#svg-hatch)" stroke="none" pointerEvents="none" />
-            ) : null,
-          )
-        : null}
+      {categories
+        ? paths.items.map((it, i) => {
+            const pattern = categories.items.find((c) => c.id === it.props[categories.key])?.pattern;
+            return pattern === "hatch" || pattern === "dots" ? (
+              <path key={`h${i}`} d={it.d} fill={pattern === "hatch" ? "url(#svg-hatch)" : "url(#svg-dots)"} stroke="none" pointerEvents="none" />
+            ) : null;
+          })
+        : hatch
+          ? paths.items.map((it, i) =>
+              numberOf(it.props[valueKey]) === MODEL_DISAGREE ? (
+                <path key={`h${i}`} d={it.d} fill="url(#svg-hatch)" stroke="none" pointerEvents="none" />
+              ) : null,
+            )
+          : null}
     </svg>
   );
 }
@@ -382,6 +440,7 @@ interface GlMapProps {
   shapes: Shapes;
   fill: unknown;
   hatchFilter: unknown;
+  dotsFilter: unknown;
   fipsKey: string;
   bg: Background | null;
   points?: Shapes | null;
@@ -537,6 +596,21 @@ function GlMap(props: GlMapProps) {
             firstSymbol,
           );
         }
+        const dc = document.createElement("canvas");
+        dc.width = 8;
+        dc.height = 8;
+        const dx = dc.getContext("2d");
+        if (dx) {
+          dx.fillStyle = HATCH_INK;
+          dx.beginPath();
+          dx.arc(4, 4, 1.5, 0, Math.PI * 2);
+          dx.fill();
+          map.addImage("dots", dx.getImageData(0, 0, 8, 8), { pixelRatio: 1 });
+          map.addLayer(
+            { id: "category-dots", type: "fill", source: "counties", filter: live.current.dotsFilter as never, paint: { "fill-pattern": "dots", "fill-opacity": 1 } },
+            firstSymbol,
+          );
+        }
         map.addLayer(
           {
             id: "bg-line",
@@ -640,6 +714,11 @@ function GlMap(props: GlMapProps) {
     if (!ready || !map || !map.getLayer("disagree-hatch")) return;
     map.setFilter("disagree-hatch", props.hatchFilter as never);
   }, [ready, props.hatchFilter]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !map.getLayer("category-dots")) return;
+    map.setFilter("category-dots", props.dotsFilter as never);
+  }, [ready, props.dotsFilter]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -883,6 +962,7 @@ export function MapPanel(props: MapPanelProps) {
     stacked = false,
   thresholdLegend = false,
   tableAlt = true,
+  categories,
   } = props;
   const legendBodyId = useId();
   const [legendOpen, setLegendOpen] = useState(false);
@@ -934,10 +1014,14 @@ export function MapPanel(props: MapPanelProps) {
     return { min, max, any, quantile, zeros, plotted, anyZero };
   }, [shapes, cmpShapes, compareActive, valueKey, scale, ramp, props.scaleValues]);
   const fill = useMemo(
-    () => fillExpression(valueKey, range.min, range.max, ramp, range.quantile),
-    [valueKey, range, ramp],
+    () => (categories ? categoryFill(categories) : fillExpression(valueKey, range.min, range.max, ramp, range.quantile)),
+    [valueKey, range, ramp, categories],
   );
-  const hatchFilter = useMemo(() => (thresholdLegend ? ["==", ["get", valueKey], MODEL_DISAGREE] : NEVER_FILTER), [thresholdLegend, valueKey]);
+  const hatchFilter = useMemo(
+    () => (categories ? categoryFilter(categories, "hatch") : thresholdLegend ? ["==", ["get", valueKey], MODEL_DISAGREE] : NEVER_FILTER),
+    [thresholdLegend, valueKey, categories],
+  );
+  const dotsFilter = useMemo(() => categoryFilter(categories, "dots"), [categories]);
   // Counts of the three above-threshold states, read from the plotted export (the 0.5 flag is written by the export, never inferred).
   const tiers = useMemo(() => {
     const t = { close: 0, above: 0, disagree: 0 };
@@ -1159,10 +1243,11 @@ export function MapPanel(props: MapPanelProps) {
     if (typeof p.state_abbr === "string" && p.state_abbr) return p.state_abbr;
     return bg?.byFips.get(String(p[fipsKey] ?? p.fips ?? ""))?.stateAbbr ?? "";
   };
+  const catOf = (p: ShapeProps | null | undefined) => (categories ? (categories.items.find((c) => c.id === p?.[categories.key]) ?? null) : null);
   const mapHeight = full ? "h-[calc(100dvh-14rem)] min-h-[20rem]" : `${heightClass} ${mobileHeightClass ?? ""}`.trim();
   const covered = !!zeroNote && range.any && range.anyZero;
   // The swatch shows the colour a zero county is actually filled with.
-  const zeroColor = range.quantile ? quantileColor(0, range.quantile) : colorAt(0, range.min, range.max, ramp);
+  const zeroColor = !range.any ? NO_VALUE : range.quantile ? quantileColor(0, range.quantile) : colorAt(0, range.min, range.max, ramp);
 
   const clearSelection = () => {
     setOutsideSel(null);
@@ -1217,7 +1302,14 @@ export function MapPanel(props: MapPanelProps) {
           <>
             <p className="m-0 font-bold text-forest">{title}</p>
             <p className="m-0 mb-1 text-xs text-ink-500">FIPS {fips}</p>
-            {compareActive ? (
+            {categories ? (
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="text-ink-500">{valueLabel}</span>
+                <span className="font-semibold text-forest" data-tooltip-class>
+                  {catOf(a ?? p)?.label ?? "No model data"}
+                </span>
+              </div>
+            ) : compareActive ? (
               <>
                 {row(`${valueLabel}, ${scenarioLabel ?? "left"}`, va)}
                 {row(`${valueLabel}, ${cmpLabel}`, vb)}
@@ -1255,6 +1347,7 @@ export function MapPanel(props: MapPanelProps) {
         shapes={sh}
         fill={fill}
         hatchFilter={hatchFilter}
+        dotsFilter={dotsFilter}
         fipsKey={fipsKey}
         bg={bg}
         points={points}
@@ -1379,6 +1472,7 @@ export function MapPanel(props: MapPanelProps) {
                   ramp={ramp}
                   quantile={range.quantile}
                   hatch={!!thresholdLegend}
+                  categories={categories}
                   fipsKey={fipsKey}
                   selected={selected}
                   onPick={(p) => select(p, true)}
@@ -1393,9 +1487,11 @@ export function MapPanel(props: MapPanelProps) {
                     <div>FIPS {String(svgTip.props[fipsKey] ?? "n/a")}</div>
                     <div>
                       {valueLabel}:{" "}
-                      {numberOf(svgTip.props[valueKey]) === null
-                        ? "no published value"
-                        : `${formatValue(numberOf(svgTip.props[valueKey])!)} ${unit}`}
+                      {categories
+                        ? (catOf(svgTip.props)?.label ?? "No model data")
+                        : numberOf(svgTip.props[valueKey]) === null
+                          ? "no published value"
+                          : `${formatValue(numberOf(svgTip.props[valueKey])!)} ${unit}`}
                     </div>
                     <div>Evidence: {evidence}</div>
                   </div>
@@ -1462,7 +1558,30 @@ export function MapPanel(props: MapPanelProps) {
                 </svg>
               </button>
             </div>
-            {range.any ? (
+            {categories ? (
+              <div data-legend-categories>
+                <ul className="m-0 mt-2 grid list-none gap-2 p-0 text-xs text-ink-900">
+                  {categories.items.map((c) => (
+                    <li key={c.id} className="flex items-start gap-2" data-legend-class={c.id}>
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 inline-block size-4 shrink-0 rounded-sm border border-ink-700"
+                        style={{ background: categoryBackground(c) }}
+                      />
+                      <span className="min-w-0">
+                        <strong className="font-semibold">{c.label}</strong>
+                        <span className="tabular-nums text-ink-700"> ({c.count.toLocaleString("en-US")} {c.count === 1 ? "county" : "counties"}; {c.patternName})</span>
+                        <br />
+                        <span className="text-ink-700">{c.definition}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-3 text-xs leading-snug text-ink-700" data-legend-category-note>
+                  {categories.note}
+                </div>
+              </div>
+            ) : range.any ? (
               <>
                 {range.quantile ? (
                   <div
@@ -1570,7 +1689,7 @@ export function MapPanel(props: MapPanelProps) {
                 </span>
               </p>
             ) : null}
-            {compareActive || props.scaleValues ? (
+            {!categories && (compareActive || props.scaleValues) ? (
               <p className="mb-0 mt-3 text-xs text-ink-500">
                 This one scale runs from {formatValue(range.min)} to {formatValue(range.max)} across every scenario, so the same value has the same colour on every map.
               </p>
@@ -1607,7 +1726,16 @@ export function MapPanel(props: MapPanelProps) {
                 </div>
                 <p className="mb-1 mt-3 text-sm text-ink-500">{valueLabel}</p>
                 <p className="m-0 text-2xl font-bold tabular-nums text-forest">
-                  {sv === null ? (
+                  {categories ? (
+                    <span className="inline-flex items-center gap-2 text-lg" data-profile-class>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block size-5 shrink-0 rounded-sm border border-ink-700"
+                        style={{ background: catOf(sp) ? categoryBackground(catOf(sp)!) : NO_VALUE }}
+                      />
+                      {catOf(sp)?.label ?? "No model data"}
+                    </span>
+                  ) : sv === null ? (
                     <span className="text-base font-semibold text-ink-500">No published value</span>
                   ) : (
                     <>
@@ -1615,7 +1743,7 @@ export function MapPanel(props: MapPanelProps) {
                     </>
                   )}
                 </p>
-                {zeroNote && sv === 0 ? <p className="m-0 mt-1 text-sm text-ink-700">{zeroNote.tooltip}</p> : null}
+                {!categories && zeroNote && sv === 0 ? <p className="m-0 mt-1 text-sm text-ink-700">{zeroNote.tooltip}</p> : null}
                 {compareActive && compareWith && cmpShapes ? (
                   <p className="m-0 mt-1 text-sm text-ink-700">
                     {cmpLabel}:{" "}
@@ -1714,7 +1842,7 @@ export function MapPanel(props: MapPanelProps) {
 
       {tableAlt && shapes ? (
         <div className={controlsBelowMapOnMobile && !full ? "max-sm:order-3" : ""}>
-          <MapTable shapes={shapes} valueKey={valueKey} fipsKey={fipsKey} nameKey={nameKey} valueLabel={valueLabel} unit={unit} formatValue={formatValue} scenarioLabel={scenarioLabel} />
+          <MapTable categories={categories} shapes={shapes} valueKey={valueKey} fipsKey={fipsKey} nameKey={nameKey} valueLabel={valueLabel} unit={unit} formatValue={formatValue} scenarioLabel={scenarioLabel} />
         </div>
       ) : null}
       <figcaption className={`mt-3 text-xs leading-relaxed text-ink-500 ${controlsBelowMapOnMobile && !full ? "max-sm:order-3" : ""}`}>

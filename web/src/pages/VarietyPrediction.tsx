@@ -12,7 +12,9 @@ import { readHashParam } from "../ui/SectionTabs";
 import { Skeleton } from "../ui/Skeleton";
 import { ToolHeader } from "../ui/ToolHeader";
 import { Calibration, Leaderboard, Ranking, type PartitionSummary, type RankRow } from "./prediction/sections";
-import { METRICS_SLUG, SPLIT_SLUG, distinct, calRowsOf, modelName, modelRowsOf, partitionLabelOf, usePredictionData } from "./prediction/data";
+import { RidgeDifference } from "./prediction/RidgeDifference";
+import { validatePairedRidge } from "./prediction/ridgeDiff";
+import { METRICS_SLUG, PAIRED_SLUG, SPLIT_SLUG, distinct, calRowsOf, modelName, modelRowsOf, partitionLabelOf, usePredictionData } from "./prediction/data";
 import { populations } from "./prediction/populations";
 import { benchmarkClaims, mae3, type Evidence, type ModelMetric } from "./prediction/claims";
 import type { Option } from "./select/parts";
@@ -123,6 +125,8 @@ export function VarietyPrediction() {
           })),
         }
       : null;
+  const pairedCheck = paired.status === "ready" ? validatePairedRidge(paired.data.rows, PAIRED_SLUG, paired.data.columns) : null;
+  const ridgeRows = pairedCheck && pairedCheck.ok ? pairedCheck.value : [];
   const allClaims = partitions.includes("primary")
     ? benchmarkClaims(metricsOf("primary"), partitions.includes("future_like") ? metricsOf("future_like") : null, "ridge", evidence)
     : [];
@@ -268,6 +272,11 @@ export function VarietyPrediction() {
             ) : (
               <NotEvaluatedYet label="interval calibration" />
             )}
+            {ridgeRows.length > 0 && paired.status === "ready" ? (
+              <div className="mt-4">
+                <RidgeDifference rows={ridgeRows} provenance={<ProvenancePopover manifest={paired.manifest} exportId={PAIRED_SLUG} />} />
+              </div>
+            ) : null}
           </Explore>
           <Explore id="ranking-band" title="Ranking hybrids within an environment">
             {metrics.status === "loading" ? (

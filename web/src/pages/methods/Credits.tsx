@@ -10,7 +10,7 @@ const shortLicence = (s: string) => s.replace(/\s*\(.*$/, "");
 export function Credits() {
   return (
     <section id="credits" aria-labelledby="credits-title" className="min-w-0 scroll-mt-20">
-      <h2 id="credits-title" className="m-0 text-lg font-bold text-forest">Photo credits</h2>
+      <h3 id="credits-title" className="m-0 text-lg font-bold text-forest">Photo credits</h3>
       <p className="m-0 mt-2 text-sm leading-relaxed text-ink-700">
         Every photograph is stored locally under a public-domain or free licence. Full table in <DocLink doc={DOCS.showcaseMethods} />.
       </p>

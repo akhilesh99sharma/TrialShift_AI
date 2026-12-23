@@ -197,6 +197,7 @@ At `buildStart` it reads each required file under `public/data/` with `node:fs`,
 
 - `validateAgreementInputs` (Requirement 2.14), `validateAllocation` (Requirement 3.18), `validatePairedRidge` (Requirement 4.10), and a shared `checkManifest(manifest)`.
 - Every validator returns `{ ok, errors[] }` listing all failures, treats input as untrusted data, never evaluates it and never builds HTML from it. React escapes rendered text; no `dangerouslySetInnerHTML` is added.
+- Plugin scope is minimal: structure (required columns, counts agree), ranges and manifest status. Cross-file semantic checks stay in the runtime validators and unit tests.
 - Allocation checks: required columns present, `lat` and `lon` finite and in range (-90..90, -180..180), no duplicate `region_id` within one Scenario, `budget` finite.
 
 ## Data Models
@@ -313,7 +314,7 @@ Property-based testing applies: the new modules are pure functions over structur
 - Each property above is implemented by one property test with at least 100 runs (`numRuns: 100` or more).
 - Each test carries a comment: `Feature: codex-design-completion, Property N: <title>`.
 - Expected values come from generated inputs or are read from the Exports in `public/data` at test time. No hard-coded result numbers.
-- Planned files: `agreement.unit.ts` (P1, P2), `pairing.unit.ts` (P3 to P6), `csvRoundTrip.unit.ts` (P7), `validators.unit.ts` (P8, P9), `ridgeDiff.unit.ts` (P10, P11).
+- Planned files, one per item, each also holding that item's validator idempotence and single-field corruption cases (P8, P9) and its real-Export check: `agreement.unit.ts` (P1, P2, P8, P9), `pairedComparison.unit.ts` (P3 to P7, P8, P9), `ridgeDifference.unit.ts` (P10, P11, P8, P9), `methodsContent.unit.ts` (retention, no property).
 - Generator notes: CSV generators avoid a table with a single column whose only value is the empty string, because the existing parser skips such blank lines. Coordinates are generated in valid ranges plus a separate edge generator at the poles and the antimeridian.
 
 **Example and integration tests:**
@@ -325,7 +326,9 @@ Property-based testing applies: the new modules are pure functions over structur
 - Methods: content-retention unit test (every link in `sources.ts` and `verifiedLinks.ts`, every heading, before and after); existing `e2e/methods.spec.ts` unchanged apart from selectors; heading-level check with no skipped levels; axe.
 - Cross-cutting: `e2e/images.spec.ts` and `e2e/visual.spec.ts` for the touched views only. Intended visual changes are updated with `npm run test:visual:update` for those views and listed in the delivery notes.
 
-**Test_Suites run at each checkpoint:** `npm run build`, `npm run check:bundle`, `npm run test:unit`, `npx playwright test`, `npx playwright test -c playwright.viewports.config.ts`.
+**Quick check at the end of each item:** `npm run build`, `npm run test:unit` and the Playwright specs touching that page. **One full checkpoint before the final commit:** `npm run build`, `npm run check:bundle`, `npm run test:unit`, `npx playwright test`, `npx playwright test -c playwright.viewports.config.ts`.
+
+The build-time plugin stays minimal: structure, ranges and manifest status only.
 
 **Why some items are not properties:** layout budgets, contrast and focus order depend on rendering, not on a function of generated input, so they stay with Playwright example tests.
 

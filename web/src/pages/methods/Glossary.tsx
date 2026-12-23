@@ -5,7 +5,7 @@ const GROUPS: GlossaryGroup[] = ["Where to test", "What to select", "What to tes
 export function Glossary() {
   return (
     <section id="glossary" aria-labelledby="glossary-title" className="min-w-0 scroll-mt-20">
-      <h2 id="glossary-title" className="m-0 text-lg font-bold text-forest outline-none">Glossary</h2>
+      <h3 id="glossary-title" className="m-0 text-lg font-bold text-forest outline-none">Glossary</h3>
       <p className="m-0 mt-2 max-w-[70ch] leading-relaxed text-ink-700">
         <strong>Maize</strong> is the same crop as corn. This site uses &quot;maize&quot; in definitions and
         &quot;corn&quot; in plain text.
@@ -15,7 +15,7 @@ export function Glossary() {
         if (keys.length === 0) return null;
         return (
           <div key={g} className="mt-4">
-            <h3 className="m-0 text-xs font-bold uppercase tracking-wide text-ink-700">{g}</h3>
+            <h4 className="m-0 text-xs font-bold uppercase tracking-wide text-ink-700">{g}</h4>
             <dl className="m-0 mt-2 grid max-w-[70ch] gap-2">
               {keys.map((k) => (
                 <div key={k} id={`glossary-${k}`} className="min-w-0">

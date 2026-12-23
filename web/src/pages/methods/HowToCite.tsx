@@ -3,7 +3,7 @@
 export function HowToCite() {
   return (
     <section id="how-to-cite" aria-labelledby="how-to-cite-title" className="min-w-0 scroll-mt-20">
-      <h2 id="how-to-cite-title" className="m-0 text-lg font-bold text-forest outline-none">How to cite this project</h2>
+      <h3 id="how-to-cite-title" className="m-0 text-lg font-bold text-forest outline-none">How to cite this project</h3>
       <p className="m-0 mt-2 max-w-[70ch] leading-relaxed text-ink-900">
         Sharma, A. (2026). <em>TrialShift AI</em>. Cornell University, Semlitz Family Sustainability Fellowship.{" "}
         <a

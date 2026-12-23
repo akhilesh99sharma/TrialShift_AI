@@ -3,6 +3,7 @@
 import { distinct, num } from "../../data/csv";
 import { SLUG, useModelComparison } from "../../data/exports";
 import { csvContract, jsonContract, stringListContract, useSlice } from "../../data/useSlice";
+import { REQUIRED_COLUMNS as PAIRED_COLUMNS, validatePairedRidge } from "./ridgeDiff";
 
 export const METRICS_SLUG = "prediction/metrics.csv";
 export const SPLIT_SLUG = "prediction/split_metadata.json";
@@ -36,7 +37,14 @@ const calibrationContract = csvContract([
 const metricsContract = csvContract(["partition", "model", "spearman_within_env_mean", "topk_precision_mean", "leakage_checks_passed"]);
 
 const validationContract = csvContract(["design", "model", "n_units", "mean_mae_plot_weighted", "units_lowest_mae_of_main_models"]);
-const pairedContract = csvContract(["partition", "model", "reference", "weighting", "mean_difference", "ci_low", "ci_high"]);
+const pairedColumns = csvContract([...PAIRED_COLUMNS]);
+/** Columns, then the ridge rows: structure, ranges and the difference check. Throws with every failed check. */
+const pairedContract = (raw: unknown) => {
+  const t = pairedColumns(raw);
+  const v = validatePairedRidge(t.rows, PAIRED_SLUG, t.columns);
+  if (!v.ok) throw new Error(v.errors.join("; "));
+  return t;
+};
 
 export function usePredictionData() {
   const models = useModelComparison();
